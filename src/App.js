@@ -1,7 +1,7 @@
 import React, { useEffect, Fragment } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 
-import { Header } from './components/Header';
+import { SiteHeader } from './components/SiteHeader';
 import { Footer } from './components/Footer';
 import {
   HomePage,
@@ -11,6 +11,7 @@ import {
   ResumePage,
   SodastreamPage,
   OakAndLunaPage,
+  HomePageNew,
 } from './pages';
 
 const ScrollToTop = () => {
@@ -23,10 +24,9 @@ const ScrollToTop = () => {
   return null;
 };
 
-const router = (
+// The existing pages keep the original footer; homepage-new does not.
+const SiteLayout = () => (
   <Fragment>
-    <Header />
-    <ScrollToTop />
     <Routes>
       <Route path='/' element={<HomePage />} />
       <Route path='/myka' element={<MykaPage />} />
@@ -39,6 +39,19 @@ const router = (
       <Route path='/*' element={<HomePage />} />
     </Routes>
     <Footer />
+  </Fragment>
+);
+
+const router = (
+  <Fragment>
+    {/* One header for the whole site — edit components/SiteHeader to change
+        it everywhere. */}
+    <SiteHeader />
+    <ScrollToTop />
+    <Routes>
+      <Route path='/homepage-new' element={<HomePageNew />} />
+      <Route path='/*' element={<SiteLayout />} />
+    </Routes>
   </Fragment>
 );
 

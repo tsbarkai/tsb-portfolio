@@ -1,0 +1,1 @@
+export { HomePageNew } from './HomePageNew';

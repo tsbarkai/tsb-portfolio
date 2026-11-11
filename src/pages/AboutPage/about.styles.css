@@ -1,3 +1,26 @@
+/* The gradient panel sits behind the page; the content rides above it. */
+.about-page {
+  position: relative;
+  min-height: 100vh;
+}
+
+.about-page .container-about {
+  position: relative;
+  z-index: 1;
+}
+
+/* Vertical capsule, matching the about card on the homepage. Scoped so the
+   shared .image class on the project pages stays rectangular. */
+.about-portrait {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  margin-inline: auto;
+  aspect-ratio: 3 / 5;
+  object-fit: cover;
+  border-radius: 999px;
+}
+
 .container-about {
   display: -ms-flexbox;
   display: flex;

@@ -1,0 +1,453 @@
+/* ==========================================================================
+   homepage-new — mockup of the redesigned landing page.
+   The header lives in components/SiteHeader; this file owns the hero only.
+   Values come from styles/tokens.css. Scoped under .hpnew.
+   ========================================================================== */
+
+.hpnew {
+  /* Transparent: the gradient panel behind it is the background now. */
+  background-color: transparent;
+  /* clip, not hidden — hidden would make this a scroll container and break
+     the sticky cards below. */
+  overflow-x: clip;
+  position: relative;
+}
+
+/* -------------------------------------------------------------- hero ---- */
+
+.hpnew-hero {
+  /* The project stack supplies the scroll now, so the hero is one screen. */
+  min-height: 100vh;
+  display: flex;
+  /* One vanishing point for the whole name, which turns as a single plane. */
+  perspective: 1600px;
+  position: relative;
+  z-index: 1;
+  /* .tsb-container on the element supplies the 1440px cap. */
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 32px var(--tsb-gutter) clamp(56px, 8vw, 110px);
+}
+
+/* ---------------------------------------------------------- the name ---- */
+
+.hpnew-name {
+  font-family: var(--tsb-display);
+  font-weight: 500;
+  /* 200px as specified. The name measures 7.33em wide at this tracking, so
+     the min() scales it down rather than forcing a horizontal scrollbar on
+     viewports narrower than ~1506px. 7.4 leaves a rounding margin. */
+  font-size: min(200px, calc((100vw - 2 * var(--tsb-gutter)) / 7.4));
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  color: var(--tsb-ink);
+  margin: 0;
+  position: relative;
+  will-change: transform;
+  /* One line, always. At 200px the name is wider than the 1440 container,
+     so it deliberately bleeds past it — the min() above keeps it inside the
+     viewport, so this never produces a horizontal scrollbar. */
+  white-space: nowrap;
+}
+
+/* Words are inline-blocks so a line can only break between them, never
+   between the per-letter spans inside. */
+.hpnew-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* Each letter is moved from JS as the cursor passes; the transition is what
+   eases them back to rest on leave. */
+.hpnew-char {
+  display: inline-block;
+  will-change: transform;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hpnew-char {
+    transition: none;
+  }
+
+}
+
+/* ------------------------------------------------- description + meta ---- */
+
+.hpnew-tagline {
+  font-family: var(--tsb-display);
+  font-weight: 400;
+  font-size: clamp(24px, 3.05vw, 43px);
+  line-height: 1.38;
+  letter-spacing: -0.012em;
+  color: var(--tsb-ink);
+  max-width: 28ch;
+  margin: clamp(28px, 4vw, 58px) auto 0;
+}
+
+.hpnew-tagline em {
+  font-style: italic;
+  color: var(--tsb-pink);
+}
+
+.hpnew-meta {
+  font-family: var(--tsb-display);
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 0 0 24px;
+  color: var(--tsb-ink);
+}
+
+.hpnew-meta strong {
+  font-weight: 400;
+  color: var(--tsb-ink);
+}
+
+/* ----------------------------------------------------------- buttons ---- */
+
+.hpnew-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: clamp(32px, 4vw, 56px);
+}
+
+.hpnew-btn,
+.hpnew-btn:link,
+.hpnew-btn:visited {
+  font-family: var(--tsb-display);
+  font-weight: 500;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 26px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.hpnew-btn .hpnew-arrow {
+  font-family: var(--tsb-mono);
+  font-size: 14px;
+}
+
+.hpnew-btn-primary,
+.hpnew-btn-primary:link,
+.hpnew-btn-primary:visited {
+  background-color: var(--tsb-pink);
+  border-color: var(--tsb-pink);
+  color: #ffffff;
+}
+
+.hpnew-btn-primary:hover {
+  background-color: var(--tsb-pink-dark);
+  border-color: var(--tsb-pink-dark);
+  color: #ffffff;
+}
+
+.hpnew-btn-secondary,
+.hpnew-btn-secondary:link,
+.hpnew-btn-secondary:visited {
+  background-color: transparent;
+  border-color: var(--tsb-ink);
+  color: var(--tsb-ink);
+}
+
+.hpnew-btn-secondary:hover {
+  background-color: var(--tsb-ink);
+  /* Flips with the theme — ink is near-white in dark mode. */
+  color: var(--tsb-surface);
+}
+
+/* ------------------------------------------------------------ mobile ---- */
+
+@media (max-width: 800px) {
+  .hpnew-name {
+    font-size: 80px;
+    /* Phones are too narrow to hold 80px on one line, so let it wrap —
+       .hpnew-word keeps the breaks between words. */
+    white-space: normal;
+  }
+
+  .hpnew-tagline {
+    max-width: 100%;
+  }
+
+  .hpnew-actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hpnew-btn {
+    justify-content: center;
+  }
+}
+
+/* =================================================== brand carousel ====== */
+
+/* A narrow centred column the cards run down, rather than full-bleed
+   sections. */
+.hpnew-rail {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(18px, 2vw, 28px);
+  padding: clamp(40px, 6vw, 90px) var(--tsb-gutter);
+}
+
+.hpnew-slide {
+  --enter: 1;
+
+  display: block;
+  width: min(46vw, 680px);
+  text-decoration: none;
+  /* --enter is written from JS as the slide climbs the viewport. */
+  transform: scale(calc(0.88 + 0.12 * var(--enter)));
+  opacity: calc(0.45 + 0.55 * var(--enter));
+  transition:
+    transform 0.1s linear,
+    opacity 0.1s linear;
+}
+
+.hpnew-slide-frame {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  border-radius: clamp(20px, 2vw, 30px);
+  overflow: hidden;
+  background-color: var(--tsb-surface);
+}
+
+.hpnew-slide-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hpnew-slide:hover .hpnew-slide-image {
+  transform: scale(1.04);
+}
+
+/* ------------------------------------------------------ card identity ---- */
+
+/* Centred in the card, so the brand mark is the thing you land on. */
+.hpnew-slide-badge {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: clamp(16px, 1.8vw, 24px) clamp(22px, 2.4vw, 34px);
+  border-radius: 999px;
+  text-align: center;
+  background-color: var(--tsb-surface-glass);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+}
+
+@supports not (
+  (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+) {
+  .hpnew-slide-badge {
+    background-color: var(--tsb-surface);
+  }
+}
+
+.hpnew-slide-logo {
+  display: flex;
+  align-items: center;
+}
+
+/* Brand marks ship at different widths, so height is what's normalised. */
+.hpnew-slide-logo svg {
+  display: block;
+  height: clamp(20px, 1.9vw, 30px);
+  width: auto;
+}
+
+.hpnew-slide-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hpnew-slide-role {
+  font-family: var(--tsb-display);
+  font-size: clamp(12px, 0.95vw, 15px);
+  font-weight: 500;
+  color: var(--tsb-ink);
+}
+
+.hpnew-slide-years {
+  font-family: var(--tsb-mono);
+  font-size: 11px;
+  color: var(--tsb-muted);
+}
+
+/* ---------------------------------------------------------- card cta ---- */
+
+.hpnew-slide-arrow {
+  position: absolute;
+  right: clamp(14px, 1.6vw, 22px);
+  bottom: clamp(14px, 1.6vw, 22px);
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: var(--tsb-pink);
+  color: #ffffff;
+  font-family: var(--tsb-mono);
+  font-size: 15px;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.hpnew-slide:hover .hpnew-slide-arrow {
+  background-color: var(--tsb-pink-dark);
+  transform: translate(2px, -2px);
+}
+
+@media (max-width: 900px) {
+  .hpnew-slide {
+    width: 100%;
+  }
+
+  .hpnew-slide-frame {
+    aspect-ratio: 4 / 5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hpnew-slide {
+    transform: none;
+    opacity: 1;
+  }
+
+  .hpnew-slide-image,
+  .hpnew-slide-arrow {
+    transition: none;
+  }
+
+  .hpnew-slide:hover .hpnew-slide-image,
+  .hpnew-slide:hover .hpnew-slide-arrow {
+    transform: none;
+  }
+}
+
+/* ==================================================== about me card ====== */
+
+/* A surface card, not a photograph — the change of rhythm signals the end
+   of the project run. It needs to be opaque so the pinned card beneath it
+   doesn't show through. */
+.hpnew-about-section {
+  position: relative;
+  z-index: 1;
+  padding: clamp(24px, 4vw, 72px) var(--tsb-gutter) clamp(60px, 8vw, 120px);
+}
+
+.hpnew-about-frame {
+  background-color: var(--tsb-surface);
+  display: grid;
+  place-items: center;
+  border-radius: var(--tsb-panel-radius);
+  padding: clamp(28px, 4vw, 72px);
+  max-width: var(--tsb-max-width);
+  margin-inline: auto;
+}
+
+.hpnew-about {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 80px);
+  width: 100%;
+  max-width: 1200px;
+}
+
+/* Vertical capsule: straight sides, semicircular caps. The radius is larger
+   than half the width, so it clamps to exactly half and the caps stay round.
+   Height drives the box rather than width, so the ratio survives the card's
+   viewport cap. */
+.hpnew-about-portrait {
+  display: block;
+  height: min(74vh, 780px);
+  width: auto;
+  aspect-ratio: 3 / 5;
+  object-fit: cover;
+  border-radius: 999px;
+  justify-self: center;
+}
+
+.hpnew-about-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  text-align: left;
+}
+
+.hpnew-about-eyebrow {
+  font-family: var(--tsb-mono);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--tsb-pink);
+  margin: 0;
+}
+
+.hpnew-about-title {
+  font-family: var(--tsb-display);
+  font-weight: 500;
+  font-size: clamp(26px, 3vw, 44px);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: var(--tsb-ink);
+  margin: 0;
+}
+
+.hpnew-about-text {
+  font-family: var(--tsb-display);
+  font-weight: 400;
+  font-size: clamp(15px, 1.2vw, 18px);
+  line-height: 1.6;
+  color: var(--tsb-ink);
+  margin: 0;
+  max-width: 48ch;
+}
+
+@media (max-width: 900px) {
+  .hpnew-about {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    justify-items: center;
+  }
+
+  .hpnew-about-portrait {
+    height: 34vh;
+  }
+
+  .hpnew-about-copy {
+    align-items: center;
+    text-align: center;
+  }
+}

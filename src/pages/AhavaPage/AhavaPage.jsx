@@ -1,14 +1,13 @@
 import { isMobile } from '../../components/Hooks/CustomHooks';
 import { ReactComponent as AhavaLogo } from '../../assets/ahava-logo.svg';
-
-import './ahava.styles.css';
-
 import ahavaBannerMB from '../../assets/ahava-banner-mb.jpg';
 import ahavaBannerDT from '../../assets/ahava-banner-dt.jpg';
 import ahavaImage1 from '../../assets/ahava-image1.jpg';
 import ahavaImage2 from '../../assets/ahava-image2.jpg';
 import ahavaImage3 from '../../assets/ahava-image3.jpg';
 import ahavaImage4 from '../../assets/ahava-image4.jpg';
+
+import './ahava.styles.css';
 
 export const AhavaPage = () => (
   <div className='container-portfolio'>

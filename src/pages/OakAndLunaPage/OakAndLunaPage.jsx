@@ -2,16 +2,15 @@ import { isMobile } from '../../components/Hooks/CustomHooks';
 
 import { ReactComponent as OalLogo } from '../../assets/oal-logo.svg';
 import { ReactComponent as VisitWebsite } from '../../assets/visit-website.svg';
-
-import '../../styles/styles.css';
-import './oak-and-luna.styles.css';
-
 import mainBannerMB from '../../assets/oal-banner-mb.jpg';
 import mainBannerDT from '../../assets/oal-banner-dt.jpg';
 import oalImage1 from '../../assets/oal-image1.jpg';
 import oalImage2 from '../../assets/oal-image2.jpg';
 import oalImage3 from '../../assets/oal-image3.jpg';
 import oalImage4 from '../../assets/oal-image4.jpg';
+
+import '../../styles/styles.css';
+import './oak-and-luna.styles.css';
 
 export const OakAndLunaPage = () => (
   <div className='container-portfolio'>

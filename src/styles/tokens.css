@@ -1,0 +1,110 @@
+/* ==========================================================================
+   Design tokens — single source of truth for the redesign.
+   Light values on :root, dark overrides on [data-theme='dark'], which an
+   inline script in index.html stamps onto <html> before first paint.
+   Change a value here and it updates everywhere.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* type */
+  --tsb-display: 'Plus Jakarta Sans', 'Outfit', sans-serif;
+  --tsb-mono: 'Space Mono', monospace;
+
+  /* color — the pink is deliberately shared by both themes */
+  --tsb-pink: #d91c7e;
+  --tsb-pink-dark: #b8176a;
+  --tsb-pink-light: #ff8ac4;
+  --tsb-ink: #111111;
+  --tsb-muted: #9a9a9a;
+  --tsb-rule: #e8e8e8;
+  --tsb-surface: #ffffff;
+  --tsb-surface-alt: #f2f2f2;
+  /* Translucent surface for the frosted sticky header. */
+  --tsb-surface-glass: rgba(255, 255, 255, 0.62);
+
+  /* layout */
+  --tsb-gutter: 40px;
+  --tsb-max-width: 1440px;
+  --tsb-panel-inset: 14px;
+  --tsb-panel-radius: 28px;
+
+  /* the frame the gradient panel sits in */
+  --tsb-page: #f7f1ea;
+
+  /* gradient mesh — base plus four blooms */
+  --tsb-mesh-base: #ffd9ec;
+  --tsb-mesh-1: #ff6fb3;
+  --tsb-mesh-2: #c98bff;
+  --tsb-mesh-3: #d91c7e;
+  --tsb-mesh-4: #ffe8f3;
+
+  /* cursor glow — orange, sitting between the pink and the purple */
+  --tsb-glow-1: #ff7a2f;
+  --tsb-glow-2: #ffb86b;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --tsb-ink: #f4f4f4;
+  --tsb-muted: #8c8c8c;
+  --tsb-rule: #272727;
+  --tsb-surface: #0e0e0e;
+  --tsb-surface-alt: #171717;
+  --tsb-surface-glass: rgba(14, 14, 14, 0.62);
+
+  --tsb-page: #0a0a0a;
+
+  --tsb-mesh-base: #1b0711;
+  --tsb-mesh-1: #7d1049;
+  --tsb-mesh-2: #4a1d6d;
+  --tsb-mesh-3: #b8176a;
+  --tsb-mesh-4: #2b0a1b;
+
+  --tsb-glow-1: #c2521a;
+  --tsb-glow-2: #e8853c;
+}
+
+@media (max-width: 800px) {
+  :root {
+    --tsb-gutter: 20px;
+    --tsb-panel-inset: 10px;
+    --tsb-panel-radius: 22px;
+  }
+}
+
+/* The theme has to reach the page itself, not just the components. */
+body {
+  background-color: var(--tsb-surface);
+  color: var(--tsb-ink);
+}
+
+/* ==========================================================================
+   Layout primitive — the 1440px measure every page and the header sit in.
+   Opt out only for something deliberately full bleed.
+   ========================================================================== */
+
+.tsb-container {
+  width: 100%;
+  max-width: var(--tsb-max-width);
+  margin-inline: auto;
+}
+
+/* ==========================================================================
+   Cursor — crosshair across the site, pointer kept on anything clickable so
+   the affordance survives.
+   ========================================================================== */
+
+body {
+  cursor: crosshair;
+}
+
+a,
+button,
+label,
+summary,
+[role='button'] {
+  cursor: pointer;
+}

@@ -1,0 +1,25 @@
+/* ==========================================================================
+   ThemeToggle — sun / moon switch that lives in the header nav.
+   ========================================================================== */
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  background: none;
+  border: none;
+  color: var(--tsb-pink);
+  transition: color 0.2s ease;
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+  color: var(--tsb-pink-dark);
+}
+
+.theme-toggle svg {
+  display: block;
+  width: 19px;
+  height: 19px;
+}

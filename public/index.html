@@ -21,6 +21,11 @@
       href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&display=swap"
       rel="stylesheet"
     />
+    <!-- homepage-new mockup: display face + mono -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..800&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
     <!-- Icons to support Material Design -->
     <link
       rel="stylesheet"
@@ -54,6 +59,21 @@
         margin: 0;
       }
     </style>
+    <script>
+      // Stamp the theme before first paint so there's no flash of the wrong one.
+      (function () {
+        try {
+          var stored = window.localStorage.getItem('tsb-theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.setAttribute(
+            'data-theme',
+            stored || (prefersDark ? 'dark' : 'light')
+          );
+        } catch (error) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script>
     <title>tsb | talia sirelle barkai</title>
   </head>
 

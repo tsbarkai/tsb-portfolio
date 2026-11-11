@@ -5,12 +5,11 @@ import { ReactComponent as MykaImage1 } from '../../assets/myka-image1.svg';
 import { ReactComponent as MykaImage2 } from '../../assets/myka-image2.svg';
 import { ReactComponent as MykaImage3 } from '../../assets/myka-image3.svg';
 import { ReactComponent as VisitWebsite } from '../../assets/visit-website.svg';
+import mykaBannerMB from '../../assets/myka-banner-mb.jpg';
+import mykaBannerDT from '../../assets/myka-banner-dt.jpg';
 
 import './myka.styles.css';
 import '../../styles/styles.css';
-
-import mykaBannerMB from '../../assets/myka-banner-mb.jpg';
-import mykaBannerDT from '../../assets/myka-banner-dt.jpg';
 
 export const MykaPage = () => (
   <div className='container-portfolio'>

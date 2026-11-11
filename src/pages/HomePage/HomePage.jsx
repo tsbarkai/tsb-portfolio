@@ -8,14 +8,13 @@ import mykaV2 from '../../assets/myka-variant2.jpg';
 import ahavaV2 from '../../assets/ahava-variant2.jpg';
 import sodastreamV2 from '../../assets/sodastream-variant2.jpg';
 import oakAndLunaV2 from '../../assets/oak-and-luna-variant2.jpg';
-
-import './homepage.styles.css';
-import '../../styles/styles.css';
-
 import myka from '../../assets/myka-default.jpg';
 import ahava from '../../assets/ahava-default.jpg';
 import sodastream from '../../assets/sodastream-default.jpg';
 import oakAndLuna from '../../assets/oak-and-luna-default.jpg';
+
+import './homepage.styles.css';
+import '../../styles/styles.css';
 
 const ImagePreloader = ({ src }) => {
   useEffect(() => {

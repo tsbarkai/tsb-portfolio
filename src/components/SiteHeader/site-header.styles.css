@@ -1,0 +1,124 @@
+/* ==========================================================================
+   SiteHeader — the shared header for every page.
+   Edit this one file and the change lands site-wide.
+   ========================================================================== */
+
+/* No background at all — the header floats over whatever is beneath it. */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  /* Inset to match the gradient panel, so the header sits inside the frame
+     rather than on top of it. */
+  padding: var(--tsb-panel-inset) var(--tsb-panel-inset) 0;
+}
+
+.site-header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  /* 32px of breathing room above the row, inside the panel. */
+  padding: 32px var(--tsb-gutter) 16px;
+}
+
+/* ------------------------------------------------------------- logo ---- */
+
+.site-header-logo,
+.site-header-logo:link,
+.site-header-logo:visited {
+  display: flex;
+  align-items: center;
+  /* MainIcon paints with currentColor, so this drives the mark's color. */
+  color: var(--tsb-ink);
+  transition: color 0.2s ease;
+}
+
+.site-header-logo:hover,
+.site-header-logo:active {
+  color: var(--tsb-pink);
+}
+
+.site-header-logo svg {
+  display: block;
+  height: 42px;
+  width: auto;
+}
+
+/* -------------------------------------------------------------- nav ---- */
+
+.site-header-nav {
+  display: flex;
+  align-items: center;
+  /* Grouped to the right; the header's space-between keeps the logo left. */
+  margin-left: auto;
+  gap: clamp(26px, 3.2vw, 52px);
+}
+
+.site-header-nav a,
+.site-header-nav a:link,
+.site-header-nav a:visited {
+  font-family: var(--tsb-mono);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--tsb-pink);
+  text-decoration: none;
+  position: relative;
+  padding-bottom: 9px;
+}
+
+/* Short, chunky rule that grows out from the centre on hover. */
+.site-header-nav a::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 40%;
+  height: 3px;
+  border-radius: 2px;
+  background-color: var(--tsb-pink);
+  transform: translateX(-50%) scaleX(0);
+  transform-origin: center;
+  transition: transform 0.2s ease;
+}
+
+.site-header-nav a:hover,
+.site-header-nav a:active {
+  color: var(--tsb-pink);
+}
+
+.site-header-nav a:hover::after,
+.site-header-nav a:active::after {
+  transform: translateX(-50%) scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header-nav a::after {
+    transition: none;
+  }
+}
+
+/* ----------------------------------------------------------- mobile ---- */
+
+@media (max-width: 800px) {
+  .site-header-inner {
+    padding-top: 24px;
+    padding-bottom: 14px;
+  }
+
+  .site-header-logo svg {
+    height: 30px;
+  }
+
+  /* Three short links clear the logo comfortably, so the row holds. */
+  .site-header-nav {
+    gap: 20px;
+  }
+
+  .site-header-nav a,
+  .site-header-nav a:link,
+  .site-header-nav a:visited {
+    font-size: 13px;
+  }
+}

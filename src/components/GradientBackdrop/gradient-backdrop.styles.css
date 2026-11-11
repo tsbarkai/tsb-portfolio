@@ -1,0 +1,88 @@
+/* ==========================================================================
+   GradientBackdrop — the inset, rounded gradient panel the page sits on.
+   Fixed to the viewport, so it stays put while content scrolls over it and
+   the page colour shows as a frame around it.
+   ========================================================================== */
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: var(--tsb-page);
+}
+
+.backdrop-panel {
+  position: absolute;
+  inset: var(--tsb-panel-inset);
+  border-radius: var(--tsb-panel-radius);
+  overflow: hidden;
+  background-color: var(--tsb-mesh-base);
+  /* Four overlapping blooms read as one mesh rather than a linear ramp. */
+  background-image:
+    radial-gradient(
+      58% 68% at 12% 18%,
+      var(--tsb-mesh-1) 0%,
+      transparent 62%
+    ),
+    radial-gradient(
+      52% 62% at 88% 12%,
+      var(--tsb-mesh-2) 0%,
+      transparent 62%
+    ),
+    radial-gradient(
+      68% 78% at 78% 88%,
+      var(--tsb-mesh-3) 0%,
+      transparent 66%
+    ),
+    radial-gradient(
+      60% 64% at 22% 92%,
+      var(--tsb-mesh-4) 0%,
+      transparent 62%
+    );
+}
+
+.backdrop-blob {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  height: 34vmax;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(
+    to right,
+    var(--tsb-glow-2),
+    var(--tsb-glow-1)
+  );
+  opacity: 0.6;
+  animation: tsb-blob-rotate 20s infinite;
+}
+
+.backdrop-blur {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  backdrop-filter: blur(10vmax);
+  -webkit-backdrop-filter: blur(10vmax);
+}
+
+@keyframes tsb-blob-rotate {
+  from {
+    rotate: 0deg;
+  }
+
+  50% {
+    scale: 1 1.5;
+  }
+
+  to {
+    rotate: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop-blob {
+    animation: none;
+  }
+}

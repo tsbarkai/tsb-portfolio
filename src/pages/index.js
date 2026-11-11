@@ -5,3 +5,4 @@ export { AboutPage } from './AboutPage';
 export { ResumePage } from './ResumePage';
 export { SodastreamPage } from './SodastreamPage';
 export { OakAndLunaPage } from './OakAndLunaPage';
+export { HomePageNew } from './HomePageNew';

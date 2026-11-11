@@ -1,6 +1,6 @@
 .footer {
   align-items: center;
-  background-color: #f2f2f2;
+  background-color: var(--tsb-surface-alt);
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -24,7 +24,7 @@
 }
 
 .footer .text-wrapper {
-  color: #000000;
+  color: var(--tsb-ink);
   font-family: var(--portfolio-site-text-2-MEDIUM-font-family);
   font-size: var(--portfolio-site-text-2-MEDIUM-font-size);
   font-style: var(--portfolio-site-text-2-MEDIUM-font-style);
@@ -54,11 +54,11 @@
 }
 
 .footer .div-wrapper:hover {
-  color: rgba(0, 0, 0, 0.5);
+  color: var(--tsb-muted);
 }
 
 .footer .p {
-  color: #000000;
+  color: var(--tsb-ink);
   font-family: 'Outfit', Helvetica;
   font-size: 12px;
   font-weight: 300;

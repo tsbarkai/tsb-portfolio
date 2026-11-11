@@ -1,0 +1,1 @@
+export { AhavaPage } from './AhavaPage';

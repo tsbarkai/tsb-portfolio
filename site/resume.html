@@ -86,6 +86,21 @@ p[style*="#9a9da0"],p[style*="rgb(154, 157, 160)"]{color:#ffffff !important}
 p[style*="#222222"],p[style*="rgb(34, 34, 34)"]{color:#ffffff !important}
 p[style*="#9a9da0"]{color:#ffffff !important}
 div[style*="#222222"],div[style*="rgb(34, 34, 34)"],div[style*="#222222"] p,div[style*="rgb(34, 34, 34)"] p{color:#ffffff !important}
+/* Hero, same as the About page. */
+.hero-bg{background-color:#1c1b19;background-image:linear-gradient(rgba(17,17,17,0.5),rgba(17,17,17,0.5)),url(/assets/img/e4a081c97858fcdb815167f8250816a6.jpg);background-size:cover;background-position:center 55%;background-repeat:no-repeat}
+header{transition:opacity .2s ease}
+@keyframes hf{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.hero-fade{animation:hf 1s ease-out both}
+.name-fade{animation:hf 1.1s ease-out .4s both}
+.hero-fade.d1{animation-delay:.2s}
+.hero-fade.d2{animation-delay:.6s}
+.arrow-fade{animation:hf 1s ease-out 1.2s both}
+@keyframes arrow-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(10px)}}
+.scroll-arrow{animation:arrow-bob 1.8s ease-in-out infinite}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){.hero-fade,.name-fade,.arrow-fade,.scroll-arrow{animation:none}html{scroll-behavior:auto}}
+.res > header.res-header{background:none !important}
+
 </style>
 <link rel="stylesheet" href="/css/responsive.css">
 <link rel="stylesheet" href="/css/white.css">
@@ -100,7 +115,8 @@ div[style*="#222222"],div[style*="rgb(34, 34, 34)"],div[style*="#222222"] p,div[
 <body class="page-resume">
 <div class="res" style="position: relative; min-height: 100vh; background: #0d0d0d; color: #f5f5f0; font-family: 'DM Sans', Helvetica, Arial, sans-serif">
 
-<header style="position: sticky; top: 0; z-index: 10; background: rgba(255, 255, 255, 0.94); padding: 12px max(32px, calc((100% - 1376px) / 2)); display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; box-sizing: border-box">
+<canvas data-hero-trail="true" aria-hidden="true" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; display: block; pointer-events: none; z-index: 5"></canvas>
+<header class="res-header" style="position: fixed; top: 0; left: 0; right: 0; z-index: 10; padding: 12px max(32px, calc((100% - 1376px) / 2)); display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; box-sizing: border-box">
 <a href="/" aria-label="Talia Sirelle Barkai, home" style="display: block; padding: 8px 0; line-height: 0; border: 0"><img src="/assets/img/af6c41b8f47a122b3432ab1fdeab2ca6.svg" alt="tsb" style="display: block; height: 34px; width: auto"></a>
 <nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
 <div class="wm" style="display: inline-block; font-family: 'DM Sans', Helvetica, Arial, sans-serif"><a class="wm-trigger" href="#work-menu" aria-haspopup="true" aria-expanded="false" style="position: relative; display: inline-block; color: #111111; text-decoration: none; font-size: 15px; padding: 12px 10px">work.<span class="wm-dash" aria-hidden="true" style="position: absolute; left: 50%; bottom: 4px; width: 18px; height: 3px; margin-left: -9px; border-radius: 2px; background: currentColor; transform: scaleX(0); transition: transform .25s ease; pointer-events: none"></span></a><button type="button" class="wm-theme" aria-label="Switch to light mode" title="Switch to light mode"><svg class="wm-i-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><svg class="wm-i-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg></button></div>
@@ -109,14 +125,16 @@ div[style*="#222222"],div[style*="rgb(34, 34, 34)"],div[style*="#222222"] p,div[
 </nav>
 </header>
 
-<section class="res-hero" style="min-height: max(50svh, 380px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding: 48px 32px; box-sizing: border-box">
-<div class="name-knock"><div class="k">
-<h1 aria-label="talia sirelle barkai" class="name-fade" style="margin: 0; font-size: clamp(48px, 7.5vw, 112px); line-height: 1.05; font-weight: 700; letter-spacing: -0.03em; color: #ffffff; text-align: center"><span aria-hidden="true" style="display:flex;flex-wrap:wrap;justify-content:center;gap:0 0.28em"><span style="display:inline-block;white-space:nowrap"><span class="fl" style="animation-duration: 3.2s; animation-delay: -0.8s">t</span><span class="fl" style="animation-duration: 2.99s; animation-delay: -1.1s">a</span><span class="fl" style="animation-duration: 3.38s; animation-delay: -1.3s">l</span><span class="fl" style="animation-duration: 3.24s; animation-delay: -0.22s">i</span><span class="fl" style="animation-duration: 2.67s; animation-delay: -0.6s">a</span></span><span style="display:inline-block;white-space:nowrap"><span class="fl" style="animation-duration: 3.05s; animation-delay: -0.45s">s</span><span class="fl" style="animation-duration: 2.84s; animation-delay: -1.52s">i</span><span class="fl" style="animation-duration: 3.2s; animation-delay: -0.8s">r</span><span class="fl" style="animation-duration: 2.99s; animation-delay: -1.1s">e</span><span class="fl" style="animation-duration: 3.38s; animation-delay: -1.3s">l</span><span class="fl" style="animation-duration: 3.24s; animation-delay: -0.22s">l</span><span class="fl" style="animation-duration: 2.67s; animation-delay: -0.6s">e</span></span><span style="display:inline-block;white-space:nowrap"><span class="fl" style="animation-duration: 3.05s; animation-delay: -0.45s">b</span><span class="fl" style="animation-duration: 2.84s; animation-delay: -1.52s">a</span><span class="fl" style="animation-duration: 3.2s; animation-delay: -0.8s">r</span><span class="fl" style="animation-duration: 2.99s; animation-delay: -1.1s">k</span><span class="fl" style="animation-duration: 3.38s; animation-delay: -1.3s">a</span><span class="fl" style="animation-duration: 3.24s; animation-delay: -0.22s">i</span></span></span></h1>
-</div></div>
-<p class="name-fade" style="margin: 0; font-size: 20px; line-height: 1.5; color: #ffffff; text-align: center">I’m a Product Designer who designs and builds with AI.</p>
+<section id="top" class="hero-bg" style="position: sticky; top: 0; z-index: 0; color: #ffffff">
+<div style="min-height: 100svh; max-width: 1440px; margin: 0 auto; padding: 140px 32px 96px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; gap: 40px">
+<p class="hero-fade d1" style="margin: 0 0 -8px; font-size: 15px; letter-spacing: 0.04em; color: #ffffff">Born in NY · Based in TLV</p>
+<h1 aria-label="resume" class="name-fade" style="margin: 0; font-size: clamp(88px, 10vw, 150px); line-height: 1; font-weight: 700; letter-spacing: -0.03em"><span aria-hidden="true"><span class="fl" style="animation-duration: 3.2s; animation-delay: -0.8s">r</span><span class="fl" style="animation-duration: 2.99s; animation-delay: -0.45s">e</span><span class="fl" style="animation-duration: 3.38s; animation-delay: -0.22s">s</span><span class="fl" style="animation-duration: 3.24s; animation-delay: -1.1s">u</span><span class="fl" style="animation-duration: 2.67s; animation-delay: -1.52s">m</span><span class="fl" style="animation-duration: 3.05s; animation-delay: -0.6s">e</span></span></h1>
+<p class="hero-fade d2" style="margin: 0; max-width: 640px; font-size: 20px; line-height: 1.5; color: #ffffff; text-wrap: balance">talia sirelle barkai</p>
+<div class="arrow-fade"><a href="#resume" aria-label="Scroll down to read more" class="scroll-arrow" style="display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; color: #ffffff"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16"></path><path d="M5 13l7 7 7-7"></path></svg></a></div>
+</div>
 </section>
 
-<main id="top" style="max-width: 1100px; margin: 0 auto; padding: 56px 32px 80px; box-sizing: border-box">
+<div id="resume" class="res-body" style="position: relative; z-index: 1; background: #ffffff; box-shadow: 0 -24px 48px rgba(0, 0, 0, 0.25)"><main style="max-width: 1100px; margin: 0 auto; padding: 56px 32px 80px; box-sizing: border-box">
 <p style="margin: 0; font-size: 15px; font-weight: 700">experience.</p>
 <div class="job" style="display: flex; flex-wrap: wrap; gap: 24px 64px; padding: 56px 0">
 <div style="flex: 1 1 360px; min-width: 0">
@@ -189,7 +207,7 @@ div[style*="#222222"],div[style*="rgb(34, 34, 34)"],div[style*="#222222"] p,div[
 </div>
 <div style="height: 1px; background: #ececec"></div>
 <div style="padding-top: 48px; text-align: center"><a class="dl" href="/assets/Talia-Barkai-Resume.pdf" target="_blank" rel="noopener" style="display: inline-block; color: #D6246E; text-decoration: none; padding: 8px 0 4px; font-size: 16px">download full resume</a></div>
-</main>
+</main></div>
 
 <footer class="ft" id="contact" style="position: relative; z-index: 2; width: 100%; background: #0d0d0d; color: #f5f5f0; border-top: 1px solid #262626; padding: 56px 32px 40px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; font-family: 'DM Sans', Helvetica, Arial, sans-serif">
 <a href="/" aria-label="Talia Sirelle Barkai, home" style="display: block; line-height: 0; margin-bottom: 14px"><img class="ft-logo" src="/assets/img/af6c41b8f47a122b3432ab1fdeab2ca6.svg" alt="tsb" style="display: block; height: 36px; width: auto"></a>

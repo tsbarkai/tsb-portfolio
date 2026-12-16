@@ -47,10 +47,10 @@ html,body{overflow-x:clip}
   .page-home .tile-label{display:none}
 
   /* ---- About ---- */
-  .page-about #top > div{padding:120px 20px 64px !important;gap:28px !important}
-  .page-about #top p.d1{font-size:13px !important}
-  .page-about #top h1{font-size:clamp(64px,20vw,88px) !important}
-  .page-about #top p.d2{font-size:16px !important;line-height:1.55 !important}
+  .page-about #top > div,.page-resume #top > div{padding:120px 20px 64px !important;gap:28px !important}
+  .page-about #top p.d1,.page-resume #top p.d1{font-size:13px !important}
+  .page-about #top h1,.page-resume #top h1{font-size:clamp(64px,20vw,88px) !important}
+  .page-about #top p.d2,.page-resume #top p.d2{font-size:16px !important;line-height:1.55 !important}
   .page-about .about-body{padding:56px 20px 72px !important}
   .page-about .about-body > div{font-size:18px !important}
 

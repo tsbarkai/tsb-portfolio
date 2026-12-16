@@ -6,6 +6,36 @@
   var reduceMQ = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
 
   // ---------- Dark / light theme. Dark is the default. ----------
+  // Header tone: white logo and links over a photo, dark ones over the white page. The logo and the links each
+  // look at what is right under them; if either sits on white, the whole header goes dark.
+  var PHOTO = '.hero-bg, .banner, .brand-header + div, .bt, img, picture, video';
+  function underIsPhoto(el) {
+    var r = el.getBoundingClientRect();
+    if (!r.width) return true;
+    var stack = doc.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+    for (var i = 0; i < stack.length; i++) {
+      var e = stack[i];
+      if (e.closest('header')) continue;
+      return !!e.closest(PHOTO);
+    }
+    return false;
+  }
+  var toneRaf = null;
+  function tone() {
+    toneRaf = null;
+    var hdr = doc.querySelector('header');
+    if (!hdr) return;
+    var logo = hdr.querySelector(':scope > a'), nav = hdr.querySelector(':scope > nav');
+    var dark = (logo && !underIsPhoto(logo)) || (nav && !underIsPhoto(nav));
+    hdr.classList.toggle('tone-dark', !!dark);
+  }
+  function toneSoon() { if (toneRaf === null) toneRaf = window.requestAnimationFrame(tone); }
+  window.addEventListener('scroll', toneSoon, { passive: true });
+  window.addEventListener('resize', toneSoon);
+  window.addEventListener('load', toneSoon);
+  doc.addEventListener('DOMContentLoaded', toneSoon);
+  setTimeout(toneSoon, 0);
+
   function currentTheme() { return root.getAttribute('data-theme') === 'light' ? 'light' : 'dark'; }
   function applyTheme(t) {
     root.setAttribute('data-theme', t);
@@ -17,7 +47,7 @@
     }
   }
   // The site is always shown in light mode (white background); the toggle is hidden.
-  var FORCE_THEME = 'light';
+  var FORCE_THEME = 'white';
   applyTheme(FORCE_THEME);
   doc.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('.wm-theme');

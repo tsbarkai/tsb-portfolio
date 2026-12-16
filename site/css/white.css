@@ -1,0 +1,60 @@
+/* White theme: white page, dark text. Photos, their dark overlays and the header over photos stay as designed
+   (white logo and menu over a photo, dark over white: js/site.js sets header.tone-dark). */
+html[data-theme="white"],html[data-theme="white"] body{background:#ffffff !important}
+html[data-theme="white"] body > div:not(.tile-cursor){background:#ffffff !important;color:#111111 !important}
+html[data-theme="white"] section:not(.hero-bg){background:#ffffff !important}
+
+/* ---- Header: dark logo and links when the header is over white ---- */
+html[data-theme="white"] header.tone-dark > a > img{filter:brightness(0)}
+html[data-theme="white"] header.tone-dark > nav > a,html[data-theme="white"] header.tone-dark .wm-trigger{color:#111111 !important}
+html[data-theme="white"] header > a > img,html[data-theme="white"] header > nav > a,html[data-theme="white"] header .wm-trigger{transition:color .2s ease,filter .2s ease}
+
+/* ---- Work menu panel ---- */
+html[data-theme="white"] .wm-panel{background:#ffffff !important;color:#111111 !important;box-shadow:0 12px 32px rgba(0,0,0,0.12) !important}
+html[data-theme="white"] .wm-nav a,html[data-theme="white"] .wm-nav a:hover,html[data-theme="white"] .wm-nav a:focus-visible,html[data-theme="white"] .wm-nav a[aria-expanded="true"]{color:#111111 !important}
+html[data-theme="white"] .wm-logo{filter:brightness(0) !important}
+
+/* ---- Home ---- */
+html[data-theme="white"] .st-p{color:#111111}
+html[data-theme="white"] #statement{box-shadow:0 -24px 48px rgba(0,0,0,0.12)}
+
+/* ---- About ---- */
+html[data-theme="white"] .about-body,html[data-theme="white"] .about-body p,html[data-theme="white"] .about-body a{color:#222222 !important}
+html[data-theme="white"] .about-body a{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+html[data-theme="white"] .about-body a:hover{color:#D6246E !important}
+
+/* ---- Resume ---- */
+html[data-theme="white"] .res{background:#ffffff !important;color:#111111 !important}
+html[data-theme="white"] .res > header{background:rgba(255,255,255,0.94) !important}
+html[data-theme="white"] .res a,html[data-theme="white"] .res nav a{color:#111111 !important;border-color:#111111 !important}
+html[data-theme="white"] .res a:hover{color:#D6246E !important}
+html[data-theme="white"] .res a.dl{color:#D6246E !important}
+html[data-theme="white"] .res h3{color:#111111 !important}
+html[data-theme="white"] .res p[style*="#5e6266"]{color:#5e6266 !important}
+html[data-theme="white"] .res p[style*="#9a9da0"]{color:#8a8d90 !important}
+html[data-theme="white"] .res p[style*="#222222"],html[data-theme="white"] .res div[style*="#222222"],html[data-theme="white"] .res div[style*="#222222"] p{color:#222222 !important}
+html[data-theme="white"] .res div[style*="#ececec"]{background:#ececec !important}
+html[data-theme="white"] .res-hero > p{color:#222222 !important}
+/* The name: the gradient shows through black letters on a white block (the dark theme did the reverse). */
+html[data-theme="white"] .name-knock{mix-blend-mode:darken;background-color:#ffffff}
+html[data-theme="white"] .name-knock .k{background:#ffffff;mix-blend-mode:screen}
+html[data-theme="white"] .res .name-knock h1{color:#000000 !important}
+
+/* ---- Brand pages ---- */
+html[data-theme="white"] .page-brand p[style*="#222222"],html[data-theme="white"] .page-brand p[style*="rgb(34, 34, 34)"]{color:#222222 !important}
+html[data-theme="white"] .page-brand p[style*="#333333"],html[data-theme="white"] .page-brand p[style*="rgb(51, 51, 51)"]{color:#555555 !important}
+html[data-theme="white"] .page-brand figcaption{color:#555555 !important}
+html[data-theme="white"] .page-brand .work-text .work-body,html[data-theme="white"] .page-brand .work-body{color:#222222 !important}
+html[data-theme="white"] .page-brand .work-sec a,html[data-theme="white"] .page-brand .meta-row a{color:#111111 !important}
+html[data-theme="white"] .page-brand .work-sec a:hover,html[data-theme="white"] .page-brand .meta-row a:hover{color:#D6246E !important}
+html[data-theme="white"] [data-floatphone] > div,html[data-theme="white"] [data-floatdesktop] > div{background:transparent !important}
+html[data-theme="white"] .img-placeholder{background:#f4f4f2 !important;border-color:#cfcfcf !important;color:#8a8680 !important}
+html[data-theme="white"] section[data-morework]{color:#111111 !important}
+html[data-theme="white"] .mw-arrow{color:#111111}
+
+/* ---- Footer ---- */
+html[data-theme="white"] .ft{background:#ffffff !important;color:#111111 !important;border-top-color:#e6e6e6 !important}
+html[data-theme="white"] .ft a{color:#111111}
+html[data-theme="white"] .ft a:hover{color:#D6246E}
+html[data-theme="white"] .ft .ft-logo{filter:brightness(0) !important}
+html[data-theme="white"] .ft img[alt="LinkedIn"]{filter:none !important}

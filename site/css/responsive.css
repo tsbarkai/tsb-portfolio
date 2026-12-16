@@ -1,0 +1,72 @@
+/* Shared additions on top of the design's own CSS: the theme icon, and the phone layout
+   (the desktop pages, tightened for small screens instead of separate mobile pages). */
+
+/* Dark / light toggle: sun while dark, moon while light. */
+.wm-theme .wm-i-moon{display:none}
+html[data-theme="light"] .wm-theme .wm-i-sun{display:none}
+html[data-theme="light"] .wm-theme .wm-i-moon{display:block}
+.wm-theme svg{display:block}
+
+/* LinkedIn icon: the design's filter turned the whole icon into a white square; invert keeps the "in" visible. */
+.ft img[alt="LinkedIn"]{filter:invert(1)}
+
+/* No sideways wobble on small screens. */
+html,body{overflow-x:clip}
+
+@media (max-width: 700px){
+  /* ---- Header: smaller logo and links, 20px side margins ---- */
+  header{padding-left:20px !important;padding-right:20px !important}
+  header:not(.brand-header){padding-top:8px !important;padding-bottom:8px !important}
+  .brand-header > *{margin-top:8px}
+  header > a img{height:28px !important}
+  header > nav{gap:0 !important}
+  header > nav > a,header .wm-trigger{font-size:14px !important;padding:14px 7px !important}
+  header > nav:has(.wm-theme){padding-right:40px}
+  .wm-theme{top:14px;right:20px}
+  .brand-header .wm-theme{opacity:var(--hv,1);transition:color .2s ease,border-color .2s ease}
+
+  /* ---- Home hero: the name stacks one word per line ---- */
+  .page-home #top > div{padding:120px 20px 64px !important}
+  .page-home #top p.hero-fade:first-child{font-size:13px !important;margin-bottom:16px !important}
+  .page-home #top .name-fade{font-size:clamp(44px,14vw,56px) !important;margin:0 0 22px !important;width:100%}
+  .page-home #top h1{flex-direction:column !important;align-items:flex-start !important;gap:0.04em}
+  .page-home #top h1 > span{margin-left:0 !important;animation-name:none !important}
+  .page-home #top .name-fade + p{font-size:16px !important;line-height:1.55 !important}
+  .page-home #top .scroll-arrow{margin-top:32px !important}
+  .page-home .tile-label{display:none}
+
+  /* ---- About ---- */
+  .page-about #top > div{padding:120px 20px 64px !important;gap:28px !important}
+  .page-about #top p.d1{font-size:13px !important}
+  .page-about #top h1{font-size:clamp(64px,20vw,88px) !important}
+  .page-about #top p.d2{font-size:16px !important;line-height:1.55 !important}
+  .page-about .about-body{padding:56px 20px 72px !important}
+  .page-about .about-body > div{font-size:18px !important}
+
+  /* ---- Resume ---- */
+  .page-resume .res-hero{padding:40px 20px !important;min-height:max(42svh,300px) !important}
+  .page-resume .res-hero > p{font-size:16px !important}
+  .page-resume .name-knock .k{padding:2.4vw 3.6vw}
+  .page-resume main{padding:32px 20px 56px !important}
+  .page-resume main .job{gap:20px !important;padding:36px 0 !important}
+  .page-resume main h3{font-size:26px !important}
+
+  /* ---- Brand pages ---- */
+  .page-brand section:not([data-morework]){padding-left:20px !important;padding-right:20px !important}
+  .page-brand section.meta-row{padding-top:40px !important;padding-bottom:48px !important;gap:28px !important}
+  .page-brand .work-sec{padding-bottom:56px !important}
+  .page-brand .work-sec,.page-brand .work-sec > div{gap:56px !important}
+  .page-brand .work-text{gap:28px !important}
+  .page-brand .brand-header + div{height:min(460px,64svh) !important}
+  .page-brand .banner img:not(.banner-logo){height:min(460px,64svh) !important}
+  .page-brand .banner img.banner-mb{height:auto !important;aspect-ratio:1400 / 1606}
+  .page-brand .banner-logo{width:min(220px,44vw) !important}
+
+  /* ---- Footer ---- */
+  .ft{padding:44px 20px 32px !important}
+  .ft .ft-logo{height:30px !important}
+  .ft .ft-title{font-size:18px !important}
+  .ft .ft-mail{font-size:15px !important}
+  .ft .ft-icon{width:20px !important}
+  .ft .ft-tiny{font-size:12px !important}
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "echo 'static site: nothing to install'",
+  "buildCommand": "echo 'static site: nothing to build'",
+  "outputDirectory": "site",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/homepage", "destination": "/", "permanent": true },
+    { "source": "/myka", "destination": "/work/myka", "permanent": true },
+    { "source": "/ahava", "destination": "/work/ahava", "permanent": true },
+    { "source": "/sodastream", "destination": "/work/sodastream", "permanent": true },
+    { "source": "/oak-and-luna", "destination": "/work/oak-and-luna", "permanent": true }
+  ],
+  "headers": [
+    {
+      "source": "/assets/img/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    }
+  ]
+}

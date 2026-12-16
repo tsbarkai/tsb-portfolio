@@ -1,1 +1,0 @@
-export { MykaPage } from './MykaPage';

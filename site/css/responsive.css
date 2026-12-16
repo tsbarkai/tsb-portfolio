@@ -10,6 +10,10 @@ html[data-theme="light"] .wm-theme .wm-i-moon{display:block}
 /* LinkedIn icon: the design's filter turned the whole icon into a white square; invert keeps the "in" visible. */
 .ft img[alt="LinkedIn"]{filter:invert(1)}
 
+/* Homepage brands carousel: full-height tiles, edge to edge (no gaps). On a phone a tile is as wide as the screen. */
+.hs{--th:100vh;--tw:min(calc(100vh * 0.8), 100vw)}
+.hs-track{gap:0 !important}
+
 /* No sideways wobble on small screens. */
 html,body{overflow-x:clip}
 

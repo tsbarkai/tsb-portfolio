@@ -61,8 +61,8 @@
         var c = t.offsetLeft + t.offsetWidth / 2 + x;
         var f = Math.max(0, 1 - Math.abs(c - vw / 2) / step);
         var e = f * f * (3 - 2 * f);
+        // Tiles sit edge to edge at full height, so only the fade marks the one in the middle (no shrinking).
         t.style.opacity = (0.12 + 0.88 * e).toFixed(3);
-        t.style.transform = 'scale(' + (0.84 + 0.16 * e).toFixed(3) + ')';
       }
     };
     var onScroll = function () { if (raf === null) raf = window.requestAnimationFrame(paint); };

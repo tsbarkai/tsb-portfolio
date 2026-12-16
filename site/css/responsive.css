@@ -35,16 +35,11 @@ html[data-theme="light"] .wm-theme .wm-i-moon{display:block}
 /* Home hero: the same height and placement as About and Resume (no jump when the phone's address bar moves). */
 .page-home #top > div{min-height:100svh !important}
 
-/* Regular scroll: the hero no longer stays put under the next section. Its photo moves at a slower
-   pace (parallax), and the sections fade up as they come into view. */
+/* Regular scroll: the hero no longer stays put under the next section. The sections fade up as they come into view. */
 #top.hero-bg{position:relative !important;overflow:hidden;isolation:isolate;background-attachment:scroll !important}
-#top.hero-bg.px-on{background-image:none !important}
-.px-bg,#top > .px-bg{padding:0 !important;margin:0 !important;min-height:0 !important;max-width:none !important;box-sizing:border-box}
-.px-bg{position:absolute;left:0;right:0;top:0;height:100%;z-index:-1;background-size:cover;background-repeat:no-repeat;will-change:transform;pointer-events:none}
 .scroll-hold{display:none !important}
 #statement,.about-body,.res-body{box-shadow:none !important}
 .brand-header + *{position:relative !important}
-.banner > img:first-child,.banner > picture:first-child img{will-change:transform}
 .rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease-out,transform .9s ease-out}
 .hs .bt.rv{transform:none}
 .rv.rv-in{opacity:1;transform:none}

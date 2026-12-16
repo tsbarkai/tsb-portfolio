@@ -204,49 +204,6 @@
     a.addEventListener('mouseleave', function () { a.style.opacity = '1'; });
   });
 
-  // ---------- Hero photos scroll away at a slower pace (parallax) ----------
-  (function () {
-    if (reduceMQ.matches) return;
-    var layers = [];
-    var hero = document.querySelector('#top.hero-bg');
-    if (hero) {
-      var cs = window.getComputedStyle(hero);
-      // The section's photo sits under a dark wash: both move together on their own layer.
-      var bg = document.createElement('div');
-      bg.className = 'px-bg';
-      bg.setAttribute('aria-hidden', 'true');
-      bg.style.backgroundImage = cs.backgroundImage;
-      bg.style.backgroundPosition = cs.backgroundPosition;
-      bg.style.backgroundColor = cs.backgroundColor;
-      hero.insertBefore(bg, hero.firstChild);
-      hero.classList.add('px-on');
-      layers.push({ box: hero, el: bg, rate: 0.4 });
-      var content = Array.prototype.filter.call(hero.children, function (c) { return c.tagName === 'DIV' && c !== bg; })[0];
-      if (content) layers.push({ box: hero, el: content, rate: 0.18, fade: true });
-    }
-    var banner = document.querySelector('.banner');
-    if (banner) {
-      var img = banner.querySelector(':scope > img:first-child, :scope > picture:first-child img');
-      if (img) layers.push({ box: banner, el: img, rate: 0.35 });
-    }
-    if (!layers.length) return;
-    var raf = null;
-    var paint = function () {
-      raf = null;
-      layers.forEach(function (l) {
-        var r = l.box.getBoundingClientRect();
-        var s = Math.max(0, -r.top);
-        if (s > r.height) return;
-        l.el.style.transform = 'translate3d(0,' + (s * l.rate).toFixed(1) + 'px,0)';
-        if (l.fade) l.el.style.opacity = String(Math.max(0, 1 - s / (r.height * 0.75)).toFixed(3));
-      });
-    };
-    var on = function () { if (raf === null) raf = window.requestAnimationFrame(paint); };
-    paint();
-    window.addEventListener('scroll', on, { passive: true });
-    window.addEventListener('resize', on, { passive: true });
-  })();
-
   // ---------- Sections fade up as they come into view (home, about, resume) ----------
   (function () {
     if (reduceMQ.matches || typeof IntersectionObserver === 'undefined') return;

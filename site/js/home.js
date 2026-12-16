@@ -10,6 +10,37 @@
   // ---------- Name letters lift toward the cursor (after the intro animation) ----------
   if (window.TSB && window.TSB.nameHover) window.TSB.nameHover(document.querySelector('#top h1'), { delay: 3500 });
 
+  // ---------- Phones: "tsb" sits in a row, then the words glide onto their own lines as they open ----------
+  (function () {
+    var h1 = document.querySelector('#top h1');
+    if (!h1) return;
+    var words = Array.prototype.slice.call(h1.children);
+    var done = false;
+    var stack = function (animate) {
+      if (done) return; done = true;
+      if (!animate || reduce.matches) { h1.classList.add('stacked'); return; }
+      var before = words.map(function (w) { return w.getBoundingClientRect(); });
+      h1.classList.add('stacked');
+      words.forEach(function (w, i) {
+        var a = w.getBoundingClientRect();
+        w.style.transition = 'none';
+        w.style.transform = 'translate(' + (before[i].left - a.left) + 'px,' + (before[i].bottom - a.bottom) + 'px)';
+      });
+      h1.getBoundingClientRect();
+      words.forEach(function (w, i) {
+        w.style.transition = 'transform 1s cubic-bezier(.2,.7,.2,1) ' + (i * 0.06) + 's';
+        w.style.transform = '';
+      });
+    };
+    var mq = window.matchMedia('(max-width: 700px)');
+    if (!mq.matches) return;
+    var rest = h1.querySelector('.rest');
+    var cs = rest ? window.getComputedStyle(rest) : null;
+    if (!cs || cs.animationName === 'none' || reduce.matches) { stack(false); return; }
+    h1.addEventListener('animationstart', function (e) { if (/^rest-in/.test(e.animationName)) stack(true); });
+    setTimeout(function () { stack(true); }, 3200);
+  })();
+
   // ---------- Statement section: the words light up one by one as you scroll ----------
   (function () {
     var sec = document.getElementById('statement');
@@ -42,10 +73,25 @@
     if (!track || !track.children.length) return;
     if (reduce.matches) { sec.classList.add('hs-static'); return; }
     var total = 0, raf = null, lastW = 0;
+    var stp = document.querySelector('#statement .st-p');
     var measure = function () {
+      // The first tile lines up with the statement's first letter, and the last one ends at its right edge.
+      if (stp) sec.style.setProperty('--hs-l', Math.max(16, Math.round(stp.getBoundingClientRect().left)) + 'px');
       total = Math.max(0, track.scrollWidth - window.innerWidth);
       sec.style.height = (total + window.innerHeight) + 'px';
       lastW = window.innerWidth;
+      // Phones: a snap point for each brand, so a swipe lands on one whole image.
+      Array.prototype.forEach.call(sec.querySelectorAll('.hs-snap'), function (m) { m.remove(); });
+      if (window.matchMedia('(max-width: 700px)').matches && track.children.length > 1) {
+        var step = track.children[1].offsetLeft - track.children[0].offsetLeft;
+        for (var i = 0; i < track.children.length; i++) {
+          var m = document.createElement('div');
+          m.className = 'hs-snap';
+          m.setAttribute('aria-hidden', 'true');
+          m.style.top = Math.min(i * step, total) + 'px';
+          sec.appendChild(m);
+        }
+      }
     };
     var paint = function () {
       raf = null;
@@ -53,17 +99,6 @@
       var p = total > 0 ? Math.max(0, Math.min(1, -r.top / total)) : 0;
       var x = -p * total;
       track.style.transform = 'translate3d(' + x + 'px, 0, 0)';
-      // The tile in the middle is sharp and full size. The ones beside it fade and shrink.
-      var tiles = track.children, vw = window.innerWidth;
-      var step = tiles.length > 1 ? (tiles[1].offsetLeft - tiles[0].offsetLeft) : (tiles[0].offsetWidth || 1);
-      for (var i = 0; i < tiles.length; i++) {
-        var t = tiles[i];
-        var c = t.offsetLeft + t.offsetWidth / 2 + x;
-        var f = Math.max(0, 1 - Math.abs(c - vw / 2) / step);
-        var e = f * f * (3 - 2 * f);
-        // Tiles sit edge to edge at full height, so only the fade marks the one in the middle (no shrinking).
-        t.style.opacity = (0.12 + 0.88 * e).toFixed(3);
-      }
     };
     var onScroll = function () { if (raf === null) raf = window.requestAnimationFrame(paint); };
     // Phones fire resize while the address bar slides in and out; only re-measure when the width changes

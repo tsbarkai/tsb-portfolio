@@ -17,9 +17,37 @@ html[data-theme="light"] .wm-theme .wm-i-moon{display:block}
 /* LinkedIn icon: the design's filter turned the whole icon into a white square; invert keeps the "in" visible. */
 .ft img[alt="LinkedIn"]{filter:invert(1)}
 
-/* Homepage brands carousel: full-height tiles, edge to edge (no gaps). On a phone a tile is as wide as the screen. */
-.hs{--th:100vh;--tw:min(calc(100vh * 0.8), 100vw)}
-.hs-track{gap:0 !important}
+/* Homepage statement: more room around it. */
+#statement{padding-top:clamp(140px,24vh,280px) !important}
+#statement .st-p{margin-bottom:clamp(110px,18vh,220px) !important}
+
+/* Homepage brands carousel: starts at the statement's left edge and slides left from there.
+   Tiles a bit smaller than full height, 8px apart, no fading. JS sets the exact left inset. */
+.hs{--th:min(76vh,760px,calc((100vw - 56px) * 1.25));--tw:calc(var(--th) * 0.8);--hs-l:max(clamp(20px,4vw,56px),calc((100vw - 1360px) / 2))}
+.hs-track{gap:8px !important;padding:0 var(--hs-l) !important}
+.hs .bt{opacity:1 !important}
+/* Phones: one brand fills the width at a time, and the scroll settles on each one (home.js adds snap points). */
+@media (max-width: 700px){
+  .hs{--tw:calc(100vw - 2 * var(--hs-l));--th:min(calc((100vw - 2 * var(--hs-l)) * 1.25),76svh)}
+  html:has(.hs-snap){scroll-snap-type:y proximity}
+}
+.hs-snap{position:absolute;left:0;width:1px;height:1px;pointer-events:none;scroll-snap-align:start;scroll-snap-stop:always}
+/* Home hero: the same height and placement as About and Resume (no jump when the phone's address bar moves). */
+.page-home #top > div{min-height:100svh !important}
+
+/* Regular scroll: the hero no longer stays put under the next section. Its photo moves at a slower
+   pace (parallax), and the sections fade up as they come into view. */
+#top.hero-bg{position:relative !important;overflow:hidden;isolation:isolate;background-attachment:scroll !important}
+#top.hero-bg.px-on{background-image:none !important}
+.px-bg{position:absolute;left:0;right:0;top:0;height:100%;z-index:-1;background-size:cover;background-repeat:no-repeat;will-change:transform;pointer-events:none}
+.scroll-hold{display:none !important}
+#statement,.about-body,.res-body{box-shadow:none !important}
+.brand-header + *{position:relative !important}
+.banner > img:first-child,.banner > picture:first-child img{will-change:transform}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease-out,transform .9s ease-out}
+.hs .bt.rv{transform:none}
+.rv.rv-in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){.rv{opacity:1;transform:none;transition:none}}
 
 /* No sideways wobble on small screens. */
 html,body{overflow-x:clip}
@@ -40,8 +68,10 @@ html,body{overflow-x:clip}
   .page-home #top > div{padding:120px 20px 64px !important}
   .page-home #top p.hero-fade:first-child{font-size:13px !important;margin-bottom:16px !important}
   .page-home #top .name-fade{font-size:clamp(44px,14vw,56px) !important;margin:0 0 22px !important;width:100%}
-  .page-home #top h1{flex-direction:column !important;align-items:flex-start !important;gap:0.04em}
-  .page-home #top h1 > span{margin-left:0 !important;animation-name:none !important}
+  /* The name starts as "tsb" in a row, then each word opens onto its own line (home.js). */
+  .page-home #top h1{flex-wrap:nowrap !important}
+  .page-home #top h1.stacked{flex-direction:column !important;align-items:flex-start !important;gap:0.04em}
+  .page-home #top h1.stacked > span{margin-left:0 !important;animation-name:none !important}
   .page-home #top .name-fade + p{font-size:16px !important;line-height:1.55 !important}
   .page-home #top .scroll-arrow{margin-top:32px !important}
   .page-home .tile-label{display:none}

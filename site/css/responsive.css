@@ -1,6 +1,13 @@
 /* Shared additions on top of the design's own CSS: the theme icon, and the phone layout
    (the desktop pages, tightened for small screens instead of separate mobile pages). */
 
+/* The site always shows in light mode, so the dark / light toggle is hidden (and its space in the nav removed). */
+.wm-theme{display:none !important}
+header > nav:has(.wm-theme){padding-right:0 !important}
+
+/* Light mode: the white "tsb" logo flips to black like the text around it (otherwise it is white on white). */
+html[data-theme="light"] header > a > img,html[data-theme="light"] .ft .ft-logo,html[data-theme="light"] .wm-logo{filter:none !important}
+
 /* Dark / light toggle: sun while dark, moon while light. */
 .wm-theme .wm-i-moon{display:none}
 html[data-theme="light"] .wm-theme .wm-i-sun{display:none}

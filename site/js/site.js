@@ -16,7 +16,9 @@
       btns[i].setAttribute('title', label);
     }
   }
-  applyTheme((function () { try { return localStorage.getItem('tsb-theme') === 'light' ? 'light' : 'dark'; } catch (e) { return 'dark'; } })());
+  // The site is always shown in light mode (white background); the toggle is hidden.
+  var FORCE_THEME = 'light';
+  applyTheme(FORCE_THEME);
   doc.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('.wm-theme');
     if (!b) return;
@@ -25,7 +27,7 @@
     applyTheme(t);
   });
   window.addEventListener('storage', function (e) {
-    if (e.key === 'tsb-theme') applyTheme(e.newValue === 'light' ? 'light' : 'dark');
+    if (e.key === 'tsb-theme' && !FORCE_THEME) applyTheme(e.newValue === 'light' ? 'light' : 'dark');
   });
 
   // ---------- Work menu: every brand, dropping down from the top ----------
@@ -78,7 +80,7 @@
       '<div class="wm-backdrop" aria-hidden="true" style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 99; background: rgba(17, 17, 17, 0.4)"></div>' +
       '<div class="wm-panel" id="work-menu" role="dialog" aria-label="All brands" style="position: fixed; top: 0; left: 0; right: 0; z-index: 100; max-height: 100vh; overflow-y: auto; background: #0d0d0d; color: #ffffff; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35); font-family: \'DM Sans\', Helvetica, Arial, sans-serif">' +
         '<div style="padding: ' + barPad + '; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; box-sizing: border-box">' +
-          '<a href="/" data-wm-leave aria-label="Talia Sirelle Barkai, home" style="display: block; padding: 8px 0; line-height: 0"><img src="' + LOGO + '" alt="tsb" style="display: block; height: ' + (m ? 28 : 34) + 'px; width: auto"></a>' +
+          '<a href="/" data-wm-leave aria-label="Talia Sirelle Barkai, home" style="display: block; padding: 8px 0; line-height: 0"><img class="wm-logo" src="' + LOGO + '" alt="tsb" style="display: block; height: ' + (m ? 28 : 34) + 'px; width: auto"></a>' +
           '<nav class="wm-nav" aria-label="Main" style="display: flex; flex-wrap: wrap; gap: ' + (m ? '0' : '8px') + '; align-items: center; font-size: ' + fontSize + 'px">' +
             '<a href="#work-menu" data-wm-close aria-expanded="true" style="position: relative; color: #111111; text-decoration: none; padding: ' + pad + '">work.</a>' +
             '<a href="/about" data-wm-leave style="position: relative; color: #111111; text-decoration: none; padding: ' + pad + '">about.</a>' +

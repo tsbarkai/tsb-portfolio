@@ -266,5 +266,5 @@ html body.brand-myka .sq-canvas,html body.brand-theograce .sq-canvas{background:
 .rt-role{position:relative;padding:0 0 28px 28px}
 .rt-role:last-child{padding-bottom:0}
 .rt-role h3{position:relative}
-.rt-role h3::before{content:"";position:absolute;left:-28px;top:calc(0.625em - 5.5px);width:11px;height:11px;border-radius:50%;background:#9a9da0}
-.rt-role:not(:last-child)::after{content:"";position:absolute;left:4.5px;width:2px;top:calc(var(--rt-h) * 0.625);bottom:calc(var(--rt-h) * -0.625);background:#4b4f52}
+.rt-role h3::before{content:"";position:absolute;left:-28px;top:calc(0.625em - 5.5px);width:11px;height:11px;border-radius:50%;background:#111111}
+.rt-role:not(:last-child)::after{content:"";position:absolute;left:4.5px;width:2px;top:calc(var(--rt-h) * 0.625);bottom:calc(var(--rt-h) * -0.625);background:#111111}

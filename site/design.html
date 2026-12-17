@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en" data-theme="white">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>design system | talia sirelle barkai</title>
+<meta name="description" content="Talia Sirelle Barkai, Product Designer. 7+ years designing e-commerce experiences and design systems.">
+<meta property="og:title" content="design system | talia sirelle barkai">
+<meta property="og:description" content="Talia Sirelle Barkai, Product Designer. 7+ years designing e-commerce experiences and design systems.">
+<meta property="og:image" content="/assets/img/0b3c64d6acf3fa5d5bd326044d433065.jpg">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/logo192.png">
+<link rel="manifest" href="/manifest.json">
+<script>document.documentElement.setAttribute("data-theme","white");</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/tokens.css">
+<style>
+/* ---- WorkMenu ---- */
+.wm-tile .wm-zoom{transform:scale(1);transition:transform .5s ease}
+.wm-tile:hover .wm-zoom,.wm-tile:focus-visible .wm-zoom{transform:scale(1.04)}
+.wm-tile,.wm-tile:hover,.wm-tile:hover .wm-label,.wm-tile:focus-visible .wm-label{color:#111111 !important;text-decoration:none !important}
+.wm-nav a{color:#ffffff !important;text-decoration:none;position:relative}
+.wm-nav a::after{content:"";position:absolute;left:50%;bottom:4px;width:18px;height:3px;border-radius:2px;background:#D6246E;transform:translateX(-50%) scaleX(0);transition:transform .25s ease}
+.wm-nav a:hover::after,.wm-nav a:focus-visible::after,.wm-nav a[aria-expanded="true"]::after{transform:translateX(-50%) scaleX(1)}
+.wm-trigger{position:relative}
+@media (prefers-reduced-motion: reduce){.wm-nav a::after{transition:none}}
+.wm-nav a:hover,.wm-nav a:focus-visible,.wm-nav a[aria-expanded="true"]{color:#ffffff !important}
+@keyframes wm-drop{from{transform:translateY(-100%)}to{transform:none}}
+@keyframes wm-fade{from{opacity:0}to{opacity:1}}
+.wm-panel{animation:wm-drop .26s cubic-bezier(.2,.7,.2,1) both;will-change:transform}
+.wm-backdrop{animation:wm-fade .18s ease-out both}
+.wm-grid{grid-template-columns:repeat(8,minmax(0,1fr))}
+@media (max-width: 900px){.wm-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width: 520px){.wm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion: reduce){.wm-panel,.wm-backdrop{animation:none}.wm-tile .wm-zoom{transition:none}.wm-tile:hover .wm-zoom{transform:none}}
+/* Brand page links: pink, no underline, underline only on hover. */
+.work-sec a:hover,.work-sec a:focus-visible,.meta-row a:hover,.meta-row a:focus-visible{text-decoration:underline !important;text-underline-offset:5px;text-decoration-thickness:1.5px}
+/* Description and result text on the brand pages show in blue. */
+.work-text > div:nth-of-type(n+2) .work-body{color:#ffffff !important}
+/* Dark / light toggle. Dark is the default. Light flips the whole page back to white with black text. */
+header > nav:has(.wm-theme){padding-right:46px}
+.wm-theme{position:fixed;top:17px;right:max(32px, calc((100vw - 1376px) / 2));z-index:2;width:32px;height:32px;padding:0;margin:0;border-radius:50%;border:1.5px solid #f5f5f0;background:transparent;color:#f5f5f0;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:color .2s ease,border-color .2s ease}
+.wm-theme:hover,.wm-theme:focus-visible{color:#D6246E;border-color:#D6246E}
+html[data-theme="light"]{filter:invert(1) hue-rotate(180deg) brightness(1.055)}
+html[data-theme="light"] img:not(.bt *):not(.banner *):not(.wm-nav img):not(.wm-logo),html[data-theme="light"] video,html[data-theme="light"] canvas,html[data-theme="light"] .hero-bg,html[data-theme="light"] .bt,html[data-theme="light"] .banner,html[data-theme="light"] [style*="background-image"]{filter:invert(1) hue-rotate(180deg) brightness(0.948)}
+html[data-theme="light"] header > nav img{filter:none}
+/* ---- Footer ---- */
+.ft a{color:#f5f5f0}
+.ft a:hover{color:#D6246E}
+.ft img[alt="LinkedIn"]{filter:brightness(0) invert(1)}
+/* ---- page ---- */
+body.page-design{margin:0;font-family:var(--font);background:var(--c-paper)}
+.ds{font-family:var(--font);color:var(--c-text);background:var(--c-paper);padding:0 var(--site-x) 120px}
+.ds code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.85em;background:#F4F2EE;padding:2px 6px;border-radius:4px;color:var(--c-ink)}
+.ds-hero{padding:clamp(130px,20vh,200px) 0 40px;border-bottom:1px solid #ECECEC}
+.ds-eyebrow{margin:0 0 20px;font-size:var(--t-eyebrow-size);letter-spacing:var(--t-eyebrow-ls);color:var(--c-subtle)}
+.ds-h1{margin:0;font-weight:var(--w-bold);font-size:clamp(56px,9vw,120px);line-height:1;letter-spacing:-0.035em;color:var(--c-ink)}
+.ds-intro{max-width:640px;margin:28px 0 0;font-size:var(--t-intro-size);line-height:var(--t-intro-lh)}
+.ds-toc{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:36px}
+.ds-toc a,.ds-cta{color:var(--c-ink);text-decoration:none;font-size:var(--t-nav-size);transition:color var(--dur-base) var(--ease)}
+.ds-toc a:hover,.ds-toc a:focus-visible,.ds-cta:hover,.ds-cta:focus-visible{color:var(--c-pink)}
+.ds-sec{padding:72px 0;border-bottom:1px solid #ECECEC;scroll-margin-top:80px}
+.ds-label{margin:0 0 8px;font-size:var(--t-label-size);font-weight:var(--w-bold);color:var(--c-pink)}
+.ds-h2{margin:0 0 32px;font-weight:var(--w-bold);font-size:clamp(32px,4vw,48px);line-height:1.1;letter-spacing:-0.03em;color:var(--c-ink)}
+.ds-note{margin:-16px 0 32px;font-size:var(--t-meta-size);color:var(--c-subtle)}
+.ds-swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:24px 16px}
+.ds-sw{margin:0}
+.ds-chip{height:96px;border-radius:10px;border:1px solid rgba(0,0,0,.08)}
+.ds-sw figcaption{margin-top:10px;font-size:var(--t-meta-size);line-height:1.45;color:var(--c-muted)}
+.ds-sw b{display:block;color:var(--c-ink);font-size:15px}
+.ds-sw code{font-size:12px}
+.ds-type{display:flex;flex-direction:column}
+.ds-trow{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;align-items:center;padding:28px 0;border-top:1px solid #F0EEEA}
+.ds-trow:first-child{border-top:0}
+.ds-sample{min-width:0;overflow-wrap:anywhere}
+.ds-sample.on-photo{background:linear-gradient(rgba(17,17,17,.45),rgba(17,17,17,.45)),#2b2622 url(/assets/img/e4a081c97858fcdb815167f8250816a6.jpg) center/cover;padding:24px;border-radius:10px}
+.ds-name{margin:0 0 4px;font-size:15px;font-weight:var(--w-bold);color:var(--c-ink)}
+.ds-desc{margin:0;font-size:var(--t-meta-size);line-height:1.5;color:var(--c-muted)}
+.ds-tok{margin:6px 0 0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;line-height:1.5;color:var(--c-pink)}
+.ds-links{display:flex;flex-direction:column}
+.ds-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center;padding:24px 0;border-top:1px solid #F0EEEA}
+.ds-row:first-child{border-top:0}
+.ds-demo{min-height:120px;display:flex;align-items:center;justify-content:center;background:#F7F6F3;border-radius:10px;padding:24px}
+.ds-demo-dark,.ds-demo-photo{background:linear-gradient(rgba(17,17,17,.45),rgba(17,17,17,.45)),#2b2622 url(/assets/img/e4a081c97858fcdb815167f8250816a6.jpg) center/cover}
+.ds-nav{display:flex}
+.ds-nav-a{position:relative;color:var(--c-on-photo);text-decoration:none;font-size:var(--t-nav-size);padding:12px 10px}
+.ds-nav-a::after{content:"";position:absolute;left:50%;bottom:4px;width:18px;height:3px;border-radius:2px;background:var(--c-pink);transform:translateX(-50%) scaleX(0);transition:transform var(--dur-underline) var(--ease)}
+.ds-nav-a:hover::after,.ds-nav-a:focus-visible::after,.ds-nav-a.is-current::after{transform:translateX(-50%) scaleX(1)}
+.ds-text-link{font-size:var(--t-body-size);color:var(--c-text);text-decoration:none;white-space:nowrap;transition:color var(--dur-base) var(--ease)}
+.ds-text-link:hover,.ds-text-link:focus-visible{color:var(--c-pink);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px}
+.ds-list{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.ds-list-a,.ds-menu-a{font-weight:var(--w-bold);font-size:var(--t-list-size);line-height:var(--t-list-lh);letter-spacing:var(--t-list-ls);text-decoration:none;transition:color var(--dur-base) var(--ease)}
+.ds-list-a{color:var(--c-on-photo-dim)}
+.ds-menu-a{color:var(--c-ink);font-size:32px}
+.ds-arrow{display:inline-block;margin-left:var(--gap-arrow);color:var(--c-pink);opacity:0;transform:translateX(-6px);transition:opacity var(--dur-base) var(--ease),transform var(--dur-base) var(--ease)}
+.ds-list:hover .ds-list-a.is-on:not(:hover){color:var(--c-on-photo-dim)}
+.ds-list:hover .ds-list-a.is-on:not(:hover) .ds-arrow{opacity:0}
+.ds-list-a.is-on,.ds-list-a:hover,.ds-list-a:focus-visible{color:var(--c-on-photo)}
+.ds-menu-a:hover,.ds-menu-a:focus-visible{color:var(--c-pink)}
+.ds-list-a.is-on .ds-arrow,.ds-list-a:hover .ds-arrow,.ds-list-a:focus-visible .ds-arrow,.ds-menu-a:hover .ds-arrow,.ds-menu-a:focus-visible .ds-arrow{opacity:1;transform:none}
+.ds-foot-a{font-size:var(--t-body-size);color:var(--c-ink);text-decoration:none;transition:color var(--dur-base) var(--ease)}
+.ds-foot-a:hover,.ds-foot-a:focus-visible{color:var(--c-pink)}
+.ds-arrows{display:flex;gap:8px}
+.ds-arrow-btn{width:44px;height:44px;border:0;background:none;color:var(--c-ink);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;transition:opacity var(--dur-fast) var(--ease),transform var(--dur-fast) var(--ease)}
+.ds-arrow-btn:hover{opacity:.6}
+.ds-arrow-btn[data-dir="-1"]:hover{transform:translateX(-3px)}
+.ds-arrow-btn[data-dir="1"]:hover{transform:translateX(3px)}
+.ds-dots{display:flex;gap:10px}
+.ds-dot{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:#C9C6BF;cursor:pointer;transition:background var(--dur-fast) var(--ease)}
+.ds-dot.on{background:var(--c-ink)}
+.ds-dot:not(.on):hover{background:var(--c-dot-hover)}
+.ds-dot:focus-visible{outline:2px solid var(--c-ink);outline-offset:1px}
+.ds-tile{display:block;width:220px;aspect-ratio:16/10;overflow:hidden;border-radius:4px}
+.ds-tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform var(--dur-image) var(--ease)}
+.ds-tile:hover img{transform:scale(1.04)}
+.ds-icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
+.ds-icons figure{margin:0}
+.ds-ic{height:110px;display:flex;align-items:center;justify-content:center;background:#F7F6F3;border-radius:10px;color:var(--c-ink)}
+.ds-icons figcaption{margin-top:10px;font-size:15px;font-weight:var(--w-bold);color:var(--c-ink);line-height:1.4}
+.ds-icons figcaption span{font-weight:var(--w-regular);font-size:var(--t-meta-size);color:var(--c-muted)}
+.ds-glyph{font-size:34px;font-weight:var(--w-bold);line-height:1}
+.ds-pink{color:var(--c-pink)}
+.ds-bar{width:18px;height:3px;border-radius:2px;background:var(--c-pink)}
+.ds-specs{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:32px}
+.ds-margin{display:flex;margin-top:14px;height:44px;border-radius:6px;overflow:hidden;font-size:12px}
+.ds-margin span{width:16%;background:repeating-linear-gradient(45deg,#FCEEF3 0 6px,#F7DDE7 6px 12px)}
+.ds-margin b{flex:1;display:flex;align-items:center;justify-content:center;background:#F7F6F3;color:var(--c-muted);font-weight:var(--w-regular)}
+.ds-list-plain{margin:0;padding-left:20px;max-width:820px;font-size:var(--t-body-size);line-height:var(--t-body-lh)}
+.ds-list-plain li{margin-bottom:14px}
+.ds-list-plain b{color:var(--c-ink)}
+@media (max-width:700px){
+  .ds-trow,.ds-row{grid-template-columns:1fr;gap:16px}
+  .ds-sec{padding:56px 0}
+  .ds-swatches{grid-template-columns:1fr 1fr;gap:20px 12px}
+  .ds-chip{height:64px}
+  .ds-icons{grid-template-columns:1fr 1fr}
+}
+
+</style>
+<link rel="stylesheet" href="/css/responsive.css">
+<link rel="stylesheet" href="/css/white.css">
+<script type="text/javascript">
+(function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "zc3jfezq4i");
+</script>
+</head>
+<body class="page-design">
+<header style="position: fixed; top: 0; left: 0; right: 0; z-index: 10; padding: 12px max(32px, calc((100% - 1376px) / 2)); display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; box-sizing: border-box">
+<a href="/" aria-label="Talia Sirelle Barkai, home" style="display: block; padding: 8px 0; line-height: 0"><img src="/assets/img/af6c41b8f47a122b3432ab1fdeab2ca6.svg" alt="tsb" style="display: block; height: 34px; width: auto"></a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 0; align-items: center">
+<div class="wm" style="display: inline-block; font-family: 'DM Sans', Helvetica, Arial, sans-serif"><a class="wm-trigger" href="#work-menu" aria-haspopup="true" aria-expanded="false" style="position: relative; display: inline-block; color: #ffffff; text-decoration: none; font-size: 15px; padding: 12px 10px">work.<span class="wm-dash" aria-hidden="true" style="position: absolute; left: 50%; bottom: 4px; width: 18px; height: 3px; margin-left: -9px; border-radius: 2px; background: currentColor; transform: scaleX(0); transition: transform .25s ease; pointer-events: none"></span></a><button type="button" class="wm-theme" aria-label="Switch to light mode" title="Switch to light mode"><svg class="wm-i-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><svg class="wm-i-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg></button></div>
+<a href="/" aria-current="page" style="color: #ffffff; text-decoration: none; font-size: 15px; padding: 12px 10px">about.</a>
+<a href="/resume" style="color: #ffffff; text-decoration: none; font-size: 15px; padding: 12px 10px">resume.</a>
+</nav>
+</header>
+<main class="ds">
+<section class="ds-hero">
+<p class="ds-eyebrow">design system · talia sirelle barkai</p>
+<h1 class="ds-h1">design tokens.</h1>
+<p class="ds-intro">Every color, text style, icon and link behavior on the site, with the token that names it. The samples on this page are drawn from <code>/css/tokens.css</code>, so they always match it.</p>
+<nav class="ds-toc" aria-label="On this page"><a href="#color">color</a><a href="#type">typography</a><a href="#links">links and buttons</a><a href="#icons">icons</a><a href="#layout">layout</a><a href="#motion">motion</a><a href="#unify">to unify</a></nav>
+</section>
+
+<section class="ds-sec" id="color">
+<p class="ds-label">color.</p>
+<h2 class="ds-h2">color</h2>
+<div class="ds-swatches">
+<figure class="ds-sw"><div class="ds-chip" style="background:linear-gradient(var(--c-ink),var(--c-ink)),#111111"></div><figcaption><b>ink</b><code>--c-ink</code> #111111<br>headings, statement, logo on white</figcaption></figure>
+<figure class="ds-sw"><div class="ds-chip" style="background:linear-gradient(var(--c-text),var(--c-text)),#111111"></div><figcaption><b>text</b><code>--c-text</code> #222222<br>body copy</figcaption></figure>
+<figure class="ds-sw"><div class="ds-chip" style="background:linear-gradient(var(--c-muted),var(--c-muted)),#111111"></div><figcaption><b>muted</b><code>--c-muted</code> #5E6266<br>company and place lines</figcaption></figure>
+<figure class="ds-sw"><div class="ds-chip" style="background:linear-gradient(var(--c-subtle),var(--c-subtle)),#111111"></div><figcaption><b>subtle</b><code>--c-subtle</code> #8A8D90<br>dates, small meta</figcaption></figure>
+<figure class="ds-sw"><div class="ds-chip" style="background:linear-gradient(var(--c-faint),var(--c-faint)),#111111"></div><figcaption><b>faint</b><code>--c-faint</code> #8A8680<br>footer copyright</figcaption></figure>
+<figure class="ds-sw"><div class="ds-chip" style="background:linear-gradient(var(--c-caption),var(--c-caption)),#111111"></div><figcaption><b>caption</b><code>--c-caption</code> #555555<br>image captions</figcaption></figure>
+<figure class="ds-sw"><div class="ds-chip" style="background:linear-gradient(var(--c-pink),var(--c-pink)),#111111"></div><figcaption><b>pink</b><code>--c-pink</code> #D6246E<br>labels, hovers, arrows, dots</figcaption></figure>
+<figure class="ds-sw"><div class="ds-chip" style="background:linear-gradient(var(--c-pink-bright),var(--c-pink-bright)),#111111"></div><figcaption><b>pink bright</b><code>--c-pink-bright</code> #FF3CC1<br>cursor</figcaption></figure>
+<figure class="ds-sw"><div class="ds-chip" style="background:linear-gradient(var(--c-blush),var(--c-blush)),#111111"></div><figcaption><b>blush</b><code>--c-blush</code> #FCEEF3<br>statement and marquee background</figcaption></figure>
+<figure class="ds-sw"><div class="ds-chip" style="background:linear-gradient(var(--c-paper),var(--c-paper)),#111111"></div><figcaption><b>paper</b><code>--c-paper</code> #FFFFFF<br>page background</figcaption></figure>
+<figure class="ds-sw"><div class="ds-chip" style="background:linear-gradient(var(--c-sand),var(--c-sand)),#111111"></div><figcaption><b>sand</b><code>--c-sand</code> #D9D3C9<br>eyebrow over photos</figcaption></figure>
+<figure class="ds-sw"><div class="ds-chip" style="background:linear-gradient(var(--c-cream),var(--c-cream)),#111111"></div><figcaption><b>cream</b><code>--c-cream</code> #F0EBE3<br>hero paragraph over photos</figcaption></figure>
+<figure class="ds-sw"><div class="ds-chip" style="background:linear-gradient(var(--c-on-photo-dim),var(--c-on-photo-dim)),#111111"></div><figcaption><b>on photo, dim</b><code>--c-on-photo-dim</code> <br>inactive brand names</figcaption></figure>
+</div>
+</section>
+
+<section class="ds-sec" id="type">
+<p class="ds-label">typography.</p>
+<h2 class="ds-h2">typography</h2>
+<p class="ds-note">One family: DM Sans, at 400, 600 and 700. Phone sizes apply at 700px wide and narrower.</p>
+<div class="ds-type">
+<div class="ds-trow"><div class="ds-sample on-photo"><p style="margin:0;font-weight:700;font-size:min(var(--t-display-size),9vw);line-height:var(--t-display-lh);letter-spacing:var(--t-display-ls);color:var(--c-on-photo)">talia sirelle barkai</p></div><div><p class="ds-name">display</p><p class="ds-desc">108px · bold · line 1 · -3%<br>Phone: ≈47px, fits one line<br>Used for: homepage name</p><p class="ds-tok">--t-display-size</p></div></div>
+<div class="ds-trow"><div class="ds-sample on-photo"><p style="margin:0;font-weight:700;font-size:min(var(--t-hero-size),12vw);line-height:var(--t-hero-lh);letter-spacing:var(--t-hero-ls);color:var(--c-on-photo)">about</p></div><div><p class="ds-name">hero title</p><p class="ds-desc">144px · bold · line 1 · -3%<br>Phone: 48–78px<br>Used for: About and Resume title</p><p class="ds-tok">--t-hero-size</p></div></div>
+<div class="ds-trow"><div class="ds-sample"><p style="margin:0;font-weight:700;font-size:min(var(--t-statement-size),6vw);line-height:var(--t-statement-lh);letter-spacing:var(--t-statement-ls);color:var(--c-ink)">For 7+ years, I’ve designed e-commerce.</p></div><div><p class="ds-name">statement</p><p class="ds-desc">63px · bold · line 1.1 · -3.5%<br>Phone: 32px<br>Used for: homepage intro, pink to ink on scroll</p><p class="ds-tok">--t-statement-size</p></div></div>
+<div class="ds-trow"><div class="ds-sample on-photo"><p style="margin:0;font-weight:700;font-size:var(--t-list-size);line-height:var(--t-list-lh);letter-spacing:var(--t-list-ls);color:var(--c-on-photo)">Theo Grace</p></div><div><p class="ds-name">brand list</p><p class="ds-desc">24–36px · bold · line 1.15 · -2.5%<br>Phone: 26px<br>Used for: homepage brand names</p><p class="ds-tok">--t-list-size</p></div></div>
+<div class="ds-trow"><div class="ds-sample"><p style="margin:0;font-weight:700;font-size:var(--t-marquee-size);line-height:var(--t-marquee-lh);letter-spacing:var(--t-marquee-ls);color:var(--c-ink)">design systems <span style="color:var(--c-pink)">·</span> conversion</p></div><div><p class="ds-name">marquee</p><p class="ds-desc">22–36px · bold · line 1.1 · -3%<br>Phone: 22px<br>Used for: scrolling words</p><p class="ds-tok">--t-marquee-size</p></div></div>
+<div class="ds-trow"><div class="ds-sample"><p style="margin:0;font-weight:400;font-size:var(--t-h3-size);line-height:var(--t-h3-lh);color:var(--c-ink)">Lead Product Designer</p></div><div><p class="ds-name">role</p><p class="ds-desc">28.8px · regular · line 1.25<br>Phone: 26px<br>Used for: resume job titles</p><p class="ds-tok">--t-h3-size</p></div></div>
+<div class="ds-trow"><div class="ds-sample"><p style="margin:0;font-weight:400;font-size:var(--t-lead-size);line-height:var(--t-lead-lh);color:var(--c-text)">I take products from the first idea to the live site.</p></div><div><p class="ds-name">lead</p><p class="ds-desc">23px · regular · line 1.6<br>Phone: 18px<br>Used for: About paragraphs</p><p class="ds-tok">--t-lead-size</p></div></div>
+<div class="ds-trow"><div class="ds-sample on-photo"><p style="margin:0;font-weight:400;font-size:var(--t-intro-size);line-height:var(--t-intro-lh);color:var(--c-cream)">I’m a Product Designer who designs and builds with AI.</p></div><div><p class="ds-name">intro</p><p class="ds-desc">20px · regular · line 1.5<br>Phone: 16px<br>Used for: hero paragraph</p><p class="ds-tok">--t-intro-size</p></div></div>
+<div class="ds-trow"><div class="ds-sample"><p style="margin:0;font-weight:600;font-size:var(--t-title-sm-size);color:var(--c-ink)">get in touch.</p></div><div><p class="ds-name">small title</p><p class="ds-desc">20px · semibold<br>Phone: 20px<br>Used for: footer "get in touch."</p><p class="ds-tok">--t-title-sm-size</p></div></div>
+<div class="ds-trow"><div class="ds-sample"><p style="margin:0;font-weight:400;font-size:var(--t-body-size);line-height:var(--t-body-lh);color:var(--c-text)">Shoppers couldn’t see the piece they were buying, so I redesigned the product page.</p></div><div><p class="ds-name">body</p><p class="ds-desc">16px · regular · line 1.55<br>Phone: 16px<br>Used for: all running text</p><p class="ds-tok">--t-body-size</p></div></div>
+<div class="ds-trow"><div class="ds-sample on-photo"><p style="margin:0;font-weight:400;font-size:var(--t-nav-size);color:var(--c-on-photo)">work. &nbsp; about. &nbsp; resume.</p></div><div><p class="ds-name">nav</p><p class="ds-desc">15px · regular<br>Phone: 15px<br>Used for: header links, CTAs</p><p class="ds-tok">--t-nav-size</p></div></div>
+<div class="ds-trow"><div class="ds-sample on-photo"><p style="margin:0;font-weight:400;font-size:var(--t-eyebrow-size);letter-spacing:var(--t-eyebrow-ls);color:var(--c-sand)">Born in NY · Based in TLV</p></div><div><p class="ds-name">eyebrow</p><p class="ds-desc">15px · regular · +4%<br>Phone: 13px<br>Used for: line above a title</p><p class="ds-tok">--t-eyebrow-size</p></div></div>
+<div class="ds-trow"><div class="ds-sample"><p style="margin:0;font-weight:700;font-size:var(--t-label-size);color:var(--c-pink)">experience.</p></div><div><p class="ds-name">section label</p><p class="ds-desc">15px · bold · pink<br>Phone: 15px<br>Used for: resume sections</p><p class="ds-tok">--t-label-size</p></div></div>
+<div class="ds-trow"><div class="ds-sample"><p style="margin:0;font-weight:400;font-size:var(--t-meta-size)"><span style="color:var(--c-pink)">description.</span> &nbsp; <span style="color:var(--c-subtle)">February 2022 to Present</span></p></div><div><p class="ds-name">meta</p><p class="ds-desc">14px · regular<br>Phone: 14px<br>Used for: brand page labels, dates</p><p class="ds-tok">--t-meta-size</p></div></div>
+<div class="ds-trow"><div class="ds-sample"><p style="margin:0;font-weight:400;font-size:var(--t-tiny-size);color:var(--c-faint)">© 2026 | designed and shipped by talia sirelle barkai</p></div><div><p class="ds-name">tiny</p><p class="ds-desc">13px · regular<br>Phone: 13px<br>Used for: footer copyright</p><p class="ds-tok">--t-tiny-size</p></div></div>
+</div>
+</section>
+
+<section class="ds-sec" id="links">
+<p class="ds-label">links and buttons.</p>
+<h2 class="ds-h2">links and buttons</h2>
+<p class="ds-note">Hover over each sample to see it. On phones, the hover state is what a tap shows.</p>
+<div class="ds-links">
+<div class="ds-row"><div class="ds-demo ds-demo-dark"><span class="ds-nav"><a href="#links" class="ds-nav-a">work.</a><a href="#links" class="ds-nav-a is-current">about.</a><a href="#links" class="ds-nav-a">resume.</a></span></div>
+<div class="ds-spec"><p class="ds-name">nav link</p><p class="ds-desc">15px, white over photos and ink on white. On hover, and on the current page, an 18×3px pink bar grows from the center under the word (0.25s).</p><p class="ds-tok">--t-nav-size · --c-pink · --dur-underline</p></div></div>
+
+<div class="ds-row"><div class="ds-demo"><a href="#links" class="ds-text-link">Visit website<svg class="i-ext" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9 9 3M4.2 3H9v4.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+<div class="ds-spec"><p class="ds-name">text link (external)</p><p class="ds-desc">16px, text color. On hover it turns pink and gets a 1.5px underline 5px below. Links that leave the site end with the external-link icon.</p><p class="ds-tok">--t-body-size · --c-text → --c-pink</p></div></div>
+
+<div class="ds-row"><div class="ds-demo"><a href="#links" class="ds-cta">view all work →</a></div>
+<div class="ds-spec"><p class="ds-name">call to action</p><p class="ds-desc">"view all work →", "download resume (PDF)". Text only, no box. Turns pink on hover (0.3s).</p><p class="ds-tok">--c-ink → --c-pink · --dur-base</p></div></div>
+
+<div class="ds-row"><div class="ds-demo ds-demo-photo"><span class="ds-list"><a href="#links" class="ds-list-a is-on">Tenengroup<span class="ds-arrow" aria-hidden="true">→</span></a><a href="#links" class="ds-list-a">Theo Grace<span class="ds-arrow" aria-hidden="true">→</span></a><a href="#links" class="ds-list-a">Oak and Luna<span class="ds-arrow" aria-hidden="true">→</span></a></span></div>
+<div class="ds-spec"><p class="ds-name">brand list (homepage)</p><p class="ds-desc">Inactive names are 50% white. The active or hovered name turns white and a pink arrow slides in 16px after it.</p><p class="ds-tok">--t-list-size · --c-on-photo-dim → --c-on-photo · --c-pink · --gap-arrow</p></div></div>
+
+<div class="ds-row"><div class="ds-demo"><span class="ds-list ds-list-ink"><a href="#links" class="ds-menu-a">AHAVA<span class="ds-arrow" aria-hidden="true">→</span></a><a href="#links" class="ds-menu-a">MYKA<span class="ds-arrow" aria-hidden="true">→</span></a></span></div>
+<div class="ds-spec"><p class="ds-name">work menu name</p><p class="ds-desc">Ink, turns pink on hover with the arrow. Desktop swaps the preview photo on hover. Phones show names only, no arrow.</p><p class="ds-tok">--c-ink → --c-pink</p></div></div>
+
+<div class="ds-row"><div class="ds-demo"><a href="#links" class="ds-foot-a">tsbarkai@gmail.com</a></div>
+<div class="ds-spec"><p class="ds-name">footer link</p><p class="ds-desc">16px ink, turns pink on hover. The LinkedIn icon fades on hover.</p><p class="ds-tok">--t-body-size · --c-ink → --c-pink</p></div></div>
+
+<div class="ds-row"><div class="ds-demo"><span class="ds-arrows"><button type="button" class="ds-arrow-btn" data-dir="-1" aria-label="Previous (sample)"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M27 15H4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M10 8.5C9.4 11.6 7.4 14 4 15c3.4 1 5.4 3.4 6 6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button type="button" class="ds-arrow-btn" data-dir="1" aria-label="Next (sample)"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M3 15h23" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M20 8.5c.6 3.1 2.6 5.5 6 6.5-3.4 1-5.4 3.4-6 6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></span></div>
+<div class="ds-spec"><p class="ds-name">arrow button ("more work.")</p><p class="ds-desc">44px tap area, no border. On hover it fades to 60% and nudges 3px in its direction. Disabled is 25%.</p><p class="ds-tok">--dur-fast</p></div></div>
+
+<div class="ds-row"><div class="ds-demo"><span class="ds-dots"><button type="button" class="ds-dot on" aria-label="Slide 1 (sample)"></button><button type="button" class="ds-dot" aria-label="Slide 2 (sample)"></button><button type="button" class="ds-dot" aria-label="Slide 3 (sample)"></button></span></div>
+<div class="ds-spec"><p class="ds-name">carousel dots</p><p class="ds-desc">The current dot is filled ink. Others darken on hover. Keyboard focus shows a 2px ink ring.</p><p class="ds-tok">--c-ink · --c-dot-hover</p></div></div>
+
+<div class="ds-row"><div class="ds-demo"><span class="ds-tile"><img src="/assets/img/0b3c64d6acf3fa5d5bd326044d433065.jpg" alt=""></span></div>
+<div class="ds-spec"><p class="ds-name">image link</p><p class="ds-desc">Photos that link somewhere zoom in slightly on hover (to 104%) inside their frame.</p><p class="ds-tok">--dur-image</p></div></div>
+</div>
+</section>
+
+<section class="ds-sec" id="icons">
+<p class="ds-label">icons.</p>
+<h2 class="ds-h2">icons</h2>
+<div class="ds-icons">
+<figure><div class="ds-ic" style="background:#111111"><img src="/assets/img/af6c41b8f47a122b3432ab1fdeab2ca6.svg" alt="" style="height:36px"></div><figcaption>logo<br><span>white over photos, ink on white (the site inverts it); header 28px, footer 36px</span></figcaption></figure>
+<figure><div class="ds-ic"><img src="/assets/img/fcf2cf7146d377e4b4430f7fa06ad815.svg" alt="" style="width:22px"></div><figcaption>LinkedIn<br><span>22px, footer</span></figcaption></figure>
+<figure><div class="ds-ic"><span class="ds-glyph">→</span></div><figcaption>arrow<br><span>text glyph, pink after names and CTAs</span></figcaption></figure>
+<figure><div class="ds-ic"><svg class="i-ext" style="width:22px;height:22px;margin:0" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9 9 3M4.2 3H9v4.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><figcaption>external link<br><span>0.72em, follows the text</span></figcaption></figure>
+<figure><div class="ds-ic"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M3 15h23" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M20 8.5c.6 3.1 2.6 5.5 6 6.5-3.4 1-5.4 3.4-6 6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><figcaption>carousel arrow<br><span>30px, 1.8 stroke</span></figcaption></figure>
+<figure><div class="ds-ic"><img src="/assets/img/cursor-pink.svg" alt="" style="width:28px"></div><figcaption>cursor<br><span>28px, pink, desktop only</span></figcaption></figure>
+<figure><div class="ds-ic"><span class="ds-bar"></span></div><figcaption>nav underline<br><span>18×3px, radius 2px</span></figcaption></figure>
+<figure><div class="ds-ic"><span class="ds-glyph ds-pink">·</span></div><figcaption>separator dot<br><span>pink, in the marquee</span></figcaption></figure>
+</div>
+</section>
+
+<section class="ds-sec" id="layout">
+<p class="ds-label">layout.</p>
+<h2 class="ds-h2">layout</h2>
+<div class="ds-specs">
+<div><p class="ds-name">side margin <code>--site-x</code></p><p class="ds-desc">Used by the header, hero, every text section, the brand sections and the menu. 20px on phones, 4% of the width up to 56px, then content stays inside a 1360px area on wide screens.</p><div class="ds-margin"><span></span><b>content</b><span></span></div></div>
+<div><p class="ds-name">content width <code>--site-max</code></p><p class="ds-desc">1360px.</p></div>
+<div><p class="ds-name">tile gap <code>--gap-tiles</code></p><p class="ds-desc">8px between brand photos.</p></div>
+<div><p class="ds-name">arrow gap <code>--gap-arrow</code></p><p class="ds-desc">16px between a name and its arrow.</p></div>
+</div>
+</section>
+
+<section class="ds-sec" id="motion">
+<p class="ds-label">motion.</p>
+<h2 class="ds-h2">motion</h2>
+<div class="ds-specs">
+<div><p class="ds-name">hero fade <code>--dur-hero</code></p><p class="ds-desc">1s ease-out fade up. The eyebrow, title and paragraph start 0.2s, 0.6s and 0.8s after load.</p></div>
+<div><p class="ds-name">link color <code>--dur-base</code></p><p class="ds-desc">0.3s on every color change and arrow reveal.</p></div>
+<div><p class="ds-name">photo crossfade <code>--dur-image</code></p><p class="ds-desc">0.7s when the homepage brand photo changes.</p></div>
+<div><p class="ds-name">statement color</p><p class="ds-desc">Tied to scrolling: each letter goes from pink to ink, one after another.</p></div>
+<div><p class="ds-name">marquee <code>--dur-marquee</code></p><p class="ds-desc">One loop every 48s, linear. Stops for people who turn on reduced motion.</p></div>
+</div>
+</section>
+
+<section class="ds-sec" id="unify">
+<p class="ds-label">to unify.</p>
+<h2 class="ds-h2">places that don't match yet</h2>
+<ul class="ds-list-plain">
+<li><b>Section labels:</b> the resume uses 15px bold pink ("experience."), brand pages use 14px regular pink ("about."), and "more work." is 15px bold ink. One label token would make them match.</li>
+<li><b>Eyebrow:</b> "Born in NY · Based in TLV" and "select work." are 15px, but "resume · talia sirelle barkai" is 20px.</li>
+<li><b>Grays:</b> there are five grays for secondary text (#5E6266, #8A8D90, #8A8680, #555555, #6B6B6B). Two would cover every use.</li>
+<li><b>Hero titles:</b> the homepage name is 108px and the About and Resume titles are 144px.</li>
+</ul>
+</section>
+</main>
+
+<footer class="ft" id="contact" style="position: relative; z-index: 2; width: 100%; background: #0d0d0d; color: #f5f5f0; border-top: 1px solid #262626; padding: 56px 32px 40px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; font-family: 'DM Sans', Helvetica, Arial, sans-serif">
+<a href="/" aria-label="Talia Sirelle Barkai, home" style="display: block; line-height: 0; margin-bottom: 14px"><img class="ft-logo" src="/assets/img/af6c41b8f47a122b3432ab1fdeab2ca6.svg" alt="tsb" style="display: block; height: 36px; width: auto"></a>
+<p class="ft-title" style="margin: 0 0 6px; font-size: 20px; font-weight: 600">get in touch.</p>
+<a class="ft-mail" href="mailto:tsbarkai@gmail.com" style="font-size: 16px; text-decoration: none; padding: 8px 0">tsbarkai@gmail.com</a>
+<a class="ft-li" href="https://www.linkedin.com/in/talia-barkai" target="_blank" rel="noopener" aria-label="LinkedIn" style="display: inline-flex; padding: 8px; line-height: 0; transition: opacity .2s ease"><img class="ft-icon" src="/assets/img/fcf2cf7146d377e4b4430f7fa06ad815.svg" alt="LinkedIn" style="display: block; width: 22px; height: auto"></a>
+<p class="ft-tiny" style="margin: 12px 0 0; font-size: 13px; color: #8a8680">© 2026 | designed and shipped by talia sirelle barkai | <a class="ft-ds" href="/design" style="color: inherit; text-decoration: none">design system.</a></p>
+</footer>
+<script src="/js/site.js"></script>
+</body>
+</html>

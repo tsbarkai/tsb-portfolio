@@ -1,0 +1,72 @@
+/* Design tokens for talia sirelle barkai's portfolio.
+   One value per purpose. The /design page is drawn from these, so it always shows what's here.
+   Desktop values first; mobile (max-width: 700px) overrides are at the bottom. */
+:root{
+  /* ---- Color ---- */
+  --c-ink:#111111;          /* headings, statement, logo on white */
+  --c-text:#222222;         /* body copy */
+  --c-muted:#5E6266;        /* secondary lines: company, place */
+  --c-subtle:#8A8D90;       /* dates, small meta */
+  --c-faint:#8A8680;        /* footer copyright */
+  --c-caption:#555555;      /* image captions */
+  --c-pink:#D6246E;         /* accent: labels, hovers, arrows, dots */
+  --c-pink-bright:#FF3CC1;  /* cursor */
+  --c-blush:#FCEEF3;        /* statement and marquee background */
+  --c-blush-line:rgba(214,36,110,0.25); /* marquee rules */
+  --c-paper:#FFFFFF;        /* page background */
+  --c-on-photo:#FFFFFF;     /* text and logo over photos */
+  --c-on-photo-dim:rgba(255,255,255,0.5); /* inactive brand names over photos */
+  --c-sand:#D9D3C9;         /* eyebrow over photos */
+  --c-cream:#F0EBE3;        /* hero paragraph over photos */
+  --c-dot-hover:#8F8B84;    /* inactive carousel dot on hover */
+
+  /* ---- Type ---- */
+  --font:'DM Sans',Helvetica,Arial,sans-serif;
+  --w-regular:400; --w-semibold:600; --w-bold:700;
+
+  --t-display-size:108px;  --t-display-lh:1;    --t-display-ls:-0.03em;   /* homepage name */
+  --t-hero-size:144px;     --t-hero-lh:1;       --t-hero-ls:-0.03em;      /* about / resume title */
+  --t-statement-size:63.36px; --t-statement-lh:1.1; --t-statement-ls:-0.035em;
+  --t-list-size:clamp(24px,2.4vw,36px); --t-list-lh:1.15; --t-list-ls:-0.025em; /* brand names */
+  --t-marquee-size:clamp(22px,2.4vw,36px); --t-marquee-lh:1.1; --t-marquee-ls:-0.03em;
+  --t-h3-size:28.8px;      --t-h3-lh:1.25;      /* resume role */
+  --t-lead-size:23.04px;   --t-lead-lh:1.6;     /* about paragraphs */
+  --t-intro-size:20px;     --t-intro-lh:1.5;    /* hero paragraph */
+  --t-title-sm-size:20px;                       /* footer "get in touch." */
+  --t-body-size:16px;      --t-body-lh:1.55;
+  --t-nav-size:15px;
+  --t-eyebrow-size:15px;   --t-eyebrow-ls:0.04em; /* "Born in NY · Based in TLV", "select work." */
+  --t-label-size:15px;                            /* resume section labels */
+  --t-meta-size:14px;                             /* labels on brand pages, dates, captions */
+  --t-tiny-size:13px;                             /* footer copyright */
+
+  /* ---- Layout ---- */
+  --site-max:1360px;
+  --site-x:max(clamp(20px,4vw,56px),calc((100vw - 1360px) / 2)); /* left/right margin everywhere */
+  --gap-tiles:8px;
+  --gap-arrow:16px;
+
+  /* ---- Motion ---- */
+  --ease:ease;
+  --dur-fast:.2s;     /* opacity, small nudges */
+  --dur-base:.3s;     /* link color, arrow reveal */
+  --dur-underline:.25s;
+  --dur-image:.7s;    /* photo crossfade */
+  --dur-hero:1s;      /* hero text fade-in */
+  --dur-marquee:48s;
+}
+@media (max-width:700px){
+  :root{
+    --t-display-size:calc((100vw - 40px) / 7.5);
+    --t-hero-size:clamp(48px,15.5vw,78px);
+    --t-statement-size:32px;
+    --t-list-size:26px;
+    --t-h3-size:26px;
+    --t-lead-size:18px;
+    --t-intro-size:16px;
+    --t-eyebrow-size:13px;
+  }
+}
+
+/* External-link icon (replaces the ↗ character, which iPhones draw as an emoji). */
+.i-ext{display:inline-block;width:.72em;height:.72em;margin-left:.3em;vertical-align:-.02em;flex:none}

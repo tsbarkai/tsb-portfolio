@@ -279,3 +279,13 @@ html body.brand-myka .sq-canvas,html body.brand-theograce .sq-canvas{background:
 html body .res .res-rule{height:1px;width:100vw;margin-left:calc(50% - 50vw);background:var(--c-line,#E5E5E5) !important}
 /* Brand pages: "visit website" matches the "about." / "projects." label size. */
 html body.page-brand .meta-row > a{font-size:14px !important}
+/* Work menu subtitles: phones only. On phones the menu is a full white page. */
+.wm-sub{display:none}
+@media (max-width:700px){
+  .wm-panel{height:100vh;height:100dvh;max-height:none !important}
+  .wm-names{gap:0}
+  .wm-name{display:flex !important;flex-direction:column;align-self:stretch;padding:10px 0 !important;border-bottom:1px solid var(--c-line,#E5E5E5)}
+  .wm-name:first-child{border-top:1px solid var(--c-line,#E5E5E5)}
+  .wm-n{font-size:24px;line-height:1.15}
+  .wm-sub{display:block;margin-top:3px;font-size:14px;font-weight:400;letter-spacing:0;color:var(--c-subtle,#8A8D90) !important}
+}

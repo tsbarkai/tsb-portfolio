@@ -72,14 +72,14 @@
   // ---------- Work menu: every brand, dropping down from the top ----------
   // Menu photos: the plain brand photos (no logos on them).
   var TILES = [
-    { name: 'Tenengroup', href: '/work/tenengroup', img: '/assets/img/0b3c64d6acf3fa5d5bd326044d433065.jpg' },
-    { name: 'Oak and Luna', href: '/work/oak-and-luna', img: '/assets/img/d720d4a4eebf4fca036b3d2bea42a980.jpg' },
-    { name: 'Theo Grace', href: '/work/theo-grace', img: '/assets/img/cde159a4a804bb04ddc7cd4492d834f6.jpg' },
-    { name: 'MYKA', href: '/work/myka', img: '/assets/img/d9180878e3c63e866cea19f6c88b505e.jpg' },
-    { name: 'AHAVA', href: '/work/ahava', img: '/assets/img/47d8da799ccfdf02c5223dede0d322f4.jpg' },
-    { name: 'SodaStream', href: '/work/sodastream', img: '/assets/img/b7e30cb25377d00abe61c2d0e432be94.jpg' },
-    { name: 'Israel Blessing', href: '/work/israel-blessing', img: '/assets/img/43f29d94e821758cad322e51d1a56d47.jpg' },
-    { name: 'Lime and Lou', href: '/work/lime-and-lou', img: '/assets/img/1498ce5d40c5af756836e213c9758db6.jpg' }
+    { name: 'Tenengroup', sub: 'house of brands', href: '/work/tenengroup', img: '/assets/img/0b3c64d6acf3fa5d5bd326044d433065.jpg' },
+    { name: 'Oak and Luna', sub: 'personalized jewelry', href: '/work/oak-and-luna', img: '/assets/img/d720d4a4eebf4fca036b3d2bea42a980.jpg' },
+    { name: 'Theo Grace', sub: 'personalized jewelry', href: '/work/theo-grace', img: '/assets/img/cde159a4a804bb04ddc7cd4492d834f6.jpg' },
+    { name: 'MYKA', sub: 'personalized jewelry', href: '/work/myka', img: '/assets/img/d9180878e3c63e866cea19f6c88b505e.jpg' },
+    { name: 'AHAVA', sub: 'skincare', href: '/work/ahava', img: '/assets/img/47d8da799ccfdf02c5223dede0d322f4.jpg' },
+    { name: 'SodaStream', sub: 'sparkling water brand', href: '/work/sodastream', img: '/assets/img/b7e30cb25377d00abe61c2d0e432be94.jpg' },
+    { name: 'Israel Blessing', sub: 'personalized Jewish jewelry', href: '/work/israel-blessing', img: '/assets/img/43f29d94e821758cad322e51d1a56d47.jpg' },
+    { name: 'Lime and Lou', sub: 'home personalization', href: '/work/lime-and-lou', img: '/assets/img/1498ce5d40c5af756836e213c9758db6.jpg' }
   ];
   // Where each menu photo is centred when it's cropped to fill the preview.
   // First two numbers: object-position (across, down). 50% 50% is the middle; a higher second
@@ -122,7 +122,8 @@
     var ARR = '<svg class="i-arr" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15h23"/><path d="M20 8.5c.6 3.1 2.6 5.5 6 6.5-3.4 1-5.4 3.4-6 6.5"/></svg>';
     // Brand names as text. On desktop, the brand you point at shows its photo on the right.
     var names = TILES.map(function (t, i) {
-      return '<a class="wm-name" href="' + t.href + '" data-wm-leave data-i="' + i + '">' + esc(t.name) + '<span class="wm-arrow" aria-hidden="true">' + ARR + '</span></a>';
+      // Phones show a one-line subtitle under each brand (hidden on desktop, which has the photo preview).
+      return '<a class="wm-name" href="' + t.href + '" data-wm-leave data-i="' + i + '"><span class="wm-n">' + esc(t.name) + '<span class="wm-arrow" aria-hidden="true">' + ARR + '</span></span>' + (t.sub ? '<span class="wm-sub">' + esc(t.sub) + '</span>' : '') + '</a>';
     }).join('');
     var first = TILES[0];
     var preview = m ? '' :

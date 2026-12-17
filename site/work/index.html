@@ -54,18 +54,19 @@ html[data-theme="light"] header > nav img{filter:none}
 .ft img[alt="LinkedIn"]{filter:brightness(0) invert(1)}
 /* ---- page ---- */
 body.page-all-work{margin:0;background:var(--c-paper);font-family:var(--font)}
-.aw{padding:clamp(120px,18vh,180px) var(--site-x) 120px}
+.aw{padding:clamp(120px,18vh,180px) var(--site-x) 120px;min-height:100vh;box-sizing:border-box}
 .aw-title{margin:0 0 clamp(28px,4vw,48px);font-weight:700;font-size:clamp(36px,4.4vw,66px);line-height:1;letter-spacing:-0.035em;color:var(--c-ink)}
-.aw-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.aw-tile{position:relative;display:block;aspect-ratio:4 / 3;overflow:hidden;background:#1a1a1a;text-decoration:none}
-.aw-zoom{position:absolute;inset:0;transform:scale(1);transition:transform .6s ease}
-.aw-tile:hover .aw-zoom,.aw-tile:focus-visible .aw-zoom{transform:scale(1.06)}
-.aw-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.aw-scrim{position:absolute;inset:0;background:rgba(0,0,0,0.45);transition:background .4s ease}
-.aw-tile:hover .aw-scrim,.aw-tile:focus-visible .aw-scrim{background:rgba(0,0,0,0.22)}
-.aw-logo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:auto;display:block;z-index:1;filter:brightness(0) invert(1)}
-@media (max-width:700px){.aw{padding-top:112px;padding-bottom:80px}.aw-grid{grid-template-columns:minmax(0,1fr)}.aw-tile{aspect-ratio:4 / 5}.aw-logo{min-width:40%}}
-@media (prefers-reduced-motion: reduce){.aw-zoom,.aw-scrim{transition:none}}
+.aw-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--c-line,#E5E5E5)}
+.aw-list li{border-bottom:1px solid var(--c-line,#E5E5E5)}
+.aw-row{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 0;text-decoration:none;color:var(--c-ink)}
+.aw-text{display:flex;flex-direction:column;gap:4px;min-width:0}
+.aw-name{font-weight:700;font-size:clamp(28px,2.8vw,40px);line-height:1.15;letter-spacing:-0.03em;transition:color .2s ease}
+.aw-sub{font-size:15px;color:var(--c-subtle,#8A8D90)}
+.aw-arrow{flex:none;font-size:28px;color:var(--c-pink);opacity:0;transform:translateX(-8px);transition:opacity .2s ease,transform .2s ease}
+.aw-row:hover .aw-name,.aw-row:focus-visible .aw-name{color:var(--c-pink)}
+.aw-row:hover .aw-arrow,.aw-row:focus-visible .aw-arrow{opacity:1;transform:none}
+@media (max-width:700px){.aw{padding-top:104px;padding-bottom:64px}.aw-row{padding:18px 0}.aw-name{font-size:26px}.aw-sub{font-size:14px}.aw-arrow{opacity:1;transform:none;font-size:22px}}
+@media (prefers-reduced-motion: reduce){.aw-arrow,.aw-name{transition:none}}
 
 </style>
 <link rel="stylesheet" href="/css/responsive.css">
@@ -89,16 +90,16 @@ body.page-all-work{margin:0;background:var(--c-paper);font-family:var(--font)}
 </header>
 <main class="aw" id="top">
 <h1 class="aw-title">all work.</h1>
-<div class="aw-grid">
-<a class="aw-tile" href="/work/tenengroup" aria-label="Tenengroup"><div class="aw-zoom"><img class="aw-img" src="/assets/img/0b3c64d6acf3fa5d5bd326044d433065.jpg" alt="" loading="lazy"></div><div class="aw-scrim"></div><img class="aw-logo" src="/assets/img/ca5920783b929d009dd9a2c059326af9.svg" alt="" style="width:23%"></a>
-<a class="aw-tile" href="/work/oak-and-luna" aria-label="Oak and Luna"><div class="aw-zoom"><img class="aw-img" src="/assets/img/d720d4a4eebf4fca036b3d2bea42a980.jpg" alt="" loading="lazy"></div><div class="aw-scrim"></div><img class="aw-logo" src="/assets/img/9e2489d2ef85986259d875e1cfebe2f2.svg" alt="" style="width:31.6%"></a>
-<a class="aw-tile" href="/work/theo-grace" aria-label="Theo Grace"><div class="aw-zoom"><img class="aw-img" src="/assets/img/cde159a4a804bb04ddc7cd4492d834f6.jpg" alt="" loading="lazy"></div><div class="aw-scrim"></div><img class="aw-logo" src="/assets/img/d9dcfedfcef6ffc4825643b3b0de0a07.svg" alt="" style="width:33.1%"></a>
-<a class="aw-tile" href="/work/myka" aria-label="MYKA"><div class="aw-zoom"><img class="aw-img" src="/assets/img/d9180878e3c63e866cea19f6c88b505e.jpg" alt="" loading="lazy"></div><div class="aw-scrim"></div><img class="aw-logo" src="/assets/img/2512a4d9984fade061b0c742a1d35b1b.svg" alt="" style="width:28.8%"></a>
-<a class="aw-tile" href="/work/israel-blessing" aria-label="Israel Blessing"><div class="aw-zoom"><img class="aw-img" src="/assets/img/43f29d94e821758cad322e51d1a56d47.jpg" alt="" loading="lazy"></div><div class="aw-scrim"></div><img class="aw-logo" src="/assets/img/e3fecfe6519358b41250d2904c099e97.svg" alt="" style="width:24.5%"></a>
-<a class="aw-tile" href="/work/lime-and-lou" aria-label="Lime and Lou"><div class="aw-zoom"><img class="aw-img" src="/assets/img/1498ce5d40c5af756836e213c9758db6.jpg" alt="" loading="lazy"></div><div class="aw-scrim"></div><img class="aw-logo" src="/assets/img/24364ea55d78f4355204328f2a2178c5.svg" alt="" style="width:33.1%"></a>
-<a class="aw-tile" href="/work/ahava" aria-label="AHAVA"><div class="aw-zoom"><img class="aw-img" src="/assets/img/47d8da799ccfdf02c5223dede0d322f4.jpg" alt="" loading="lazy"></div><div class="aw-scrim"></div><img class="aw-logo" src="/assets/img/d10c03076d40870bb1f2e1680e1ccbef.svg" alt="" style="width:27.4%"></a>
-<a class="aw-tile" href="/work/sodastream" aria-label="SodaStream"><div class="aw-zoom"><img class="aw-img" src="/assets/img/b7e30cb25377d00abe61c2d0e432be94.jpg" alt="" loading="lazy"></div><div class="aw-scrim"></div><img class="aw-logo" src="/assets/img/58693b13dba23f16345808ca7bbef4aa.svg" alt="" style="width:34.5%"></a>
-</div>
+<ul class="aw-list" aria-label="All brands">
+<li><a class="aw-row" href="/work/tenengroup"><span class="aw-text"><span class="aw-name">Tenengroup</span><span class="aw-sub">house of brands</span></span><span class="aw-arrow" aria-hidden="true"><svg class="i-arr" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15h23"/><path d="M20 8.5c.6 3.1 2.6 5.5 6 6.5-3.4 1-5.4 3.4-6 6.5"/></svg></span></a></li>
+<li><a class="aw-row" href="/work/oak-and-luna"><span class="aw-text"><span class="aw-name">Oak and Luna</span><span class="aw-sub">personalized jewelry</span></span><span class="aw-arrow" aria-hidden="true"><svg class="i-arr" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15h23"/><path d="M20 8.5c.6 3.1 2.6 5.5 6 6.5-3.4 1-5.4 3.4-6 6.5"/></svg></span></a></li>
+<li><a class="aw-row" href="/work/theo-grace"><span class="aw-text"><span class="aw-name">Theo Grace</span><span class="aw-sub">personalized jewelry</span></span><span class="aw-arrow" aria-hidden="true"><svg class="i-arr" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15h23"/><path d="M20 8.5c.6 3.1 2.6 5.5 6 6.5-3.4 1-5.4 3.4-6 6.5"/></svg></span></a></li>
+<li><a class="aw-row" href="/work/myka"><span class="aw-text"><span class="aw-name">MYKA</span><span class="aw-sub">personalized jewelry</span></span><span class="aw-arrow" aria-hidden="true"><svg class="i-arr" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15h23"/><path d="M20 8.5c.6 3.1 2.6 5.5 6 6.5-3.4 1-5.4 3.4-6 6.5"/></svg></span></a></li>
+<li><a class="aw-row" href="/work/ahava"><span class="aw-text"><span class="aw-name">AHAVA</span><span class="aw-sub">skincare</span></span><span class="aw-arrow" aria-hidden="true"><svg class="i-arr" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15h23"/><path d="M20 8.5c.6 3.1 2.6 5.5 6 6.5-3.4 1-5.4 3.4-6 6.5"/></svg></span></a></li>
+<li><a class="aw-row" href="/work/sodastream"><span class="aw-text"><span class="aw-name">SodaStream</span><span class="aw-sub">sparkling water brand</span></span><span class="aw-arrow" aria-hidden="true"><svg class="i-arr" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15h23"/><path d="M20 8.5c.6 3.1 2.6 5.5 6 6.5-3.4 1-5.4 3.4-6 6.5"/></svg></span></a></li>
+<li><a class="aw-row" href="/work/israel-blessing"><span class="aw-text"><span class="aw-name">Israel Blessing</span><span class="aw-sub">personalized Jewish jewelry</span></span><span class="aw-arrow" aria-hidden="true"><svg class="i-arr" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15h23"/><path d="M20 8.5c.6 3.1 2.6 5.5 6 6.5-3.4 1-5.4 3.4-6 6.5"/></svg></span></a></li>
+<li><a class="aw-row" href="/work/lime-and-lou"><span class="aw-text"><span class="aw-name">Lime and Lou</span><span class="aw-sub">home personalization</span></span><span class="aw-arrow" aria-hidden="true"><svg class="i-arr" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15h23"/><path d="M20 8.5c.6 3.1 2.6 5.5 6 6.5-3.4 1-5.4 3.4-6 6.5"/></svg></span></a></li>
+</ul>
 </main>
 <footer class="ft" id="contact" style="position: relative; z-index: 2; width: 100%; background: #0d0d0d; color: #f5f5f0; border-top: 1px solid #262626; padding: 56px 32px 40px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; font-family: 'DM Sans', Helvetica, Arial, sans-serif">
 <a href="/" aria-label="Talia Sirelle Barkai, home" style="display: block; line-height: 0; margin-bottom: 14px"><img class="ft-logo" src="/assets/img/af6c41b8f47a122b3432ab1fdeab2ca6.svg" alt="tsb" style="display: block; height: 36px; width: auto"></a>

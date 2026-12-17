@@ -123,11 +123,22 @@
       raf = null;
       var r = sec.getBoundingClientRect(), vh = window.innerHeight;
       if (r.bottom < 0 || r.top > vh) return;
-      var i = Math.floor(Math.max(0, -r.top) / (vh * STEP));
+      var i = Math.floor((Math.max(0, -r.top) + 4) / (vh * STEP));
       show(Math.max(0, Math.min(names.length - 1, i)));
     };
     var size = function () {
       sec.style.height = Math.round(window.innerHeight * (1 + STEP * (names.length - 1))) + 'px';
+      // Phones: a snap point for each brand, so each vertical swipe moves to the next name and photo.
+      Array.prototype.forEach.call(sec.querySelectorAll('.fs-snap'), function (m) { m.remove(); });
+      if (window.matchMedia('(max-width: 700px)').matches) {
+        for (var k = 0; k < names.length; k++) {
+          var m = document.createElement('div');
+          m.className = 'fs-snap';
+          m.setAttribute('aria-hidden', 'true');
+          m.style.top = Math.round(window.innerHeight * STEP * k) + 'px';
+          sec.appendChild(m);
+        }
+      }
       paint();
     };
     var lastW = window.innerWidth, lastH = window.innerHeight;

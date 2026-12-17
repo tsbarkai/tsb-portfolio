@@ -53,9 +53,9 @@ html #statement{background:#FCEEF3 !important;padding-bottom:clamp(40px,6vh,64px
 /* Phones: one brand fills the width at a time, and the scroll settles on each one (home.js adds snap points). */
 @media (max-width: 700px){
   .hs{--tw:calc(100vw - 2 * var(--hs-l));--th:min(calc((100vw - 2 * var(--hs-l)) * 4 / 3),78svh)}
-  html:has(.hs-snap){scroll-snap-type:y proximity}
+  html:has(.hs-snap),html:has(.fs-snap){scroll-snap-type:y proximity}
 }
-.hs-snap{position:absolute;left:0;width:1px;height:1px;pointer-events:none;scroll-snap-align:start;scroll-snap-stop:always}
+.hs-snap,.fs-snap{position:absolute;left:0;width:1px;height:1px;pointer-events:none;scroll-snap-align:start;scroll-snap-stop:always}
 /* Home hero: the same height and placement as About and Resume (no jump when the phone's address bar moves). */
 .page-home #top > div{min-height:100svh !important}
 
@@ -83,15 +83,15 @@ html #statement{background:#FCEEF3 !important;padding-bottom:clamp(40px,6vh,64px
 .fs-img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .7s ease}
 .fs-img.is-on{opacity:1}
 .fs-scrim{background:linear-gradient(180deg,rgba(0,0,0,0.4) 0%,rgba(0,0,0,0) 32%,rgba(0,0,0,0) 45%,rgba(0,0,0,0.6) 100%)}
-.fs-title{position:absolute;left:var(--fs-l);top:clamp(88px,12vh,128px);margin:0;font-family:'DM Sans',Helvetica,Arial,sans-serif;font-weight:700;font-size:clamp(36px,4.4vw,66px);line-height:1;letter-spacing:-0.035em;color:#ffffff}
-.fs-names{position:absolute;left:var(--fs-l);bottom:clamp(40px,8vh,88px);display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.fs-foot{position:absolute;left:var(--fs-l);right:var(--fs-l);bottom:clamp(40px,8vh,88px)}
+.fs-title{margin:0 0 20px;font-family:inherit;font-weight:inherit;font-size:15px;line-height:1.5;letter-spacing:0.04em;color:#d9d3c9}
+.fs-names{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
 .fs-name{font-family:'DM Sans',Helvetica,Arial,sans-serif;font-weight:700;font-size:clamp(24px,2.4vw,36px);line-height:1.15;letter-spacing:-0.025em;color:rgba(255,255,255,0.5) !important;text-decoration:none;transition:color .3s ease}
 .fs-arrow{display:inline-block;margin-left:16px;color:#D6246E;opacity:0;transform:translateX(-6px);transition:opacity .3s ease,transform .3s ease}
 .fs-name.is-on,.fs-name:hover,.fs-name:focus-visible{color:#ffffff !important}
 .fs-name.is-on .fs-arrow,.fs-name:hover .fs-arrow,.fs-name:focus-visible .fs-arrow{opacity:1;transform:none}
 @media (max-width: 700px){
-  .fs-title{top:84px}
-  .fs-names{bottom:56px}
+  .fs-foot{bottom:56px}
   .fs-name{font-size:26px}
 }
 

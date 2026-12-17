@@ -134,6 +134,8 @@ html,body{overflow-x:clip}
   .page-home #top > div{padding-top:120px !important;padding-bottom:64px !important}
   /* Photo a bit bigger and anchored to its bottom, so you sit higher in the frame. */
   .page-home #top.hero-bg{background-size:auto 118% !important;background-position:center 100% !important}
+  /* Size the photo against the tallest screen height, so it doesn't zoom when Safari's bar hides or shows. */
+  .page-v1 #top.hero-bg{background-size:auto 118lvh !important;background-position:center -18lvh !important}
   .page-home #top p.hero-fade:first-child{font-size:13px !important;margin-bottom:16px !important}
   .page-home #top .name-fade{font-size:calc((100vw - 40px) / 7.5) !important;margin:0 0 22px !important;width:100%}
   .page-home #top h1{flex-wrap:nowrap !important}
@@ -208,3 +210,6 @@ html,body{overflow-x:clip}
 .vt a{display:flex;justify-content:space-between;gap:16px;padding:10px;border-radius:8px;font-size:15px;color:var(--c-ink) !important;text-decoration:none}
 .vt a:hover,.vt a:focus-visible{background:#F7F6F3;color:var(--c-pink) !important}
 .vt a[aria-current="page"]::after{content:"\2022";color:var(--c-pink)}
+
+/* Photos in pinned full-screen sections keep one size while the phone's browser bar hides or shows. */
+.fs-imgs{bottom:auto;height:100vh;height:100lvh}

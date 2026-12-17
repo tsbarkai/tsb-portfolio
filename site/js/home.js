@@ -10,37 +10,6 @@
   // ---------- Name letters lift toward the cursor (after the intro animation) ----------
   if (window.TSB && window.TSB.nameHover) window.TSB.nameHover(document.querySelector('#top h1'), { delay: 3500 });
 
-  // ---------- Phones: "tsb" sits in a row, then the words glide onto their own lines as they open ----------
-  (function () {
-    var h1 = document.querySelector('#top h1');
-    if (!h1) return;
-    var words = Array.prototype.slice.call(h1.children);
-    var done = false;
-    var stack = function (animate) {
-      if (done) return; done = true;
-      if (!animate || reduce.matches) { h1.classList.add('stacked'); return; }
-      var before = words.map(function (w) { return w.getBoundingClientRect(); });
-      h1.classList.add('stacked');
-      words.forEach(function (w, i) {
-        var a = w.getBoundingClientRect();
-        w.style.transition = 'none';
-        w.style.transform = 'translate(' + (before[i].left - a.left) + 'px,' + (before[i].bottom - a.bottom) + 'px)';
-      });
-      h1.getBoundingClientRect();
-      words.forEach(function (w, i) {
-        w.style.transition = 'transform 1s cubic-bezier(.2,.7,.2,1) ' + (i * 0.06) + 's';
-        w.style.transform = '';
-      });
-    };
-    var mq = window.matchMedia('(max-width: 700px)');
-    if (!mq.matches) return;
-    var rest = h1.querySelector('.rest');
-    var cs = rest ? window.getComputedStyle(rest) : null;
-    if (!cs || cs.animationName === 'none' || reduce.matches) { stack(false); return; }
-    h1.addEventListener('animationstart', function (e) { if (/^rest-in/.test(e.animationName)) stack(true); });
-    setTimeout(function () { stack(true); }, 3200);
-  })();
-
   // ---------- Statement section: the words light up one by one as you scroll ----------
   (function () {
     var sec = document.getElementById('statement');

@@ -101,42 +101,60 @@
     window.addEventListener('load', function () { measure(); paint(); });
   })();
 
-  // ---------- Brands, version 2: names swap the full-width photo ----------
+  // ---------- Select work: full-screen photos that follow the scroll ----------
+  // The section stays pinned. Each brand gets one screen of scrolling, and the next photo rises up over the
+  // current one in step with your finger or wheel, so a fast swipe plays through every brand instead of jumping.
   (function () {
     var sec = document.getElementById('work-2');
     if (!sec) return;
     var imgs = sec.querySelectorAll('.fs-img'), names = sec.querySelectorAll('.fs-name');
-    var cur = 0;
-    var show = function (i) {
+    var n = imgs.length;
+    if (!n) return;
+    var STEP = 1;    // screens of scrolling per brand
+    var TAIL = 0.35; // extra scrolling on the last brand before the section moves on
+    var cur = -1, peek = -1, raf = null;
+    var clamp = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
+    var ease = function (t) { return t * t * (3 - 2 * t); };
+    var setActive = function (i) {
       if (i === cur) return;
       cur = i;
-      for (var k = 0; k < imgs.length; k++) { imgs[k].classList.toggle('is-on', k === i); names[k].classList.toggle('is-on', k === i); }
+      for (var k = 0; k < n; k++) names[k].classList.toggle('is-on', k === i);
     };
-    Array.prototype.forEach.call(names, function (el, i) {
-      el.addEventListener('mouseenter', function () { show(i); });
-      el.addEventListener('focus', function () { show(i); });
-    });
-    // The section stays put while you scroll; each stretch of scrolling moves to the next brand.
-    var STEP = 0.7; // of a screen height per brand
-    var raf = null;
     var paint = function () {
       raf = null;
       var r = sec.getBoundingClientRect(), vh = window.innerHeight;
       if (r.bottom < 0 || r.top > vh) return;
-      var i = Math.floor((Math.max(0, -r.top) + 4) / (vh * STEP));
-      show(Math.max(0, Math.min(names.length - 1, i)));
+      var f = Math.max(0, -r.top) / (vh * STEP); // 0 at the first brand, n-1 at the last
+      var active = 0;
+      for (var i = 1; i < n; i++) {
+        // Photo i rises over the middle 70% of the scroll between brand i-1 and brand i.
+        var t = reduce.matches ? (f >= i - 0.5 ? 1 : 0) : ease(clamp((f - (i - 1) - 0.15) / 0.7));
+        imgs[i].style.clipPath = 'inset(' + ((1 - t) * 100).toFixed(2) + '% 0 0 0)';
+        imgs[i].style.webkitClipPath = imgs[i].style.clipPath;
+        if (t >= 0.5) active = i;
+      }
+      setActive(peek >= 0 ? peek : active);
     };
+    var go = function () { if (raf === null) raf = window.requestAnimationFrame(paint); };
+    // Desktop: hovering a name shows that brand's photo on top until the pointer leaves.
+    Array.prototype.forEach.call(names, function (el, i) {
+      var on = function () { peek = i; for (var k = 0; k < n; k++) imgs[k].classList.toggle('is-peek', k === i); paint(); };
+      var off = function () { peek = -1; for (var k = 0; k < n; k++) imgs[k].classList.remove('is-peek'); paint(); };
+      el.addEventListener('mouseenter', on);
+      el.addEventListener('mouseleave', off);
+      el.addEventListener('focus', on);
+      el.addEventListener('blur', off);
+    });
     var size = function () {
-      sec.style.height = Math.round(window.innerHeight * (1 + STEP * (names.length - 1))) + 'px';
+      sec.style.height = Math.round(window.innerHeight * (1 + STEP * (n - 1) + TAIL)) + 'px';
       paint();
     };
-    var lastW = window.innerWidth, lastH = window.innerHeight;
+    var lastW = window.innerWidth;
     size();
     window.addEventListener('load', size);
-    window.addEventListener('scroll', function () { if (raf === null) raf = window.requestAnimationFrame(paint); }, { passive: true });
-    window.addEventListener('resize', function () {
-      if (window.innerWidth !== lastW || Math.abs(window.innerHeight - lastH) > 140) { lastW = window.innerWidth; lastH = window.innerHeight; size(); }
-    });
+    window.addEventListener('scroll', go, { passive: true });
+    // Only re-measure when the width changes, so the phone's browser bar hiding never shifts the scroll.
+    window.addEventListener('resize', function () { if (window.innerWidth !== lastW) { lastW = window.innerWidth; size(); } else go(); });
   })();
 
 })();

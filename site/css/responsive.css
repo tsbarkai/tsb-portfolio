@@ -80,8 +80,9 @@ html #statement{background:#FCEEF3 !important;padding-bottom:clamp(40px,6vh,64px
 .fs{position:relative;background:#111111;--fs-l:var(--site-x)}
 .fs-pin{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;color:#ffffff}
 .fs-imgs,.fs-img,.fs-scrim{position:absolute;inset:0}
-.fs-img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .7s ease}
-.fs-img.is-on{opacity:1}
+.fs-img{width:100%;height:100%;object-fit:cover;display:block;will-change:clip-path}
+.fs-img.is-peek{z-index:2;clip-path:none !important;-webkit-clip-path:none !important;animation:fsPeek .45s ease}
+@keyframes fsPeek{from{opacity:0}to{opacity:1}}
 .fs-scrim{background:linear-gradient(180deg,rgba(0,0,0,0.4) 0%,rgba(0,0,0,0) 32%,rgba(0,0,0,0) 45%,rgba(0,0,0,0.6) 100%)}
 .fs-foot{position:absolute;left:var(--fs-l);right:var(--fs-l);bottom:clamp(40px,8vh,88px)}
 .fs-title{margin:0 0 20px;font-family:inherit;font-weight:inherit;font-size:15px;line-height:1.5;letter-spacing:0.04em;color:#d9d3c9}

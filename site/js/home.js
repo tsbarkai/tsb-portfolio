@@ -101,45 +101,47 @@
     window.addEventListener('load', function () { measure(); paint(); });
   })();
 
-  // ---------- Select work: full-screen photos that follow the scroll ----------
-  // The section stays pinned. Each brand gets one screen of scrolling, and the next photo rises up over the
-  // current one in step with your finger or wheel, so a fast swipe plays through every brand instead of jumping.
+  // ---------- Select work: full-screen photos, one brand at a time ----------
+  // The section stays pinned. Your scroll position picks the brand; the photo change itself is a short,
+  // complete animation (the next photo rises up, or drops away going back), so it never rests half way.
+  // A fast swipe past several brands plays each change in turn rather than skipping any.
   (function () {
     var sec = document.getElementById('work-2');
     if (!sec) return;
     var imgs = sec.querySelectorAll('.fs-img'), names = sec.querySelectorAll('.fs-name');
     var n = imgs.length;
     if (!n) return;
-    var STEP = 1;    // screens of scrolling per brand
-    var TAIL = 0.35; // extra scrolling on the last brand before the section moves on
-    var cur = -1, peek = -1, raf = null;
-    var clamp = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
-    var ease = function (t) { return t * t * (3 - 2 * t); };
-    var setActive = function (i) {
-      if (i === cur) return;
-      cur = i;
-      for (var k = 0; k < n; k++) names[k].classList.toggle('is-on', k === i);
+    var STEP = 0.75;  // screens of scrolling per brand
+    var TAIL = 0.35;  // extra scrolling on the last brand before the section moves on
+    var DUR = reduce.matches ? 0 : 550; // ms per photo change (matches the CSS transition)
+    var shown = 0, target = 0, busy = false, peek = -1, raf = null;
+    var label = function () {
+      var on = peek >= 0 ? peek : shown;
+      for (var k = 0; k < n; k++) names[k].classList.toggle('is-on', k === on);
+    };
+    var clip = function (i, open) {
+      var v = open ? 'inset(0 0 0 0)' : 'inset(100% 0 0 0)';
+      imgs[i].style.clipPath = v; imgs[i].style.webkitClipPath = v;
+    };
+    var stepTo = function () {
+      if (busy || shown === target) return;
+      busy = true;
+      if (target > shown) { shown++; clip(shown, true); } else { clip(shown, false); shown--; }
+      label();
+      setTimeout(function () { busy = false; stepTo(); }, DUR);
     };
     var paint = function () {
       raf = null;
       var r = sec.getBoundingClientRect(), vh = window.innerHeight;
-      if (r.bottom < 0 || r.top > vh) return;
-      var f = Math.max(0, -r.top) / (vh * STEP); // 0 at the first brand, n-1 at the last
-      var active = 0;
-      for (var i = 1; i < n; i++) {
-        // Photo i rises over the middle 70% of the scroll between brand i-1 and brand i.
-        var t = reduce.matches ? (f >= i - 0.5 ? 1 : 0) : ease(clamp((f - (i - 1) - 0.15) / 0.7));
-        imgs[i].style.clipPath = 'inset(' + ((1 - t) * 100).toFixed(2) + '% 0 0 0)';
-        imgs[i].style.webkitClipPath = imgs[i].style.clipPath;
-        if (t >= 0.5) active = i;
-      }
-      setActive(peek >= 0 ? peek : active);
+      var f = Math.max(0, -r.top) / (vh * STEP);
+      target = Math.max(0, Math.min(n - 1, Math.round(f)));
+      stepTo();
     };
     var go = function () { if (raf === null) raf = window.requestAnimationFrame(paint); };
     // Desktop: hovering a name shows that brand's photo on top until the pointer leaves.
     Array.prototype.forEach.call(names, function (el, i) {
-      var on = function () { peek = i; for (var k = 0; k < n; k++) imgs[k].classList.toggle('is-peek', k === i); paint(); };
-      var off = function () { peek = -1; for (var k = 0; k < n; k++) imgs[k].classList.remove('is-peek'); paint(); };
+      var on = function () { peek = i; for (var k = 0; k < n; k++) imgs[k].classList.toggle('is-peek', k === i); label(); };
+      var off = function () { peek = -1; for (var k = 0; k < n; k++) imgs[k].classList.remove('is-peek'); label(); };
       el.addEventListener('mouseenter', on);
       el.addEventListener('mouseleave', off);
       el.addEventListener('focus', on);
@@ -150,6 +152,7 @@
       paint();
     };
     var lastW = window.innerWidth;
+    label();
     size();
     window.addEventListener('load', size);
     window.addEventListener('scroll', go, { passive: true });

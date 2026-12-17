@@ -284,8 +284,14 @@ html body.page-brand .meta-row > a{font-size:14px !important}
 @media (max-width:700px){
   .wm-panel{height:100vh;height:100dvh;max-height:none !important}
   .wm-names{gap:0}
-  .wm-name{display:flex !important;flex-direction:column;align-self:stretch;padding:10px 0 !important;border-bottom:1px solid var(--c-line,#E5E5E5)}
-  .wm-name:first-child{border-top:1px solid var(--c-line,#E5E5E5)}
+  /* No dividers: the rows share the screen height evenly, each with a pink arrow on the right. */
+  .wm-panel{display:flex;flex-direction:column}
+  .wm-panel > div:nth-child(2){flex:1 1 auto;display:flex;flex-direction:column;padding-bottom:max(20px,env(safe-area-inset-bottom)) !important}
+  .wm-panel > div:nth-child(2) > div{flex:1 1 auto;display:flex;flex-direction:column}
+  .wm-list{flex:1 1 auto;display:flex;align-items:stretch !important;padding-bottom:0}
+  .wm-names{flex:1 1 auto;align-self:stretch !important}
+  .wm-name{position:relative;display:flex !important;flex-direction:column;justify-content:center;flex:1 1 auto;align-self:stretch;padding:6px 40px 6px 0 !important}
+  .wm-arrow{display:block !important;position:absolute;right:0;top:50%;transform:translateY(-50%);margin:0;opacity:1 !important;font-size:22px;font-weight:400;line-height:1}
   .wm-n{font-size:24px;line-height:1.15}
   .wm-sub{display:block;margin-top:3px;font-size:14px;font-weight:400;letter-spacing:0;color:var(--c-subtle,#8A8D90) !important}
 }

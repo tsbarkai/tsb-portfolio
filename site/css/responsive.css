@@ -316,3 +316,6 @@ html body.page-brand .meta-row > a{font-size:14px !important}
   #statement .st-more{font-size:16px;margin-bottom:64px}
   .v1-st .st-more{margin-top:18px;font-size:16px}
 }
+/* Mockup pagination dots: 8px more space above them (the frame grows by the same 8px). */
+.fd-dots,.fp-dots{transform:translateY(8px)}
+:has(> .fd-dots),:has(> .fp-dots){margin-bottom:8px}

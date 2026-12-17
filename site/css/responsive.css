@@ -182,7 +182,7 @@ html,body{overflow-x:clip}
   .ft .ft-logo{height:30px !important}
   .ft .ft-title{font-size:18px !important}
   .ft .ft-mail{font-size:15px !important}
-  .ft .ft-icon{width:20px !important}
+  .ft .ft-icon{width:20px !important;height:20px !important}
   .ft .ft-tiny{font-size:12px !important}
 }
 
@@ -241,7 +241,12 @@ html .fs{background:#111111 !important}
 
 /* Footer social icons */
 .ft img[alt="Instagram"],.ft img[alt="Email"],.ft img[alt="WhatsApp"]{filter:none !important}
-.ft-li:hover,.ft-ig:hover,.ft-em:hover,.ft-wa:hover,.ft-wa:focus-visible,.ft-li:focus-visible,.ft-ig:focus-visible,.ft-em:focus-visible{opacity:.6}
+/* Footer icons: pink on touch screens; on desktop black, pink on hover. */
+.ft-social a{color:#D6246E !important;opacity:1 !important;transition:color .2s ease !important}
+@media (hover:hover) and (pointer:fine){
+  .ft-social a{color:#111111 !important}
+  .ft-social a:hover,.ft-social a:focus-visible{color:#D6246E !important}
+}
 
 /* MYKA: the design system board sits on white instead of black. */
 html body.brand-myka .sq-canvas,html body.brand-theograce .sq-canvas{background:#ffffff !important}

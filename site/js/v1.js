@@ -28,15 +28,14 @@
     var a = ease(clamp(p / 0.22));
     hero.style.transform = 'translate3d(0,' + (-a * vh * 0.35) + 'px,0)';
     hero.style.opacity = String(1 - a);
-    // 0.14 to 0.38: the statement rises to the middle of the screen; the photo dims a little behind it.
-    var b = ease(clamp((p - 0.14) / 0.24));
-    // 0.66 to 0.9: it drifts up and fades out the same way the hero text did, well before the photo moves on.
-    var d = ease(clamp((p - 0.66) / 0.24));
-    st.style.opacity = String(b * (1 - d));
-    st.style.transform = 'translate3d(0,' + ((1 - b) * vh * 0.3 - d * vh * 0.35) + 'px,0)';
-    dim.style.opacity = String(b * (1 - d));
-    // 0.3 to 0.62: the statement's letters go from faint to white, one after another.
-    var c = clamp((p - 0.3) / 0.32) * (n + SOFT);
+    // 0.12 to 1: the statement travels up through the screen in one steady motion, from below the middle
+    // to above it. It fades in at the start, its letters fill with white on the way, and it fades out at the end.
+    var t = clamp((p - 0.12) / 0.88);
+    var vis = Math.min(ease(clamp(t / 0.18)), 1 - ease(clamp((t - 0.8) / 0.2)));
+    st.style.opacity = String(vis);
+    st.style.transform = 'translate3d(0,' + ((0.45 - t * 0.9) * vh) + 'px,0)';
+    dim.style.opacity = String(vis);
+    var c = clamp((t - 0.12) / 0.5) * (n + SOFT);
     for (var i = 0; i < n; i++) { var k = clamp((c - i) / SOFT); letters[i].style.color = 'rgba(255,255,255,' + (0.28 + 0.72 * k).toFixed(3) + ')'; }
   };
   var go = function () { if (raf === null) raf = window.requestAnimationFrame(paint); };
@@ -44,4 +43,31 @@
   window.addEventListener('resize', go, { passive: true });
   window.addEventListener('load', go);
   paint();
+
+  // No resting half way between the photo and select work: when scrolling stops with both showing, glide on
+  // to whichever one you were heading for.
+  var fs = document.getElementById('work-2');
+  if (fs && 'scrollTo' in window) {
+    var lastY = window.scrollY, dir = 1, touching = false, timer = null, gliding = false;
+    var settle = function () {
+      timer = null;
+      if (touching) return;
+      if (gliding) { later(200); return; }
+      var top = fs.getBoundingClientRect().top, vh = window.innerHeight;
+      if (top <= 1 || top >= vh - 1) return; // only one of them is showing
+      var y = window.scrollY + (dir > 0 ? top : top - vh);
+      gliding = true;
+      window.scrollTo({ top: Math.round(y), behavior: 'smooth' });
+      setTimeout(function () { gliding = false; }, 700);
+    };
+    var later = function (ms) { if (timer) clearTimeout(timer); timer = setTimeout(settle, ms); };
+    window.addEventListener('scroll', function () {
+      var y = window.scrollY;
+      if (y !== lastY && !gliding) dir = y > lastY ? 1 : -1;
+      lastY = y;
+      later(160);
+    }, { passive: true });
+    window.addEventListener('touchstart', function () { touching = true; gliding = false; if (timer) clearTimeout(timer); }, { passive: true });
+    window.addEventListener('touchend', function () { touching = false; later(160); }, { passive: true });
+  }
 })();

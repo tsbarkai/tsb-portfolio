@@ -10,24 +10,30 @@
   // ---------- Name letters lift toward the cursor (after the intro animation) ----------
   if (window.TSB && window.TSB.nameHover) window.TSB.nameHover(document.querySelector('#top h1'), { delay: 3500 });
 
-  // ---------- Statement section: the words light up one by one as you scroll ----------
+  // ---------- Statement section: the words start pink and turn black one by one as you scroll ----------
   (function () {
     var sec = document.getElementById('statement');
     var words = sec ? sec.querySelectorAll('.st-w') : null;
     if (!words || !words.length) return;
-    var full = function () { for (var i = 0; i < words.length; i++) words[i].style.opacity = '1'; };
-    if (reduce.matches) { full(); return; }
+    var PINK = [214, 36, 110], INK = [17, 17, 17];
+    var mix = function (t) {
+      return 'rgb(' + PINK.map(function (c, k) { return Math.round(c + (INK[k] - c) * t); }).join(',') + ')';
+    };
+    var set = function (t) { for (var i = 0; i < words.length; i++) { words[i].style.opacity = '1'; words[i].style.color = mix(t); } };
+    if (reduce.matches) { set(1); return; }
     var raf = null;
     var paint = function () {
       raf = null;
-      if (window.innerHeight > 1400) { full(); return; }
       var tgt = sec.querySelector('.st-p') || sec;
-      var r = tgt.getBoundingClientRect();
-      var span = window.innerHeight * 0.75;
-      var p = span > 0 ? (window.innerHeight - r.top) / span : 1;
+      var r = tgt.getBoundingClientRect(), vh = window.innerHeight;
+      // Starts once the text is well into view (its top at 70% of the screen) and ends as it nears the top third.
+      var p = (vh * 0.7 - r.top) / (vh * 0.45);
       p = Math.max(0, Math.min(1, p));
       var n = words.length;
-      for (var i = 0; i < n; i++) words[i].style.opacity = String(Math.max(0.14, Math.min(1, p * (n + 4) - i)));
+      for (var i = 0; i < n; i++) {
+        words[i].style.opacity = '1';
+        words[i].style.color = mix(Math.max(0, Math.min(1, p * (n + 3) - i)));
+      }
     };
     var onScroll = function () { if (raf === null) raf = window.requestAnimationFrame(paint); };
     window.addEventListener('scroll', onScroll, { passive: true });

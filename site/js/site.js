@@ -237,7 +237,7 @@
   (function () {
     if (reduceMQ.matches || typeof IntersectionObserver === 'undefined') return;
     var els = Array.prototype.slice.call(document.querySelectorAll(
-      '#statement .st-p, .hs .bt, .about-body > div > *, .res-body main > *'));
+      '.hs .bt, .about-body > div > *, .res-body main > *'));
     if (!els.length) return;
     els.forEach(function (el) { el.classList.add('rv'); });
     var shown = 0, reset = null;

@@ -186,25 +186,42 @@ html,body{overflow-x:clip}
   .ft .ft-tiny{font-size:12px !important}
 }
 
-/* ---- Homepage v1: one pinned photo, the hero text gives way to the statement as you scroll ---- */
-.v1-stage{position:relative;height:360vh;height:360dvh}
-.page-v1 #top.hero-bg{position:sticky !important;top:0;height:100vh;height:100dvh;overflow:hidden}
-.page-v1 #top > div:first-of-type{min-height:0 !important;height:100%;will-change:transform,opacity}
+/* ---- Homepage v1: full-screen slides, no page scroll ----
+   Slides: hero text, statement (same photo), one per brand, then contact. Each swipe, wheel turn or arrow key
+   moves one slide, and every change is a fade. */
+html.fp-on,html.fp-on body{height:100%;overflow:hidden;overscroll-behavior:none}
+html.fp-on body{touch-action:none}
+html.fp-on .wm-panel,html.fp-on .vt{touch-action:auto}
+.page-v1 .v1-stage{height:auto}
+.page-v1 #top.hero-bg{position:fixed !important;inset:0;height:100vh;height:100dvh;overflow:hidden;z-index:1}
+.page-v1 #top > div:first-of-type{min-height:0 !important;height:100%;transition:opacity .7s ease,transform .9s cubic-bezier(.22,1,.36,1)}
 .page-v1 #top > .v1-st,.page-v1 #top > .v1-dim{min-height:0 !important;padding:0 !important;max-width:none !important}
-.v1-dim{position:absolute;inset:0;z-index:1;background:rgba(17,17,17,0.35);opacity:0;pointer-events:none}
-.v1-st{position:absolute;left:var(--site-x);right:var(--site-x);bottom:96px;z-index:2;opacity:0;will-change:transform,opacity;pointer-events:none}
+.v1-dim{position:absolute;inset:0;z-index:1;background:rgba(17,17,17,0.35);opacity:0;pointer-events:none;transition:opacity .8s ease}
+.v1-st{position:absolute;left:var(--site-x);right:var(--site-x);bottom:96px;z-index:2;opacity:0;transform:translateY(14vh);pointer-events:none;transition:opacity .7s ease,transform .9s cubic-bezier(.22,1,.36,1)}
 .v1-st-p{margin:0;max-width:960px;font-family:var(--font);font-weight:var(--w-bold);font-size:clamp(32px,3.6vw,52px);line-height:var(--t-statement-lh);letter-spacing:var(--t-statement-ls);color:#ffffff;text-wrap:balance}
 .v1-w{display:inline}
-.v1-l{color:rgba(255,255,255,0.28)}
+.v1-l{color:rgba(255,255,255,0.28);transition:color .35s ease}
+.v1-st.is-lit .v1-l{color:#ffffff}
+/* states, set on <body data-slide> by v1.js */
+body[data-slide]:not([data-slide="0"]) #top > div:first-of-type{opacity:0;transform:translateY(-14vh)}
+body[data-slide="1"] .v1-dim{opacity:1}
+body[data-slide="1"] .v1-st{opacity:1;transform:none}
+body.fp-past-st .v1-st{transform:translateY(-14vh)}
+body.fp-past-st canvas[data-hero-trail]{opacity:0;transition:opacity .4s ease}
+.page-v1 .fs{position:fixed !important;inset:0;height:auto !important;z-index:3;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s linear .7s}
+.page-v1 .fs.is-active{opacity:1;visibility:visible;transition:opacity .7s ease,visibility 0s}
+.page-v1 .fs-pin{position:absolute;inset:0;height:auto}
+.page-v1 .fs-imgs{height:100%}
+.fp-end{position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;justify-content:center;background:#ffffff;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s linear .7s}
+.fp-end.is-active{opacity:1;visibility:visible;transition:opacity .7s ease,visibility 0s}
+.fp-end .mq{margin:0 0 24px !important;width:100%}
+.fp-end .ft{border-top:0 !important}
 @media (max-width:700px){
   .v1-st{bottom:64px}
   .v1-st-p{font-size:28px}
 }
 @media (prefers-reduced-motion: reduce){
-  .v1-stage{height:auto}
-  .page-v1 #top.hero-bg{position:relative !important;height:auto;min-height:100vh}
-  .v1-st{position:relative;left:auto;right:auto;bottom:auto;opacity:1;padding:0 var(--site-x) 96px}
-  .v1-l{color:#ffffff}
+  .page-v1 #top > div:first-of-type,.v1-st,.v1-dim,.v1-l,.page-v1 .fs,.fp-end{transition:none !important}
 }
 
 /* ---- Hidden homepage version switch, opened from the logo ---- */

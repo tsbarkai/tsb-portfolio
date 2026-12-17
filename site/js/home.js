@@ -107,7 +107,7 @@
   // A fast swipe past several brands plays each change in turn rather than skipping any.
   (function () {
     var sec = document.getElementById('work-2');
-    if (!sec) return;
+    if (!sec || document.body.classList.contains('page-v1')) return; // v1 runs its own slides (v1.js)
     var imgs = sec.querySelectorAll('.fs-img'), names = sec.querySelectorAll('.fs-name');
     var n = imgs.length;
     if (!n) return;

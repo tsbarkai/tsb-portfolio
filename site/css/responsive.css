@@ -275,3 +275,5 @@ html body.brand-myka .sq-canvas,html body.brand-theograce .sq-canvas{background:
 .hs.hs-swipe .hs-track::-webkit-scrollbar{display:none}
 .hs.hs-swipe .bt{scroll-snap-align:start;scroll-snap-stop:always}
 .hs.hs-swipe .hs-snap{display:none}
+/* Resume dividers: light grey like the brand pages, edge to edge. */
+html body .res .res-rule{height:1px;width:100vw;margin-left:calc(50% - 50vw);background:var(--c-line,#E5E5E5) !important}

@@ -103,8 +103,8 @@ html #statement{background:#FCEEF3 !important;padding-bottom:clamp(40px,6vh,64px
 .wm-list{display:flex;gap:56px;align-items:flex-start;padding-bottom:8px}
 .wm-names{display:flex;flex-direction:column;gap:10px;flex:1 1 0;min-width:0}
 .wm-label{margin:0 0 6px;font-size:15px;color:#6b6b6b;letter-spacing:0}
-.hs-cta{align-self:flex-start;margin-left:var(--hs-l);font-family:'DM Sans',Helvetica,Arial,sans-serif;font-size:18px;color:#111111 !important;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
-.hs-cta:hover,.hs-cta:focus-visible{color:#D6246E !important}
+.hs-cta{align-self:flex-start;margin-left:var(--hs-l);font-family:'DM Sans',Helvetica,Arial,sans-serif;font-size:18px;color:#D6246E !important;text-decoration:underline !important;text-underline-offset:6px;text-decoration-thickness:1px;transition:opacity .2s ease}
+.hs-cta:hover,.hs-cta:focus-visible{opacity:.7}
 .wm-name{align-self:flex-start;font-size:32px;font-weight:700;letter-spacing:-0.03em;line-height:1.2;color:#111111 !important;text-decoration:none;padding:2px 0;transition:color .2s ease}
 .wm-arrow{display:inline-block;margin-left:16px;color:#D6246E;opacity:0;transition:opacity .2s ease}
 .wm-name.is-on,.wm-name:hover,.wm-name:focus-visible{color:#D6246E !important}

@@ -27,7 +27,7 @@ html[data-theme="white"] .res{background:#ffffff !important;color:#111111 !impor
 html[data-theme="white"] .res > header{background:rgba(255,255,255,0.94) !important}
 html[data-theme="white"] .res a,html[data-theme="white"] .res nav a{color:#111111 !important;border-color:#111111 !important}
 html[data-theme="white"] .res a:hover{color:#D6246E !important}
-html[data-theme="white"] .res a.dl{color:#D6246E !important;text-decoration:underline !important;text-underline-offset:6px;text-decoration-thickness:1px}
+html[data-theme="white"] .res a.dl{color:#D6246E !important;text-decoration:underline !important;text-underline-offset:6px;text-decoration-thickness:1px;transition:opacity .2s ease}
 html[data-theme="white"] .res h3{color:#111111 !important}
 html[data-theme="white"] .res p[style*="#5e6266"],html[data-theme="white"] .res p[style*="rgb(94, 98, 102)"]{color:#5e6266 !important}
 html[data-theme="white"] .res p[style*="#9a9da0"],html[data-theme="white"] .res p[style*="rgb(154, 157, 160)"]{color:#8a8d90 !important}
@@ -45,7 +45,10 @@ html[data-theme="white"] .page-brand p[style*="#333333"],html[data-theme="white"
 html[data-theme="white"] .page-brand figcaption{color:#555555 !important}
 html[data-theme="white"] .page-brand .work-text .work-body,html[data-theme="white"] .page-brand .work-body{color:#222222 !important}
 html[data-theme="white"] .page-brand .work-sec a,html[data-theme="white"] .page-brand .meta-row a{color:#111111 !important}
-html[data-theme="white"] .page-brand .work-sec a:hover,html[data-theme="white"] .page-brand .meta-row a:hover{color:#D6246E !important}
+/* Links: pink and underlined (Visit website, view all work, download full resume). */
+html[data-theme="white"] .page-brand .meta-row a{color:#D6246E !important;text-decoration:underline !important;text-underline-offset:6px;text-decoration-thickness:1px;transition:opacity .2s ease}
+html[data-theme="white"] .page-brand .meta-row a:hover,html[data-theme="white"] .page-brand .meta-row a:focus-visible,html[data-theme="white"] .res a.dl:hover,html[data-theme="white"] .res a.dl:focus-visible{color:#D6246E !important;opacity:.7}
+html[data-theme="white"] .page-brand .work-sec a:hover{color:#D6246E !important}
 html[data-theme="white"] [data-floatphone] > div,html[data-theme="white"] [data-floatdesktop] > div{background:transparent !important}
 html[data-theme="white"] .img-placeholder{background:#f4f4f2 !important;border-color:#cfcfcf !important;color:#8a8680 !important}
 html[data-theme="white"] section[data-morework]{color:#111111 !important}

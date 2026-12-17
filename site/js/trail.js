@@ -169,6 +169,8 @@
       }
     };
     h1.addEventListener('pointermove', function (e) {
+      // Mouse only: a finger dragging across the name would lift letters and leave them up.
+      if (e.pointerType && e.pointerType !== 'mouse') return;
       if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       if (Date.now() - t0 < delay) return;
       var box = boxOf();
@@ -176,11 +178,13 @@
       pt = { box: box, x: e.clientX - r.left, y: e.clientY - r.top, left: r.left, top: r.top };
       if (fr == null) fr = window.requestAnimationFrame(apply);
     });
-    h1.addEventListener('pointerleave', function () {
+    var reset = function () {
       pt = null;
       if (fr != null) { window.cancelAnimationFrame(fr); fr = null; }
       var chars = h1.querySelectorAll('.fl');
       for (var i = 0; i < chars.length; i++) chars[i].style.transform = '';
-    });
+    };
+    h1.addEventListener('pointerleave', reset);
+    h1.addEventListener('pointercancel', reset);
   };
 })();

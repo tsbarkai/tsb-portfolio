@@ -117,26 +117,30 @@
       el.addEventListener('mouseenter', function () { show(i); });
       el.addEventListener('focus', function () { show(i); });
     });
-    // Phones (and touch screens): the section stays put while you scroll, and each stretch of scrolling
-    // moves to the next brand. Desktop keeps a normal one-screen section.
-    var mq = window.matchMedia('(max-width: 700px), (hover: none)');
+    // The section stays put while you scroll; each stretch of scrolling moves to the next brand.
     var STEP = 0.7; // of a screen height per brand
     var raf = null;
     var paint = function () {
       raf = null;
-      if (!mq.matches) return;
       var r = sec.getBoundingClientRect(), vh = window.innerHeight;
+      if (r.bottom < 0 || r.top > vh) return;
       var i = Math.floor(Math.max(0, -r.top) / (vh * STEP));
       show(Math.max(0, Math.min(names.length - 1, i)));
     };
     var size = function () {
-      sec.style.height = mq.matches ? Math.round(window.innerHeight * (1 + STEP * (names.length - 1))) + 'px' : '';
+      sec.style.height = Math.round(window.innerHeight * (1 + STEP * (names.length - 1))) + 'px';
+      // Title and names share the statement's left edge.
+      var stp = document.querySelector('#statement .st-p');
+      if (stp) document.documentElement.style.setProperty('--st-l', Math.max(16, Math.round(stp.getBoundingClientRect().left)) + 'px');
       paint();
     };
-    var lastW = window.innerWidth;
+    var lastW = window.innerWidth, lastH = window.innerHeight;
     size();
+    window.addEventListener('load', size);
     window.addEventListener('scroll', function () { if (raf === null) raf = window.requestAnimationFrame(paint); }, { passive: true });
-    window.addEventListener('resize', function () { if (window.innerWidth !== lastW) { lastW = window.innerWidth; size(); } });
+    window.addEventListener('resize', function () {
+      if (window.innerWidth !== lastW || Math.abs(window.innerHeight - lastH) > 140) { lastW = window.innerWidth; lastH = window.innerHeight; size(); }
+    });
   })();
 
   // ---------- "view project." label that follows the cursor over the brand tiles ----------

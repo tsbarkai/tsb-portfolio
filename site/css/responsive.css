@@ -245,3 +245,5 @@ html .fs{background:#111111 !important}
 
 /* MYKA: the design system board sits on white instead of black. */
 html body.brand-myka .sq-canvas{background:#ffffff !important}
+/* Lime & Lou: on phones, centre the hero crop on the framed record. */
+@media (max-width:700px){html body.brand-limelou img[src*="d0b50fff94b22923460ee2f8e5bff58f"]{object-position:33% 50% !important}}

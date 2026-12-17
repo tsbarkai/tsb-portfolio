@@ -61,7 +61,17 @@
     if (reduce.matches) { sec.classList.add('hs-static'); return; }
     var total = 0, raf = null, lastW = 0;
     var stp = document.querySelector('#statement .st-p');
+    var phone = window.matchMedia('(max-width: 700px)');
     var measure = function () {
+      // Phones: the row is swiped sideways with a finger instead of following the page scroll.
+      var swipe = phone.matches;
+      sec.classList.toggle('hs-swipe', swipe);
+      if (swipe) {
+        total = 0; lastW = window.innerWidth;
+        sec.style.height = ''; track.style.transform = '';
+        Array.prototype.forEach.call(sec.querySelectorAll('.hs-snap'), function (m) { m.remove(); });
+        return;
+      }
       // The first tile lines up with the statement's first letter, and the last one ends at its right edge.
       total = Math.max(0, track.scrollWidth - window.innerWidth);
       sec.style.height = (total + window.innerHeight) + 'px';
@@ -81,6 +91,7 @@
     };
     var paint = function () {
       raf = null;
+      if (sec.classList.contains('hs-swipe')) return;
       var r = sec.getBoundingClientRect();
       var p = total > 0 ? Math.max(0, Math.min(1, -r.top / total)) : 0;
       var x = -p * total;

@@ -53,8 +53,7 @@ html[data-theme="light"] .wm-theme .wm-i-moon{display:block}
 /* Resume hero: "resume" label, "product designer" title, name, download link. */
 .page-resume #top p.d1{text-transform:none;letter-spacing:0.04em}
 .page-resume #top h1{line-height:0.95 !important}
-.page-resume #top p.d2{margin-top:-8px !important}
-.page-resume .hero-dl{align-self:flex-start;margin-top:-16px;font-size:16px;color:#ffffff !important;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.page-resume .hero-dl{align-self:flex-start;margin-top:-8px;font-size:16px;color:#ffffff !important;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
 .page-resume .hero-dl:hover{color:#D6246E !important}
 
 /* No sideways wobble on small screens. */

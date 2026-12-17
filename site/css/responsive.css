@@ -277,5 +277,5 @@ html body.brand-myka .sq-canvas,html body.brand-theograce .sq-canvas{background:
 .hs.hs-swipe .hs-snap{display:none}
 /* Resume dividers: light grey like the brand pages, edge to edge. */
 html body .res .res-rule{height:1px;width:100vw;margin-left:calc(50% - 50vw);background:var(--c-line,#E5E5E5) !important}
-/* Brand pages: "Visit website" sits on the right and matches the "about." / "projects." label size. */
-html body.page-brand .meta-row > a{justify-self:end;font-size:14px !important}
+/* Brand pages: "visit website" matches the "about." / "projects." label size. */
+html body.page-brand .meta-row > a{font-size:14px !important}

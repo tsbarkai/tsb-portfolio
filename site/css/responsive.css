@@ -111,12 +111,14 @@ html,body{overflow-x:clip}
   .brand-header .wm-theme{opacity:var(--hv,1);transition:color .2s ease,border-color .2s ease}
 
   /* ---- Home hero: the name stacks one word per line ---- */
-  .page-home #top > div{padding:104px 20px 40px !important;justify-content:flex-start !important}
+  .page-home #top > div{padding:120px 20px 64px !important}
+  /* Photo a bit bigger and anchored to its bottom, so you sit higher in the frame. */
+  .page-home #top.hero-bg{background-size:auto 118% !important;background-position:center 100% !important}
   .page-home #top p.hero-fade:first-child{font-size:13px !important;margin-bottom:16px !important}
   .page-home #top .name-fade{font-size:calc((100vw - 40px) / 7.5) !important;margin:0 0 22px !important;width:100%}
   .page-home #top h1{flex-wrap:nowrap !important}
   .page-home #top .name-fade + p{font-size:16px !important;line-height:1.55 !important}
-  .page-home #top .scroll-arrow{margin-top:auto !important}
+  .page-home #top .scroll-arrow{margin-top:32px !important}
   .page-home .tile-label{display:none}
 
   /* ---- About ---- */

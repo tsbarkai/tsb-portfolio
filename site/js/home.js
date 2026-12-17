@@ -103,7 +103,7 @@
 
   // ---------- Select work: full-screen photos, one brand at a time ----------
   // The section stays pinned. Your scroll position picks the brand; the photo change itself is a short,
-  // complete animation (the next photo rises up, or drops away going back), so it never rests half way.
+  // complete animation (the next photo fades in over the last, or fades away going back), so it never rests half way.
   // A fast swipe past several brands plays each change in turn rather than skipping any.
   (function () {
     var sec = document.getElementById('work-2');
@@ -121,14 +121,11 @@
       var on = peek >= 0 ? peek : shown;
       for (var k = 0; k < n; k++) names[k].classList.toggle('is-on', k === on);
     };
-    var clip = function (i, open) {
-      var v = open ? 'inset(0 0 0 0)' : 'inset(100% 0 0 0)';
-      imgs[i].style.clipPath = v; imgs[i].style.webkitClipPath = v;
-    };
+    var fade = function (i, on) { imgs[i].classList.toggle('is-in', on); };
     var stepTo = function () {
       if (busy || shown === target) return;
       busy = true;
-      if (target > shown) { shown++; clip(shown, true); } else { clip(shown, false); shown--; }
+      if (target > shown) { shown++; fade(shown, true); } else { fade(shown, false); shown--; }
       label();
       setTimeout(function () { busy = false; stepTo(); }, DUR);
     };

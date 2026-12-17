@@ -80,9 +80,11 @@ html #statement{background:#FCEEF3 !important;padding-bottom:clamp(40px,6vh,64px
 .fs{position:relative;background:#111111;--fs-l:var(--site-x)}
 .fs-pin{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;color:#ffffff}
 .fs-imgs,.fs-img,.fs-scrim{position:absolute;inset:0}
-.fs-img{width:100%;height:100%;object-fit:cover;display:block;will-change:clip-path;transition:clip-path .55s cubic-bezier(.65,0,.35,1),-webkit-clip-path .55s cubic-bezier(.65,0,.35,1)}
+.fs-img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;will-change:opacity;transition:opacity .6s ease}
+.fs-img:first-child{opacity:1}
+.fs-img.is-in{opacity:1}
 @media (prefers-reduced-motion: reduce){.fs-img{transition:none}}
-.fs-img.is-peek{z-index:2;clip-path:none !important;-webkit-clip-path:none !important;animation:fsPeek .45s ease}
+.fs-img.is-peek{z-index:2;opacity:1 !important}
 @keyframes fsPeek{from{opacity:0}to{opacity:1}}
 .fs-scrim{background:linear-gradient(180deg,rgba(0,0,0,0.18) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 45%,rgba(0,0,0,0.6) 100%)}
 .fs-foot{position:absolute;left:var(--fs-l);right:var(--fs-l);bottom:clamp(40px,8vh,88px)}
@@ -190,11 +192,12 @@ html,body{overflow-x:clip}
 .page-v1 #top > div:first-of-type{min-height:0 !important;height:100%;will-change:transform,opacity}
 .page-v1 #top > .v1-st,.page-v1 #top > .v1-dim{min-height:0 !important;padding:0 !important;max-width:none !important}
 .v1-dim{position:absolute;inset:0;z-index:1;background:rgba(17,17,17,0.35);opacity:0;pointer-events:none}
-.v1-st{position:absolute;left:var(--site-x);right:var(--site-x);top:0;bottom:0;display:flex;align-items:center;z-index:2;opacity:0;will-change:transform,opacity;pointer-events:none}
+.v1-st{position:absolute;left:var(--site-x);right:var(--site-x);bottom:96px;z-index:2;opacity:0;will-change:transform,opacity;pointer-events:none}
 .v1-st-p{margin:0;max-width:960px;font-family:var(--font);font-weight:var(--w-bold);font-size:clamp(32px,3.6vw,52px);line-height:var(--t-statement-lh);letter-spacing:var(--t-statement-ls);color:#ffffff;text-wrap:balance}
 .v1-w{display:inline}
 .v1-l{color:rgba(255,255,255,0.28)}
 @media (max-width:700px){
+  .v1-st{bottom:64px}
   .v1-st-p{font-size:28px}
 }
 @media (prefers-reduced-motion: reduce){

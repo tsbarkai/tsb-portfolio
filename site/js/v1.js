@@ -28,14 +28,15 @@
     var a = ease(clamp(p / 0.22));
     hero.style.transform = 'translate3d(0,' + (-a * vh * 0.35) + 'px,0)';
     hero.style.opacity = String(1 - a);
-    // 0.12 to 1: the statement travels up through the screen in one steady motion, from below the middle
-    // to above it. It fades in at the start, its letters fill with white on the way, and it fades out at the end.
+    // 0.12 to 1: the statement rises in to the bottom-left corner (where the hero text sat) and keeps drifting
+    // up in one steady motion; its letters fill with white on the way, and it has faded out by about half way
+    // up the photo, the same way the hero text leaves.
     var t = clamp((p - 0.12) / 0.88);
-    var vis = Math.min(ease(clamp(t / 0.18)), 1 - ease(clamp((t - 0.8) / 0.2)));
+    var vis = Math.min(ease(clamp(t / 0.2)), 1 - ease(clamp((t - 0.5) / 0.3)));
     st.style.opacity = String(vis);
-    st.style.transform = 'translate3d(0,' + ((0.45 - t * 0.9) * vh) + 'px,0)';
+    st.style.transform = 'translate3d(0,' + ((0.17 - t * 0.85) * vh) + 'px,0)';
     dim.style.opacity = String(vis);
-    var c = clamp((t - 0.12) / 0.5) * (n + SOFT);
+    var c = clamp((t - 0.1) / 0.38) * (n + SOFT);
     for (var i = 0; i < n; i++) { var k = clamp((c - i) / SOFT); letters[i].style.color = 'rgba(255,255,255,' + (0.28 + 0.72 * k).toFixed(3) + ')'; }
   };
   var go = function () { if (raf === null) raf = window.requestAnimationFrame(paint); };

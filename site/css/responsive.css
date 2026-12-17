@@ -299,3 +299,15 @@ html body.page-brand .meta-row > a{font-size:14px !important}
 .ds-board picture{display:contents}
 .sq-canvas.ds-board img{display:block;width:100%;height:auto;max-height:100%;object-fit:contain}
 @media(max-width:700px){html body .sq-canvas.ds-board{aspect-ratio:auto;padding:0}html body .sq-canvas.ds-board img{width:100%;height:auto;max-height:none}}
+/* Homepage statement: "more about me" link, same style as "view all work". */
+.st-more{display:inline-block;font-family:'DM Sans',Helvetica,Arial,sans-serif;font-size:18px;color:#D6246E !important;text-decoration:underline !important;text-underline-offset:6px;text-decoration-thickness:1px;transition:opacity .2s ease}
+.st-more:hover,.st-more:focus-visible{opacity:.7}
+#statement .st-p{margin-bottom:28px !important}
+#statement .st-more{margin-bottom:clamp(72px,11vh,150px)}
+.v1-st .st-more{margin-top:24px;color:#ffffff !important;pointer-events:auto}
+@media(max-width:700px){
+  html #statement{padding-top:96px !important}
+  #statement .st-p{margin-bottom:20px !important}
+  #statement .st-more{font-size:16px;margin-bottom:64px}
+  .v1-st .st-more{margin-top:18px;font-size:16px}
+}

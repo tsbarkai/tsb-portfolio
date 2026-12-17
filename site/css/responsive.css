@@ -168,9 +168,9 @@ html,body{overflow-x:clip}
 
   /* ---- Brand pages ---- */
   .page-brand section:not([data-morework]){padding-left:20px !important;padding-right:20px !important}
-  .page-brand section.meta-row{padding-top:40px !important;padding-bottom:48px !important;gap:28px !important}
+  .page-brand section.meta-row{padding-top:40px !important;padding-bottom:36px !important;gap:28px !important}
   .page-brand .work-sec{padding-bottom:56px !important}
-  .page-brand .work-sec,.page-brand .work-sec > div{gap:56px !important}
+  .page-brand .work-sec,.page-brand .work-sec > div{gap:36px !important}
   .page-brand .work-text{gap:28px !important}
   .page-brand .brand-header + div{height:min(460px,64svh) !important}
   .page-brand .banner img:not(.banner-logo){height:min(460px,64svh) !important}
@@ -319,3 +319,9 @@ html body.page-brand .meta-row > a{font-size:14px !important}
 /* Mockup pagination dots: 8px more space above them (the frame grows by the same 8px). */
 .fd-dots,.fp-dots{transform:translateY(8px)}
 :has(> .fd-dots),:has(> .fp-dots){margin-bottom:8px}
+/* Brand pages on phones: 36px above and below each divider line; 32px from the image to "project.". */
+@media (max-width:700px){
+  .page-brand .work-sec{padding-top:36px !important}
+  .page-brand .work-sec > * + *,.page-brand .work-sec > div > figure + figure{padding-top:36px !important}
+  .page-brand .work-sec figure:has(> figcaption.work-text){gap:32px !important}
+}

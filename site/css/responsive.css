@@ -106,7 +106,7 @@ html #statement{background:#FCEEF3 !important;padding-bottom:clamp(40px,6vh,64px
 .hs-cta{align-self:flex-start;margin-left:var(--hs-l);font-family:'DM Sans',Helvetica,Arial,sans-serif;font-size:18px;color:#111111 !important;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
 .hs-cta:hover,.hs-cta:focus-visible{color:#D6246E !important}
 .wm-name{align-self:flex-start;font-size:32px;font-weight:700;letter-spacing:-0.03em;line-height:1.2;color:#111111 !important;text-decoration:none;padding:2px 0;transition:color .2s ease}
-.wm-arrow{opacity:0;transition:opacity .2s ease}
+.wm-arrow{display:inline-block;margin-left:16px;color:#D6246E;opacity:0;transition:opacity .2s ease}
 .wm-name.is-on,.wm-name:hover,.wm-name:focus-visible{color:#D6246E !important}
 .wm-name.is-on .wm-arrow,.wm-name:hover .wm-arrow,.wm-name:focus-visible .wm-arrow{opacity:1}
 .wm-preview{position:relative;flex:0 0 min(46%,620px);aspect-ratio:16 / 9;overflow:hidden;background:#dddddd}

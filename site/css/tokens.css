@@ -9,8 +9,7 @@
   --c-subtle:#8A8D90;       /* dates, small meta */
   --c-faint:#8A8680;        /* footer copyright */
   --c-caption:#555555;      /* image captions */
-  --c-pink:#D6246E;         /* accent: labels, hovers, arrows, dots */
-  --c-pink-bright:#FF3CC1;  /* cursor */
+  --c-pink:#D6246E;         /* accent: labels, hovers, arrows, dots, cursor */
   --c-blush:#FCEEF3;        /* statement and marquee background */
   --c-blush-line:rgba(214,36,110,0.25); /* marquee rules */
   --c-paper:#FFFFFF;        /* page background */
@@ -68,5 +67,10 @@
   }
 }
 
-/* External-link icon (replaces the ↗ character, which iPhones draw as an emoji). */
-.i-ext{display:inline-block;width:.72em;height:.72em;margin-left:.3em;vertical-align:-.02em;flex:none}
+/* Arrows: one drawn arrow everywhere (the carousel arrow). i-ext is the same arrow at 45° for links that
+   leave the site; i-down points down. They take the text color and scale with the text. */
+.i-arr,.i-ext,.i-down{display:inline-block;flex:none;overflow:visible}
+.i-arr{width:1em;height:1em;margin-left:.3em;vertical-align:-.16em}
+.fs-arrow .i-arr,.wm-arrow .i-arr,.ds-arrow .i-arr{margin-left:0}
+.i-ext{width:1em;height:1em;margin-left:.2em;vertical-align:-.16em}
+.i-down{width:28px;height:28px}

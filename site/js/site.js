@@ -105,9 +105,10 @@
     var pad = m ? '14px 7px' : '12px 10px';
     var barPad = m ? '8px var(--site-x)' : '12px var(--site-x)';
     var bodyPad = m ? '0 var(--site-x) 28px' : '0 var(--site-x) 40px';
+    var ARR = '<svg class="i-arr" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15h23"/><path d="M20 8.5c.6 3.1 2.6 5.5 6 6.5-3.4 1-5.4 3.4-6 6.5"/></svg>';
     // Brand names as text. On desktop, the brand you point at shows its photo on the right.
     var names = TILES.map(function (t, i) {
-      return '<a class="wm-name" href="' + t.href + '" data-wm-leave data-i="' + i + '">' + esc(t.name) + '<span class="wm-arrow" aria-hidden="true"> \u2192</span></a>';
+      return '<a class="wm-name" href="' + t.href + '" data-wm-leave data-i="' + i + '">' + esc(t.name) + '<span class="wm-arrow" aria-hidden="true">' + ARR + '</span></a>';
     }).join('');
     var first = TILES[0];
     var preview = m ? '' :

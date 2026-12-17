@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" data-theme="white">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All work · Talia Sirelle Barkai</title>
+<meta name="description" content="Talia Sirelle Barkai, Product Designer. 7+ years designing e-commerce experiences and design systems.">
+<meta property="og:title" content="All work · Talia Sirelle Barkai">
+<meta property="og:description" content="Talia Sirelle Barkai, Product Designer. 7+ years designing e-commerce experiences and design systems.">
+<meta property="og:image" content="/assets/img/0b3c64d6acf3fa5d5bd326044d433065.jpg">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico?v=3" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
+<link rel="manifest" href="/manifest.json">
+<script>document.documentElement.setAttribute("data-theme","white");</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/tokens.css">
+<style>
+/* ---- WorkMenu ---- */
+.wm-tile .wm-zoom{transform:scale(1);transition:transform .5s ease}
+.wm-tile:hover .wm-zoom,.wm-tile:focus-visible .wm-zoom{transform:scale(1.04)}
+.wm-tile,.wm-tile:hover,.wm-tile:hover .wm-label,.wm-tile:focus-visible .wm-label{color:#111111 !important;text-decoration:none !important}
+.wm-nav a{color:#ffffff !important;text-decoration:none;position:relative}
+.wm-nav a::after{content:"";position:absolute;left:50%;bottom:4px;width:18px;height:3px;border-radius:2px;background:#D6246E;transform:translateX(-50%) scaleX(0);transition:transform .25s ease}
+.wm-nav a:hover::after,.wm-nav a:focus-visible::after,.wm-nav a[aria-expanded="true"]::after{transform:translateX(-50%) scaleX(1)}
+.wm-trigger{position:relative}
+@media (prefers-reduced-motion: reduce){.wm-nav a::after{transition:none}}
+.wm-nav a:hover,.wm-nav a:focus-visible,.wm-nav a[aria-expanded="true"]{color:#ffffff !important}
+@keyframes wm-drop{from{transform:translateY(-100%)}to{transform:none}}
+@keyframes wm-fade{from{opacity:0}to{opacity:1}}
+.wm-panel{animation:wm-drop .26s cubic-bezier(.2,.7,.2,1) both;will-change:transform}
+.wm-backdrop{animation:wm-fade .18s ease-out both}
+.wm-grid{grid-template-columns:repeat(8,minmax(0,1fr))}
+@media (max-width: 900px){.wm-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width: 520px){.wm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion: reduce){.wm-panel,.wm-backdrop{animation:none}.wm-tile .wm-zoom{transition:none}.wm-tile:hover .wm-zoom{transform:none}}
+/* Brand page links: pink, no underline, underline only on hover. */
+.work-sec a:hover,.work-sec a:focus-visible,.meta-row a:hover,.meta-row a:focus-visible{text-decoration:underline !important;text-underline-offset:5px;text-decoration-thickness:1.5px}
+/* Description and result text on the brand pages show in blue. */
+.work-text > div:nth-of-type(n+2) .work-body{color:#ffffff !important}
+/* Dark / light toggle. Dark is the default. Light flips the whole page back to white with black text. */
+header > nav:has(.wm-theme){padding-right:46px}
+.wm-theme{position:fixed;top:17px;right:max(32px, calc((100vw - 1376px) / 2));z-index:2;width:32px;height:32px;padding:0;margin:0;border-radius:50%;border:1.5px solid #f5f5f0;background:transparent;color:#f5f5f0;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:color .2s ease,border-color .2s ease}
+.wm-theme:hover,.wm-theme:focus-visible{color:#D6246E;border-color:#D6246E}
+html[data-theme="light"]{filter:invert(1) hue-rotate(180deg) brightness(1.055)}
+html[data-theme="light"] img:not(.bt *):not(.banner *):not(.wm-nav img):not(.wm-logo),html[data-theme="light"] video,html[data-theme="light"] canvas,html[data-theme="light"] .hero-bg,html[data-theme="light"] .bt,html[data-theme="light"] .banner,html[data-theme="light"] [style*="background-image"]{filter:invert(1) hue-rotate(180deg) brightness(0.948)}
+html[data-theme="light"] header > nav img{filter:none}
+/* ---- Footer ---- */
+.ft a{color:#f5f5f0}
+.ft a:hover{color:#D6246E}
+.ft img[alt="LinkedIn"]{filter:brightness(0) invert(1)}
+/* ---- page ---- */
+body.page-all-work{margin:0;background:var(--c-paper);font-family:var(--font)}
+.aw{padding:clamp(120px,18vh,180px) var(--site-x) 120px}
+.aw-title{margin:0 0 clamp(28px,4vw,48px);font-weight:700;font-size:clamp(36px,4.4vw,66px);line-height:1;letter-spacing:-0.035em;color:var(--c-ink)}
+.aw-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.aw-tile{position:relative;display:block;aspect-ratio:4 / 3;overflow:hidden;background:#1a1a1a;text-decoration:none}
+.aw-zoom{position:absolute;inset:0;transform:scale(1);transition:transform .6s ease}
+.aw-tile:hover .aw-zoom,.aw-tile:focus-visible .aw-zoom{transform:scale(1.06)}
+.aw-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.aw-scrim{position:absolute;inset:0;background:rgba(0,0,0,0.45);transition:background .4s ease}
+.aw-tile:hover .aw-scrim,.aw-tile:focus-visible .aw-scrim{background:rgba(0,0,0,0.22)}
+.aw-logo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:auto;display:block;z-index:1;filter:brightness(0) invert(1)}
+@media (max-width:700px){.aw{padding-top:112px;padding-bottom:80px}.aw-grid{grid-template-columns:minmax(0,1fr)}.aw-tile{aspect-ratio:4 / 5}.aw-logo{min-width:40%}}
+@media (prefers-reduced-motion: reduce){.aw-zoom,.aw-scrim{transition:none}}
+
+</style>
+<link rel="stylesheet" href="/css/responsive.css">
+<link rel="stylesheet" href="/css/white.css">
+<script type="text/javascript">
+(function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "zc3jfezq4i");
+</script>
+</head>
+<body class="page-all-work">
+<header style="position: fixed; top: 0; left: 0; right: 0; z-index: 10; padding: 12px max(32px, calc((100% - 1376px) / 2)); display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; box-sizing: border-box">
+<a href="/" aria-label="Talia Sirelle Barkai, home" style="display: block; padding: 8px 0; line-height: 0"><img src="/assets/img/af6c41b8f47a122b3432ab1fdeab2ca6.svg" alt="tsb" style="display: block; height: 34px; width: auto"></a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 0; align-items: center">
+<div class="wm" style="display: inline-block; font-family: 'DM Sans', Helvetica, Arial, sans-serif"><a class="wm-trigger" href="#work-menu" aria-haspopup="true" aria-expanded="false" style="position: relative; display: inline-block; color: #ffffff; text-decoration: none; font-size: 15px; padding: 12px 10px">all work.<span class="wm-dash" aria-hidden="true" style="position: absolute; left: 50%; bottom: 4px; width: 18px; height: 3px; margin-left: -9px; border-radius: 2px; background: currentColor; transform: scaleX(0); transition: transform .25s ease; pointer-events: none"></span></a><button type="button" class="wm-theme" aria-label="Switch to light mode" title="Switch to light mode"><svg class="wm-i-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><svg class="wm-i-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg></button></div>
+<a href="/" aria-current="page" style="color: #ffffff; text-decoration: none; font-size: 15px; padding: 12px 10px">about.</a>
+<a href="/resume" style="color: #ffffff; text-decoration: none; font-size: 15px; padding: 12px 10px">resume.</a>
+</nav>
+</header>
+<main class="aw" id="top">
+<h1 class="aw-title">all work.</h1>
+<div class="aw-grid">
+<a class="aw-tile" href="/work/tenengroup" aria-label="Tenengroup"><div class="aw-zoom"><img class="aw-img" src="/assets/img/0b3c64d6acf3fa5d5bd326044d433065.jpg" alt="" loading="lazy"></div><div class="aw-scrim"></div><img class="aw-logo" src="/assets/img/ca5920783b929d009dd9a2c059326af9.svg" alt="" style="width:23%"></a>
+<a class="aw-tile" href="/work/oak-and-luna" aria-label="Oak and Luna"><div class="aw-zoom"><img class="aw-img" src="/assets/img/d720d4a4eebf4fca036b3d2bea42a980.jpg" alt="" loading="lazy"></div><div class="aw-scrim"></div><img class="aw-logo" src="/assets/img/9e2489d2ef85986259d875e1cfebe2f2.svg" alt="" style="width:31.6%"></a>
+<a class="aw-tile" href="/work/theo-grace" aria-label="Theo Grace"><div class="aw-zoom"><img class="aw-img" src="/assets/img/cde159a4a804bb04ddc7cd4492d834f6.jpg" alt="" loading="lazy"></div><div class="aw-scrim"></div><img class="aw-logo" src="/assets/img/d9dcfedfcef6ffc4825643b3b0de0a07.svg" alt="" style="width:33.1%"></a>
+<a class="aw-tile" href="/work/myka" aria-label="MYKA"><div class="aw-zoom"><img class="aw-img" src="/assets/img/d9180878e3c63e866cea19f6c88b505e.jpg" alt="" loading="lazy"></div><div class="aw-scrim"></div><img class="aw-logo" src="/assets/img/2512a4d9984fade061b0c742a1d35b1b.svg" alt="" style="width:28.8%"></a>
+<a class="aw-tile" href="/work/israel-blessing" aria-label="Israel Blessing"><div class="aw-zoom"><img class="aw-img" src="/assets/img/43f29d94e821758cad322e51d1a56d47.jpg" alt="" loading="lazy"></div><div class="aw-scrim"></div><img class="aw-logo" src="/assets/img/e3fecfe6519358b41250d2904c099e97.svg" alt="" style="width:24.5%"></a>
+<a class="aw-tile" href="/work/lime-and-lou" aria-label="Lime and Lou"><div class="aw-zoom"><img class="aw-img" src="/assets/img/1498ce5d40c5af756836e213c9758db6.jpg" alt="" loading="lazy"></div><div class="aw-scrim"></div><img class="aw-logo" src="/assets/img/24364ea55d78f4355204328f2a2178c5.svg" alt="" style="width:33.1%"></a>
+<a class="aw-tile" href="/work/ahava" aria-label="AHAVA"><div class="aw-zoom"><img class="aw-img" src="/assets/img/47d8da799ccfdf02c5223dede0d322f4.jpg" alt="" loading="lazy"></div><div class="aw-scrim"></div><img class="aw-logo" src="/assets/img/d10c03076d40870bb1f2e1680e1ccbef.svg" alt="" style="width:27.4%"></a>
+<a class="aw-tile" href="/work/sodastream" aria-label="SodaStream"><div class="aw-zoom"><img class="aw-img" src="/assets/img/b7e30cb25377d00abe61c2d0e432be94.jpg" alt="" loading="lazy"></div><div class="aw-scrim"></div><img class="aw-logo" src="/assets/img/58693b13dba23f16345808ca7bbef4aa.svg" alt="" style="width:34.5%"></a>
+</div>
+</main>
+<footer class="ft" id="contact" style="position: relative; z-index: 2; width: 100%; background: #0d0d0d; color: #f5f5f0; border-top: 1px solid #262626; padding: 56px 32px 40px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; font-family: 'DM Sans', Helvetica, Arial, sans-serif">
+<a href="/" aria-label="Talia Sirelle Barkai, home" style="display: block; line-height: 0; margin-bottom: 14px"><img class="ft-logo" src="/assets/img/af6c41b8f47a122b3432ab1fdeab2ca6.svg" alt="tsb" style="display: block; height: 36px; width: auto"></a>
+<p class="ft-title" style="margin: 0 0 6px; font-size: 20px; font-weight: 600">get in touch.</p>
+<a class="ft-mail" href="mailto:tsbarkai@gmail.com" style="font-size: 16px; text-decoration: none; padding: 8px 0">tsbarkai@gmail.com</a>
+<div class="ft-social" style="display: flex; gap: 8px; justify-content: center"><a class="ft-li" href="https://www.linkedin.com/in/talia-barkai" target="_blank" rel="noopener" aria-label="LinkedIn" style="display: inline-flex; padding: 8px; line-height: 0; transition: opacity .2s ease"><img class="ft-icon" src="/assets/img/fcf2cf7146d377e4b4430f7fa06ad815.svg" alt="LinkedIn" style="display: block; width: 22px; height: auto"></a><a class="ft-ig" href="https://www.instagram.com/taliasirelle/" target="_blank" rel="noopener" aria-label="Instagram, @taliasirelle" style="display: inline-flex; padding: 8px; line-height: 0; transition: opacity .2s ease"><img class="ft-icon" src="/assets/img/instagram.svg" alt="Instagram" style="display: block; width: 22px; height: auto"></a></div>
+<p class="ft-tiny" style="margin: 12px 0 0; font-size: 13px; color: #8a8680">© 2026 | designed and shipped by talia sirelle barkai | <a class="ft-ds" href="/design" style="color: inherit; text-decoration: none">design system.</a></p>
+</footer>
+<script src="/js/site.js"></script>
+</body>
+</html>

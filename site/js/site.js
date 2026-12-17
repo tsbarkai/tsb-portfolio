@@ -107,7 +107,7 @@
         '<div class="wm-pv-scrim"' + (first.logo ? '' : ' hidden') + '></div>' +
         '<img class="wm-pv-logo" src="' + (first.logo || '') + '" alt=""' + (first.logo ? ' style="width: ' + first.logoW + '"' : ' hidden') + '>' +
       '</div>';
-    var tiles = '<div class="wm-names">' + names + '</div>' + preview;
+    var tiles = '<div class="wm-names"><p class="wm-label">all work.</p>' + names + '</div>' + preview;
     var wrap = doc.createElement('div');
     wrap.className = 'wm-layer';
     wrap.innerHTML =
@@ -184,6 +184,14 @@
     tr.addEventListener('blur', off);
   });
   window.addEventListener('keydown', function (e) { if (e.key === 'Escape' && open) setOpen(false); });
+  // "view all work" links elsewhere on the page open this menu.
+  doc.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-open-work]');
+    if (!a) return;
+    e.preventDefault();
+    hover = false;
+    setOpen(true);
+  });
   // Coming back with the browser's back button: the menu always starts closed.
   window.addEventListener('pageshow', function () { hover = false; setOpen(false); });
 

@@ -73,7 +73,7 @@
   // Menu photos: the plain brand photos (no logos on them).
   var TILES = [
     { name: 'Tenengroup', sub: 'house of brands', href: '/work/tenengroup', img: '/assets/img/0b3c64d6acf3fa5d5bd326044d433065.jpg' },
-    { name: 'Oak and Luna', sub: 'everyday luxury', href: '/work/oak-and-luna', img: '/assets/img/d720d4a4eebf4fca036b3d2bea42a980.jpg' },
+    { name: 'Oak and Luna', sub: 'demi-fine jewelry', href: '/work/oak-and-luna', img: '/assets/img/d720d4a4eebf4fca036b3d2bea42a980.jpg' },
     { name: 'Theo Grace', sub: 'meaningful jewelry', href: '/work/theo-grace', img: '/assets/img/cde159a4a804bb04ddc7cd4492d834f6.jpg' },
     { name: 'MYKA', sub: 'personalized jewelry', href: '/work/myka', img: '/assets/img/d9180878e3c63e866cea19f6c88b505e.jpg' },
     { name: 'AHAVA', sub: 'skincare', href: '/work/ahava', img: '/assets/img/47d8da799ccfdf02c5223dede0d322f4.jpg' },

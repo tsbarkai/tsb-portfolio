@@ -240,8 +240,8 @@ html .fs{background:#111111 !important}
 .page-v1 .v1-stage{margin-bottom:-1px}
 
 /* Footer social icons */
-.ft img[alt="Instagram"]{filter:none !important}
-.ft-li:hover,.ft-ig:hover,.ft-li:focus-visible,.ft-ig:focus-visible{opacity:.6}
+.ft img[alt="Instagram"],.ft img[alt="Email"]{filter:none !important}
+.ft-li:hover,.ft-ig:hover,.ft-em:hover,.ft-li:focus-visible,.ft-ig:focus-visible,.ft-em:focus-visible{opacity:.6}
 
 /* MYKA: the design system board sits on white instead of black. */
 html body.brand-myka .sq-canvas,html body.brand-theograce .sq-canvas{background:#ffffff !important}

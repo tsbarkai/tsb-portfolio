@@ -117,7 +117,7 @@
         '<div class="wm-pv-scrim"' + (first.logo ? '' : ' hidden') + '></div>' +
         '<img class="wm-pv-logo" src="' + (first.logo || '') + '" alt=""' + (first.logo ? ' style="width: ' + first.logoW + '"' : ' hidden') + '>' +
       '</div>';
-    var tiles = '<div class="wm-names"><p class="wm-label">all work.</p>' + names + '</div>' + preview;
+    var tiles = '<div class="wm-names" aria-label="All work">' + names + '</div>' + preview;
     var wrap = doc.createElement('div');
     wrap.className = 'wm-layer';
     wrap.innerHTML =
@@ -126,7 +126,7 @@
         '<div style="padding: ' + barPad + '; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; box-sizing: border-box">' +
           '<a href="/" data-wm-leave aria-label="Talia Sirelle Barkai, home" style="display: block; padding: 8px 0; line-height: 0"><img class="wm-logo" src="' + LOGO + '" alt="tsb" style="display: block; height: ' + (m ? 28 : 34) + 'px; width: auto"></a>' +
           '<nav class="wm-nav" aria-label="Main" style="display: flex; flex-wrap: wrap; gap: ' + (m ? '0' : '8px') + '; align-items: center; font-size: ' + fontSize + 'px">' +
-            '<a href="#work-menu" data-wm-close aria-expanded="true" style="position: relative; color: #111111; text-decoration: none; padding: ' + pad + '">work.</a>' +
+            '<a href="#work-menu" data-wm-close aria-expanded="true" style="position: relative; color: #111111; text-decoration: none; padding: ' + pad + '">all work.</a>' +
             '<a href="/about" data-wm-leave style="position: relative; color: #111111; text-decoration: none; padding: ' + pad + '">about.</a>' +
             '<a href="/resume" data-wm-leave style="position: relative; color: #111111; text-decoration: none; padding: ' + pad + '">resume.</a>' +
           '</nav>' +

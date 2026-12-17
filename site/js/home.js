@@ -115,6 +115,43 @@
     window.addEventListener('load', function () { measure(); paint(); });
   })();
 
+  // ---------- Brands, version 2: names swap the full-width photo ----------
+  (function () {
+    var sec = document.getElementById('work-2');
+    if (!sec) return;
+    var imgs = sec.querySelectorAll('.fs-img'), names = sec.querySelectorAll('.fs-name');
+    var cur = 0;
+    var show = function (i) {
+      if (i === cur) return;
+      cur = i;
+      for (var k = 0; k < imgs.length; k++) { imgs[k].classList.toggle('is-on', k === i); names[k].classList.toggle('is-on', k === i); }
+    };
+    Array.prototype.forEach.call(names, function (el, i) {
+      el.addEventListener('mouseenter', function () { show(i); });
+      el.addEventListener('focus', function () { show(i); });
+    });
+    // Phones (and touch screens): the section stays put while you scroll, and each stretch of scrolling
+    // moves to the next brand. Desktop keeps a normal one-screen section.
+    var mq = window.matchMedia('(max-width: 700px), (hover: none)');
+    var STEP = 0.7; // of a screen height per brand
+    var raf = null;
+    var paint = function () {
+      raf = null;
+      if (!mq.matches) return;
+      var r = sec.getBoundingClientRect(), vh = window.innerHeight;
+      var i = Math.floor(Math.max(0, -r.top) / (vh * STEP));
+      show(Math.max(0, Math.min(names.length - 1, i)));
+    };
+    var size = function () {
+      sec.style.height = mq.matches ? Math.round(window.innerHeight * (1 + STEP * (names.length - 1))) + 'px' : '';
+      paint();
+    };
+    var lastW = window.innerWidth;
+    size();
+    window.addEventListener('scroll', function () { if (raf === null) raf = window.requestAnimationFrame(paint); }, { passive: true });
+    window.addEventListener('resize', function () { if (window.innerWidth !== lastW) { lastW = window.innerWidth; size(); } });
+  })();
+
   // ---------- "view project." label that follows the cursor over the brand tiles ----------
   (function () {
     var lbl = document.createElement('div');

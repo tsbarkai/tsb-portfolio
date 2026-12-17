@@ -8,7 +8,7 @@
   // ---------- Dark / light theme. Dark is the default. ----------
   // Header tone: white logo and links over a photo, dark ones over the white page. The logo and the links each
   // look at what is right under them; if either sits on white, the whole header goes dark.
-  var PHOTO = '.hero-bg, .banner, .brand-header + div, .bt, img, picture, video';
+  var PHOTO = '.hero-bg, .fs, .banner, .brand-header + div, .bt, img, picture, video';
   function underIsPhoto(el) {
     var r = el.getBoundingClientRect();
     if (!r.width) return true;
@@ -61,15 +61,16 @@
   });
 
   // ---------- Work menu: every brand, dropping down from the top ----------
+  // Menu photos: the plain brand photos (no logos on them).
   var TILES = [
-    { name: 'Tenengroup', href: '/work/tenengroup', img: '/assets/img/0b3c64d6acf3fa5d5bd326044d433065.jpg', logo: '/assets/img/ca5920783b929d009dd9a2c059326af9.svg', logoW: '26%' },
-    { name: 'Oak and Luna', href: '/work/oak-and-luna', img: '/assets/img/910671decd08237dd14112b6b3cf3c6a.jpg' },
-    { name: 'Theo Grace', href: '/work/theo-grace', img: '/assets/img/cde159a4a804bb04ddc7cd4492d834f6.jpg', logo: '/assets/img/d9dcfedfcef6ffc4825643b3b0de0a07.svg', logoW: '42%' },
-    { name: 'MYKA', href: '/work/myka', img: '/assets/img/ea31a39cacd0a44148ff9187cf6b54d8.jpg' },
-    { name: 'AHAVA', href: '/work/ahava', img: '/assets/img/5dfc35ba172e1815487667a2b92cb068.jpg' },
-    { name: 'SodaStream', href: '/work/sodastream', img: '/assets/img/2d227e98b9c8d226a0ef08d80b8dc732.jpg' },
-    { name: 'Israel Blessing', href: '/work/israel-blessing', img: '/assets/img/43f29d94e821758cad322e51d1a56d47.jpg', logo: '/assets/img/e3fecfe6519358b41250d2904c099e97.svg', logoW: '60%' },
-    { name: 'Lime and Lou', href: '/work/lime-and-lou', img: '/assets/img/1498ce5d40c5af756836e213c9758db6.jpg', logo: '/assets/img/24364ea55d78f4355204328f2a2178c5.svg', logoW: '66%' }
+    { name: 'Tenengroup', href: '/work/tenengroup', img: '/assets/img/0b3c64d6acf3fa5d5bd326044d433065.jpg' },
+    { name: 'Oak and Luna', href: '/work/oak-and-luna', img: '/assets/img/d720d4a4eebf4fca036b3d2bea42a980.jpg' },
+    { name: 'Theo Grace', href: '/work/theo-grace', img: '/assets/img/cde159a4a804bb04ddc7cd4492d834f6.jpg' },
+    { name: 'MYKA', href: '/work/myka', img: '/assets/img/d9180878e3c63e866cea19f6c88b505e.jpg' },
+    { name: 'AHAVA', href: '/work/ahava', img: '/assets/img/47d8da799ccfdf02c5223dede0d322f4.jpg' },
+    { name: 'SodaStream', href: '/work/sodastream', img: '/assets/img/b7e30cb25377d00abe61c2d0e432be94.jpg' },
+    { name: 'Israel Blessing', href: '/work/israel-blessing', img: '/assets/img/43f29d94e821758cad322e51d1a56d47.jpg' },
+    { name: 'Lime and Lou', href: '/work/lime-and-lou', img: '/assets/img/1498ce5d40c5af756836e213c9758db6.jpg' }
   ];
   var LOGO = '/assets/img/af6c41b8f47a122b3432ab1fdeab2ca6.svg';
 

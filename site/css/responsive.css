@@ -238,3 +238,7 @@ body.fp-past-st canvas[data-hero-trail]{opacity:0;transition:opacity .4s ease}
 html .fs{background:#111111 !important}
 .fs-imgs{top:-1px}
 .page-v1 .v1-stage{margin-bottom:-1px}
+
+/* Footer social icons */
+.ft img[alt="Instagram"]{filter:none !important}
+.ft-li:hover,.ft-ig:hover,.ft-li:focus-visible,.ft-ig:focus-visible{opacity:.6}

@@ -81,17 +81,19 @@
     { name: 'Israel Blessing', href: '/work/israel-blessing', img: '/assets/img/43f29d94e821758cad322e51d1a56d47.jpg' },
     { name: 'Lime and Lou', href: '/work/lime-and-lou', img: '/assets/img/1498ce5d40c5af756836e213c9758db6.jpg' }
   ];
-  // Where each menu photo is centred when it's cropped to fill the preview (object-position: across, down).
-  // 50% 50% is the middle; a lower second number shows more of the top. Edit freely.
+  // Where each menu photo is centred when it's cropped to fill the preview.
+  // First two numbers: object-position (across, down). 50% 50% is the middle; a higher second
+  // number shows more of the bottom, a lower one more of the top.
+  // Optional third number: zoom in (1.25 = 25% closer), anchored on the point given by the first two.
   var FOCUS = {
     'Tenengroup':      '50% 50%',
     'Oak and Luna':    '50% 50%',
     'Theo Grace':      '50% 10%',
-    'MYKA':            '50% 50%',
+    'MYKA':            '50% 79%',
     'AHAVA':           '50% 50%',
     'SodaStream':      '50% 50%',
-    'Israel Blessing': '50% 50%',
-    'Lime and Lou':    '50% 2%'
+    'Israel Blessing': '50% 47%',
+    'Lime and Lou':    '50% 14%'
   };
   var LOGO = '/assets/img/af6c41b8f47a122b3432ab1fdeab2ca6.svg';
 
@@ -157,7 +159,10 @@
       var t = TILES[i];
       var im = pv.querySelector('.wm-pv-img');
       im.src = t.img;
-      im.style.objectPosition = FOCUS[t.name] || '50% 50%';
+      var f = (FOCUS[t.name] || '50% 50%').split(/\s+/);
+      im.style.objectPosition = f[0] + ' ' + f[1];
+      im.style.transformOrigin = f[0] + ' ' + f[1];
+      im.style.transform = f[2] ? 'scale(' + f[2] + ')' : '';
       var lg = pv.querySelector('.wm-pv-logo'), sc = pv.querySelector('.wm-pv-scrim');
       if (t.logo) { lg.src = t.logo; lg.style.width = t.logoW; lg.hidden = false; sc.hidden = false; }
       else { lg.hidden = true; sc.hidden = true; }

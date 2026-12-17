@@ -259,5 +259,5 @@ html body.brand-myka .sq-canvas,html body.brand-theograce .sq-canvas{background:
 @media (min-width:701px){
   .wm-list{min-height:461px;align-items:stretch;padding-bottom:0}
   .wm-names{align-self:flex-start}
-  .wm-preview{aspect-ratio:auto;align-self:stretch}
+  .wm-preview{aspect-ratio:auto;align-self:stretch;flex:0 0 min(820px,62%)}
 }

@@ -60,6 +60,15 @@
     if (e.key === 'tsb-theme' && !FORCE_THEME) applyTheme(e.newValue === 'light' ? 'light' : 'dark');
   });
 
+  // ---------- The site's side margin, measured without the scrollbar (see responsive.css) ----------
+  var setSideMargin = function () {
+    var w = doc.documentElement.clientWidth;
+    var pad = Math.min(56, Math.max(20, w * 0.04));
+    doc.documentElement.style.setProperty('--site-x', Math.round(Math.max(pad, (w - 1360) / 2)) + 'px');
+  };
+  setSideMargin();
+  window.addEventListener('resize', setSideMargin);
+
   // ---------- Work menu: every brand, dropping down from the top ----------
   // Menu photos: the plain brand photos (no logos on them).
   var TILES = [
@@ -94,8 +103,8 @@
     var m = mobileMQ.matches;
     var fontSize = m ? 14 : 15;
     var pad = m ? '14px 7px' : '12px 10px';
-    var barPad = m ? '8px 20px' : '12px max(32px, calc((100% - 1376px) / 2))';
-    var bodyPad = m ? '0 20px 28px' : '0 max(32px, calc((100% - 1376px) / 2)) 40px';
+    var barPad = m ? '8px var(--site-x)' : '12px var(--site-x)';
+    var bodyPad = m ? '0 var(--site-x) 28px' : '0 var(--site-x) 40px';
     // Brand names as text. On desktop, the brand you point at shows its photo on the right.
     var names = TILES.map(function (t, i) {
       return '<a class="wm-name" href="' + t.href + '" data-wm-leave data-i="' + i + '">' + esc(t.name) + '<span class="wm-arrow" aria-hidden="true"> \u2192</span></a>';
@@ -122,7 +131,7 @@
           '</nav>' +
         '</div>' +
         '<div style="padding: ' + bodyPad + '; box-sizing: border-box">' +
-          '<div style="padding-top: ' + (m ? '8px' : '16px') + '; max-width: 1440px; margin: 0 auto">' +
+          '<div style="padding-top: ' + (m ? '8px' : '16px') + '">' +
             '<div class="wm-list">' + tiles + '</div>' +
           '</div>' +
         '</div>' +

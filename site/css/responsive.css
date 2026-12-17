@@ -1,3 +1,12 @@
+/* One side margin for the whole site: header, menu, heroes and homepage sections all use it.
+   Up to 56px on small screens, then it grows so the content stays 1360px wide on big screens.
+   site.js keeps it exact (it leaves out the scrollbar). */
+:root{--site-x:max(clamp(20px,4vw,56px),calc((100vw - 1360px) / 2))}
+header,header.brand-header,.res > header.res-header{padding-left:var(--site-x) !important;padding-right:var(--site-x) !important}
+#top.hero-bg > div{padding-left:var(--site-x) !important;padding-right:var(--site-x) !important;max-width:none !important}
+#statement{padding-left:var(--site-x) !important;padding-right:var(--site-x) !important}
+#statement .st-inner{max-width:none !important}
+
 /* Shared additions on top of the design's own CSS: the theme icon, and the phone layout
    (the desktop pages, tightened for small screens instead of separate mobile pages). */
 
@@ -23,7 +32,7 @@ html[data-theme="light"] .wm-theme .wm-i-moon{display:block}
 /* Statement section on a pale pink (blush) background, with a slowly scrolling line of words at its foot. */
 html #statement{background:#FCEEF3 !important;padding-bottom:clamp(40px,6vh,64px) !important}
 .st-l{transition:color .15s linear}
-.mq{overflow:hidden;margin:0 calc(-1 * clamp(20px,4vw,56px));padding:18px 0;border-top:1px solid rgba(214,36,110,0.25);border-bottom:1px solid rgba(214,36,110,0.25)}
+.mq{overflow:hidden;margin:0 calc(-1 * var(--site-x));padding:18px 0;border-top:1px solid rgba(214,36,110,0.25);border-bottom:1px solid rgba(214,36,110,0.25)}
 .mq-track{display:flex;width:max-content;animation:mq 48s linear infinite}
 .mq-run{display:flex;align-items:center;flex:0 0 auto}
 .mq-w,.mq-dot{font-family:'DM Sans',Helvetica,Arial,sans-serif;font-weight:700;font-size:clamp(22px,2.4vw,36px);letter-spacing:-0.03em;line-height:1.1;white-space:nowrap;color:#111111}
@@ -33,7 +42,7 @@ html #statement{background:#FCEEF3 !important;padding-bottom:clamp(40px,6vh,64px
 
 /* Homepage brands carousel: starts at the statement's left edge and slides left from there.
    Desktop tiles are 16:9 with the next brand peeking in; phones use 3:4. 8px apart, no fading. JS sets the exact left inset. */
-.hs{--hs-l:max(clamp(20px,4vw,56px),calc((100vw - 1360px) / 2));--tw:min(calc(64vh * 16 / 9),calc(100vw - 2 * var(--hs-l) - 140px),1240px);--th:calc(var(--tw) * 9 / 16)}
+.hs{--hs-l:var(--site-x);--tw:min(calc(64vh * 16 / 9),calc(100vw - 2 * var(--hs-l) - 140px),1240px);--th:calc(var(--tw) * 9 / 16)}
 .hs .bt{aspect-ratio:auto !important}
 .hs-pin{flex-direction:column;align-items:stretch !important;justify-content:center;gap:clamp(20px,3vh,32px)}
 .hs-title{margin:0;padding:0 var(--hs-l);font-family:'DM Sans',Helvetica,Arial,sans-serif;font-weight:700;font-size:clamp(36px,4.4vw,66px);line-height:1;letter-spacing:-0.035em;color:#111111}
@@ -67,8 +76,8 @@ html #statement{background:#FCEEF3 !important;padding-bottom:clamp(40px,6vh,64px
 .page-resume .hero-dl:hover{color:#D6246E !important}
 
 /* Homepage brands, version 2: a full-width photo that stays put while you scroll through the brands.
-   Title and names line up with the statement's left edge (--st-l, set by home.js). */
-.fs{position:relative;background:#111111;--fs-l:var(--st-l,max(clamp(20px,4vw,56px),calc((100vw - 1360px) / 2)))}
+   Title and names use the site's side margin. */
+.fs{position:relative;background:#111111;--fs-l:var(--site-x)}
 .fs-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;color:#ffffff}
 .fs-imgs,.fs-img,.fs-scrim{position:absolute;inset:0}
 .fs-img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .7s ease}
@@ -77,7 +86,7 @@ html #statement{background:#FCEEF3 !important;padding-bottom:clamp(40px,6vh,64px
 .fs-title{position:absolute;left:var(--fs-l);top:clamp(88px,12vh,128px);margin:0;font-family:'DM Sans',Helvetica,Arial,sans-serif;font-weight:700;font-size:clamp(36px,4.4vw,66px);line-height:1;letter-spacing:-0.035em;color:#ffffff}
 .fs-names{position:absolute;left:var(--fs-l);bottom:clamp(40px,8vh,88px);display:flex;flex-direction:column;align-items:flex-start;gap:6px}
 .fs-name{font-family:'DM Sans',Helvetica,Arial,sans-serif;font-weight:700;font-size:clamp(24px,2.4vw,36px);line-height:1.15;letter-spacing:-0.025em;color:rgba(255,255,255,0.5) !important;text-decoration:none;transition:color .3s ease}
-.fs-arrow{display:inline-block;opacity:0;transform:translateX(-6px);transition:opacity .3s ease,transform .3s ease}
+.fs-arrow{display:inline-block;margin-left:16px;color:#D6246E;opacity:0;transform:translateX(-6px);transition:opacity .3s ease,transform .3s ease}
 .fs-name.is-on,.fs-name:hover,.fs-name:focus-visible{color:#ffffff !important}
 .fs-name.is-on .fs-arrow,.fs-name:hover .fs-arrow,.fs-name:focus-visible .fs-arrow{opacity:1;transform:none}
 @media (max-width: 700px){
@@ -112,7 +121,6 @@ html,body{overflow-x:clip}
 
 @media (max-width: 700px){
   /* ---- Header: smaller logo and links, 20px side margins ---- */
-  header{padding-left:20px !important;padding-right:20px !important}
   header:not(.brand-header){padding-top:8px !important;padding-bottom:8px !important}
   .brand-header > *{margin-top:8px}
   header > a img{height:28px !important}
@@ -123,7 +131,7 @@ html,body{overflow-x:clip}
   .brand-header .wm-theme{opacity:var(--hv,1);transition:color .2s ease,border-color .2s ease}
 
   /* ---- Home hero: the name stacks one word per line ---- */
-  .page-home #top > div{padding:120px 20px 64px !important}
+  .page-home #top > div{padding-top:120px !important;padding-bottom:64px !important}
   /* Photo a bit bigger and anchored to its bottom, so you sit higher in the frame. */
   .page-home #top.hero-bg{background-size:auto 118% !important;background-position:center 100% !important}
   .page-home #top p.hero-fade:first-child{font-size:13px !important;margin-bottom:16px !important}
@@ -134,7 +142,7 @@ html,body{overflow-x:clip}
   .page-home .tile-label{display:none}
 
   /* ---- About ---- */
-  .page-about #top > div,.page-resume #top > div{padding:120px 20px 64px !important;gap:28px !important}
+  .page-about #top > div,.page-resume #top > div{padding-top:120px !important;padding-bottom:64px !important;gap:28px !important}
   .page-about #top p.d1{font-size:13px !important}
   .page-resume #top p.d1{font-size:16px !important;line-height:1.55}
   .page-about #top h1{font-size:clamp(64px,20vw,88px) !important}

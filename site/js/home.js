@@ -1,4 +1,4 @@
-/* Homepage: hero trail, name hover, statement words, brands carousel, "view project." cursor label. */
+/* Homepage: hero trail, name hover, statement words, brands carousel. */
 (function () {
   'use strict';
   var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
@@ -63,7 +63,6 @@
     var stp = document.querySelector('#statement .st-p');
     var measure = function () {
       // The first tile lines up with the statement's first letter, and the last one ends at its right edge.
-      if (stp) sec.style.setProperty('--hs-l', Math.max(16, Math.round(stp.getBoundingClientRect().left)) + 'px');
       total = Math.max(0, track.scrollWidth - window.innerWidth);
       sec.style.height = (total + window.innerHeight) + 'px';
       lastW = window.innerWidth;
@@ -129,9 +128,6 @@
     };
     var size = function () {
       sec.style.height = Math.round(window.innerHeight * (1 + STEP * (names.length - 1))) + 'px';
-      // Title and names share the statement's left edge.
-      var stp = document.querySelector('#statement .st-p');
-      if (stp) document.documentElement.style.setProperty('--st-l', Math.max(16, Math.round(stp.getBoundingClientRect().left)) + 'px');
       paint();
     };
     var lastW = window.innerWidth, lastH = window.innerHeight;
@@ -143,21 +139,4 @@
     });
   })();
 
-  // ---------- "view project." label that follows the cursor over the brand tiles ----------
-  (function () {
-    var lbl = document.createElement('div');
-    lbl.className = 'tile-cursor';
-    lbl.setAttribute('aria-hidden', 'true');
-    lbl.textContent = 'view project.';
-    document.body.appendChild(lbl);
-    var on = false;
-    document.addEventListener('pointermove', function (e) {
-      var over = !!(e.target && e.target.closest && e.target.closest('.tile')) && (!e.pointerType || e.pointerType === 'mouse');
-      if (over !== on) { on = over; lbl.style.opacity = over ? '1' : '0'; }
-      if (over) lbl.style.transform = 'translate3d(' + (e.clientX + 20) + 'px, ' + (e.clientY + 16) + 'px, 0)';
-    }, { passive: true });
-    var off = function () { on = false; lbl.style.opacity = '0'; };
-    document.addEventListener('pointerleave', off);
-    window.addEventListener('blur', off);
-  })();
 })();

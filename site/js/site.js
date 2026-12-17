@@ -95,15 +95,18 @@
     var pad = m ? '14px 7px' : '12px 10px';
     var barPad = m ? '8px 20px' : '12px max(32px, calc((100% - 1376px) / 2))';
     var bodyPad = m ? '0 20px 28px' : '0 max(32px, calc((100% - 1376px) / 2)) 40px';
-    var tiles = TILES.map(function (t) {
-      return '<a class="wm-tile" href="' + t.href + '" data-wm-leave aria-label="' + esc(t.name) + '" style="display: block; text-decoration: none; color: #111111; min-width: 0">' +
-        '<div style="position: relative; aspect-ratio: 4 / 5; background: #dddddd; overflow: hidden">' +
-        '<div class="wm-zoom" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0">' +
-        '<img src="' + t.img + '" alt="" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; display: block">' +
-        (t.logo ? '<div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.45)"></div>' +
-          '<img src="' + t.logo + '" alt="" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: ' + t.logoW + '; height: auto; display: block">' : '') +
-        '</div></div></a>';
+    // Brand names as text. On desktop, the brand you point at shows its photo on the right.
+    var names = TILES.map(function (t, i) {
+      return '<a class="wm-name" href="' + t.href + '" data-wm-leave data-i="' + i + '">' + esc(t.name) + '<span class="wm-arrow" aria-hidden="true"> \u2192</span></a>';
     }).join('');
+    var first = TILES[0];
+    var preview = m ? '' :
+      '<div class="wm-preview" aria-hidden="true">' +
+        '<img class="wm-pv-img" src="' + first.img + '" alt="">' +
+        '<div class="wm-pv-scrim"' + (first.logo ? '' : ' hidden') + '></div>' +
+        '<img class="wm-pv-logo" src="' + (first.logo || '') + '" alt=""' + (first.logo ? ' style="width: ' + first.logoW + '"' : ' hidden') + '>' +
+      '</div>';
+    var tiles = '<div class="wm-names">' + names + '</div>' + preview;
     var wrap = doc.createElement('div');
     wrap.className = 'wm-layer';
     wrap.innerHTML =
@@ -119,10 +122,27 @@
         '</div>' +
         '<div style="padding: ' + bodyPad + '; box-sizing: border-box">' +
           '<div style="padding-top: ' + (m ? '8px' : '16px') + '; max-width: 1440px; margin: 0 auto">' +
-            '<div class="wm-grid" style="display: grid; gap: 4px">' + tiles + '</div>' +
+            '<div class="wm-list">' + tiles + '</div>' +
           '</div>' +
         '</div>' +
       '</div>';
+    var pv = wrap.querySelector('.wm-preview');
+    var nameEls = wrap.querySelectorAll('.wm-name');
+    var show = function (i) {
+      for (var k = 0; k < nameEls.length; k++) nameEls[k].classList.toggle('is-on', k === i);
+      if (!pv) return;
+      var t = TILES[i];
+      pv.querySelector('.wm-pv-img').src = t.img;
+      var lg = pv.querySelector('.wm-pv-logo'), sc = pv.querySelector('.wm-pv-scrim');
+      if (t.logo) { lg.src = t.logo; lg.style.width = t.logoW; lg.hidden = false; sc.hidden = false; }
+      else { lg.hidden = true; sc.hidden = true; }
+    };
+    Array.prototype.forEach.call(nameEls, function (el) {
+      var i = +el.getAttribute('data-i');
+      el.addEventListener('mouseenter', function () { show(i); });
+      el.addEventListener('focus', function () { show(i); });
+    });
+    if (!m) show(0);
     var backdrop = wrap.querySelector('.wm-backdrop');
     var panel = wrap.querySelector('.wm-panel');
     backdrop.addEventListener('click', function (e) { e.preventDefault(); if (!settling()) setOpen(false); });

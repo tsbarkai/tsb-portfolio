@@ -111,10 +111,12 @@
     var imgs = sec.querySelectorAll('.fs-img'), names = sec.querySelectorAll('.fs-name');
     var n = imgs.length;
     if (!n) return;
-    var STEP = 0.75;  // screens of scrolling per brand
+    var STEP = 1;     // screens of scrolling per brand (about one swipe)
+    var PICK = 0.75;  // how far into a brand's stretch the next brand is picked
+    var HOLD = 700;   // ms the first brand stays put after the section arrives, so leftover momentum can't move it on
     var TAIL = 0.35;  // extra scrolling on the last brand before the section moves on
     var DUR = reduce.matches ? 0 : 550; // ms per photo change (matches the CSS transition)
-    var shown = 0, target = 0, busy = false, peek = -1, raf = null;
+    var shown = 0, target = 0, busy = false, peek = -1, raf = null, prevTop = null, holdUntil = 0;
     var label = function () {
       var on = peek >= 0 ? peek : shown;
       for (var k = 0; k < n; k++) names[k].classList.toggle('is-on', k === on);
@@ -133,8 +135,13 @@
     var paint = function () {
       raf = null;
       var r = sec.getBoundingClientRect(), vh = window.innerHeight;
+      // Arriving from above (the section's top reaches the top of the screen): hold on the first brand briefly.
+      if (prevTop !== null && prevTop > 2 && r.top <= 2) { holdUntil = Date.now() + HOLD; setTimeout(go, HOLD + 20); }
+      prevTop = r.top;
       var f = Math.max(0, -r.top) / (vh * STEP);
-      target = Math.max(0, Math.min(n - 1, Math.round(f)));
+      var want = Math.max(0, Math.min(n - 1, Math.floor(f + 1 - PICK)));
+      if (Date.now() < holdUntil && shown === 0) want = 0;
+      target = want;
       stepTo();
     };
     var go = function () { if (raf === null) raf = window.requestAnimationFrame(paint); };

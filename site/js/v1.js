@@ -21,17 +21,19 @@
     var r = stage.getBoundingClientRect(), vh = window.innerHeight;
     var run = Math.max(1, r.height - vh);
     var p = clamp(-r.top / run);
-    // 0 to 0.3: hero text drifts up and fades out.
-    var a = ease(clamp(p / 0.3));
+    // 0 to 0.22: hero text drifts up and fades out.
+    var a = ease(clamp(p / 0.22));
     hero.style.transform = 'translate3d(0,' + (-a * vh * 0.35) + 'px,0)';
     hero.style.opacity = String(1 - a);
-    // 0.22 to 0.5: statement rises in, the photo dims a little behind it.
-    var b = ease(clamp((p - 0.22) / 0.28));
-    st.style.opacity = String(b);
-    st.style.transform = 'translate3d(0,' + ((1 - b) * vh * 0.3) + 'px,0)';
+    // 0.14 to 0.38: the statement rises to the middle of the screen; the photo dims a little behind it.
+    var b = ease(clamp((p - 0.14) / 0.24));
+    // 0.76 to 1: it drifts up and fades out the same way the hero text did.
+    var d = ease(clamp((p - 0.76) / 0.24));
+    st.style.opacity = String(b * (1 - d));
+    st.style.transform = 'translate3d(0,' + ((1 - b) * vh * 0.3 - d * vh * 0.35) + 'px,0)';
     dim.style.opacity = String(b);
-    // 0.35 to 0.9: the statement's letters go from faint to white, one after another.
-    var c = clamp((p - 0.35) / 0.55) * (n + SOFT);
+    // 0.3 to 0.7: the statement's letters go from faint to white, one after another.
+    var c = clamp((p - 0.3) / 0.4) * (n + SOFT);
     for (var i = 0; i < n; i++) { var k = clamp((c - i) / SOFT); letters[i].style.color = 'rgba(255,255,255,' + (0.28 + 0.72 * k).toFixed(3) + ')'; }
   };
   var go = function () { if (raf === null) raf = window.requestAnimationFrame(paint); };

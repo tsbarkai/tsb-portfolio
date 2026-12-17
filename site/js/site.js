@@ -267,3 +267,36 @@
   window.TSB.mobileMQ = mobileMQ;
   window.TSB.reduceMQ = reduceMQ;
 })();
+
+/* Hidden homepage version switch: clicking the header logo opens a small menu with v1 and v2. */
+(function () {
+  'use strict';
+  var logo = document.querySelector('header > a');
+  if (!logo) return;
+  var here = location.pathname.replace(/\/$/, '') || '/';
+  var menu = document.createElement('div');
+  menu.className = 'vt';
+  menu.hidden = true;
+  menu.setAttribute('role', 'dialog');
+  menu.setAttribute('aria-label', 'Homepage versions');
+  menu.innerHTML = '<p>homepage</p>' +
+    '<a href="/"' + (here === '/' || here === '/index' ? ' aria-current="page"' : '') + '>v1 · pinned photo</a>' +
+    '<a href="/v2"' + (here === '/v2' ? ' aria-current="page"' : '') + '>v2 · statement section</a>';
+  document.body.appendChild(menu);
+  var place = function () {
+    var r = logo.getBoundingClientRect();
+    menu.style.left = Math.round(r.left) + 'px';
+    menu.style.top = Math.round(r.bottom + 10) + 'px';
+  };
+  var close = function () { menu.hidden = true; logo.setAttribute('aria-expanded', 'false'); };
+  logo.setAttribute('aria-haspopup', 'true');
+  logo.setAttribute('aria-expanded', 'false');
+  logo.addEventListener('click', function (e) {
+    e.preventDefault();
+    if (menu.hidden) { place(); menu.hidden = false; logo.setAttribute('aria-expanded', 'true'); menu.querySelector('a').focus({ preventScroll: true }); }
+    else close();
+  });
+  document.addEventListener('click', function (e) { if (!menu.hidden && !menu.contains(e.target) && !logo.contains(e.target)) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { close(); logo.focus(); } });
+  window.addEventListener('scroll', function () { if (!menu.hidden) close(); }, { passive: true });
+})();

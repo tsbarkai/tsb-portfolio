@@ -179,3 +179,32 @@ html,body{overflow-x:clip}
   .ft .ft-icon{width:20px !important}
   .ft .ft-tiny{font-size:12px !important}
 }
+
+/* ---- Homepage v1: one pinned photo, the hero text gives way to the statement as you scroll ---- */
+.v1-stage{position:relative;height:300vh;height:300dvh}
+.page-v1 #top.hero-bg{position:sticky !important;top:0;height:100vh;height:100dvh;overflow:hidden}
+.page-v1 #top > div:first-of-type{min-height:0 !important;height:100%;will-change:transform,opacity}
+.page-v1 #top > .v1-st,.page-v1 #top > .v1-dim{min-height:0 !important;padding:0 !important;max-width:none !important}
+.v1-dim{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(17,17,17,0.15) 0%,rgba(17,17,17,0.55) 100%);opacity:0;pointer-events:none}
+.v1-st{position:absolute;left:var(--site-x);right:var(--site-x);bottom:clamp(64px,12vh,120px);z-index:2;opacity:0;will-change:transform,opacity;pointer-events:none}
+.v1-st-p{margin:0;max-width:1100px;font-family:var(--font);font-weight:var(--w-bold);font-size:var(--t-statement-size);line-height:var(--t-statement-lh);letter-spacing:var(--t-statement-ls);color:#ffffff;text-wrap:balance}
+.v1-w{display:inline}
+.v1-l{color:rgba(255,255,255,0.28)}
+@media (max-width:700px){
+  .v1-st{bottom:64px}
+  .v1-st-p{font-size:34px}
+}
+@media (prefers-reduced-motion: reduce){
+  .v1-stage{height:auto}
+  .page-v1 #top.hero-bg{position:relative !important;height:auto;min-height:100vh}
+  .v1-st{position:relative;left:auto;right:auto;bottom:auto;opacity:1;padding:0 var(--site-x) 96px}
+  .v1-l{color:#ffffff}
+}
+
+/* ---- Hidden homepage version switch, opened from the logo ---- */
+.vt{position:fixed;z-index:60;min-width:200px;padding:8px;border-radius:12px;background:#ffffff;box-shadow:0 12px 40px rgba(0,0,0,.18);font-family:var(--font)}
+.vt[hidden]{display:none}
+.vt p{margin:4px 10px 6px;font-size:12px;letter-spacing:.04em;color:var(--c-subtle)}
+.vt a{display:flex;justify-content:space-between;gap:16px;padding:10px;border-radius:8px;font-size:15px;color:var(--c-ink) !important;text-decoration:none}
+.vt a:hover,.vt a:focus-visible{background:#F7F6F3;color:var(--c-pink) !important}
+.vt a[aria-current="page"]::after{content:"\2022";color:var(--c-pink)}

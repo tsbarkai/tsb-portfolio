@@ -247,3 +247,10 @@ html .fs{background:#111111 !important}
 html body.brand-myka .sq-canvas,html body.brand-theograce .sq-canvas{background:#ffffff !important}
 /* Lime & Lou: on phones, centre the hero crop on the framed record. */
 @media (max-width:700px){html body.brand-limelou img[src*="d0b50fff94b22923460ee2f8e5bff58f"]{object-position:33% 50% !important}}
+/* Brand pages: a light grey divider under the intro (after "Visit website") and between projects. */
+.page-brand section.meta-row{position:relative}
+.page-brand section.meta-row::after{content:"";position:absolute;bottom:0;height:1px;background:var(--c-line,#E5E5E5);left:max(112px,calc((100% - 1216px) / 2));right:max(112px,calc((100% - 1216px) / 2))}
+.page-brand .work-sec{padding-top:56px !important}
+.page-brand .work-sec > * + *{border-top:1px solid var(--c-line,#E5E5E5);padding-top:56px}
+@media (max-width:1091px){.page-brand .work-sec > div > figure + figure{border-top:1px solid var(--c-line,#E5E5E5);padding-top:56px}}
+@media (max-width:700px){.page-brand section.meta-row::after{left:20px;right:20px}}

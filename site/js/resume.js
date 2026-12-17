@@ -15,3 +15,18 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
 })();
+
+// Keep "to Present" lengths current: months counted inclusively, like LinkedIn.
+(function () {
+  var els = document.querySelectorAll('.dur[data-start]');
+  if (!els.length) return;
+  var now = new Date();
+  Array.prototype.forEach.call(els, function (el) {
+    var p = el.getAttribute('data-start').split('-');
+    var n = (now.getFullYear() * 12 + now.getMonth()) - (+p[0] * 12 + (+p[1] - 1)) + 1;
+    var y = Math.floor(n / 12), m = n % 12, out = [];
+    if (y) out.push(y + (y === 1 ? ' yr' : ' yrs'));
+    if (m) out.push(m + (m === 1 ? ' mo' : ' mos'));
+    el.textContent = ' \u00b7 ' + (out.join(' ') || '1 mo');
+  });
+})();

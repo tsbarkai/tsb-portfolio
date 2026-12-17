@@ -22,13 +22,18 @@ html[data-theme="light"] .wm-theme .wm-i-moon{display:block}
 #statement .st-p{margin-bottom:clamp(110px,18vh,220px) !important}
 
 /* Homepage brands carousel: starts at the statement's left edge and slides left from there.
-   Tiles a bit smaller than full height, 8px apart, no fading. JS sets the exact left inset. */
-.hs{--th:min(76vh,760px,calc((100vw - 56px) * 1.25));--tw:calc(var(--th) * 0.8);--hs-l:max(clamp(20px,4vw,56px),calc((100vw - 1360px) / 2))}
+   Desktop tiles are 16:9 with the next brand peeking in; phones use 3:4. 8px apart, no fading. JS sets the exact left inset. */
+.hs{--hs-l:max(clamp(20px,4vw,56px),calc((100vw - 1360px) / 2));--tw:min(calc(64vh * 16 / 9),calc(100vw - 2 * var(--hs-l) - 140px),1240px);--th:calc(var(--tw) * 9 / 16)}
+.hs .bt{aspect-ratio:auto !important}
+.hs-pin{flex-direction:column;align-items:stretch !important;justify-content:center;gap:clamp(20px,3vh,32px)}
+.hs-title{margin:0;padding:0 var(--hs-l);font-family:'DM Sans',Helvetica,Arial,sans-serif;font-weight:700;font-size:clamp(36px,4.4vw,66px);line-height:1;letter-spacing:-0.035em;color:#111111}
+/* Logos were sized for the old tall tiles; keep them about the same size on the wide ones. */
+@media (min-width: 701px){.hs .bt-logo{transform:translate(-50%,-50%) scale(.55)}}
 .hs-track{gap:8px !important;padding:0 var(--hs-l) !important}
 .hs .bt{opacity:1 !important}
 /* Phones: one brand fills the width at a time, and the scroll settles on each one (home.js adds snap points). */
 @media (max-width: 700px){
-  .hs{--tw:calc(100vw - 2 * var(--hs-l));--th:min(calc((100vw - 2 * var(--hs-l)) * 1.25),76svh)}
+  .hs{--tw:calc(100vw - 2 * var(--hs-l));--th:min(calc((100vw - 2 * var(--hs-l)) * 4 / 3),78svh)}
   html:has(.hs-snap){scroll-snap-type:y proximity}
 }
 .hs-snap{position:absolute;left:0;width:1px;height:1px;pointer-events:none;scroll-snap-align:start;scroll-snap-stop:always}

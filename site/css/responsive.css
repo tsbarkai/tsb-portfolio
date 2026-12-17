@@ -289,3 +289,7 @@ html body.page-brand .meta-row > a{font-size:14px !important}
   .wm-n{font-size:24px;line-height:1.15}
   .wm-sub{display:block;margin-top:3px;font-size:14px;font-weight:400;letter-spacing:0;color:var(--c-subtle,#8A8D90) !important}
 }
+/* Design system boards: the phone gets a 4:5 portrait board, shown edge to edge at full column width. */
+.ds-board picture{display:contents}
+.sq-canvas.ds-board img{display:block;width:100%;height:auto;max-height:100%;object-fit:contain}
+@media(max-width:700px){html body .sq-canvas.ds-board{aspect-ratio:auto;padding:0}html body .sq-canvas.ds-board img{width:100%;height:auto;max-height:none}}

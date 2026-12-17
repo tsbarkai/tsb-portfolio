@@ -50,6 +50,13 @@ html[data-theme="light"] .wm-theme .wm-i-moon{display:block}
 .rv.rv-in{opacity:1;transform:none}
 @media (prefers-reduced-motion: reduce){.rv{opacity:1;transform:none;transition:none}}
 
+/* Resume hero: "resume" label, "product designer" title, name, download link. */
+.page-resume #top p.d1{text-transform:none;letter-spacing:0.04em}
+.page-resume #top h1{line-height:0.95 !important}
+.page-resume #top p.d2{margin-top:-8px !important}
+.page-resume .hero-dl{align-self:flex-start;margin-top:-16px;font-size:16px;color:#ffffff !important;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.page-resume .hero-dl:hover{color:#D6246E !important}
+
 /* No sideways wobble on small screens. */
 html,body{overflow-x:clip}
 
@@ -80,7 +87,9 @@ html,body{overflow-x:clip}
   /* ---- About ---- */
   .page-about #top > div,.page-resume #top > div{padding:120px 20px 64px !important;gap:28px !important}
   .page-about #top p.d1,.page-resume #top p.d1{font-size:13px !important}
-  .page-about #top h1,.page-resume #top h1{font-size:clamp(64px,20vw,88px) !important}
+  .page-about #top h1{font-size:clamp(64px,20vw,88px) !important}
+  .page-resume #top h1{font-size:clamp(48px,15.5vw,72px) !important}
+  .page-resume .hero-dl{font-size:15px}
   .page-about #top p.d2,.page-resume #top p.d2{font-size:16px !important;line-height:1.55 !important}
   .page-about .about-body{padding:56px 20px 72px !important}
   .page-about .about-body > div{font-size:18px !important}

@@ -81,6 +81,18 @@
     { name: 'Israel Blessing', href: '/work/israel-blessing', img: '/assets/img/43f29d94e821758cad322e51d1a56d47.jpg' },
     { name: 'Lime and Lou', href: '/work/lime-and-lou', img: '/assets/img/1498ce5d40c5af756836e213c9758db6.jpg' }
   ];
+  // Where each menu photo is centred when it's cropped to fill the preview (object-position: across, down).
+  // 50% 50% is the middle; a lower second number shows more of the top. Edit freely.
+  var FOCUS = {
+    'Tenengroup':      '50% 50%',
+    'Oak and Luna':    '50% 50%',
+    'Theo Grace':      '50% 10%',
+    'MYKA':            '50% 50%',
+    'AHAVA':           '50% 50%',
+    'SodaStream':      '50% 50%',
+    'Israel Blessing': '50% 50%',
+    'Lime and Lou':    '50% 2%'
+  };
   var LOGO = '/assets/img/af6c41b8f47a122b3432ab1fdeab2ca6.svg';
 
   var triggers = doc.querySelectorAll('.wm-trigger');
@@ -104,7 +116,7 @@
     var fontSize = m ? 14 : 15;
     var pad = m ? '14px 7px' : '12px 10px';
     var barPad = m ? '8px var(--site-x)' : '12px var(--site-x)';
-    var bodyPad = m ? '0 var(--site-x) 28px' : '0 var(--site-x) 40px';
+    var bodyPad = m ? '0 var(--site-x) 28px' : '0 var(--site-x) 56px';
     var ARR = '<svg class="i-arr" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15h23"/><path d="M20 8.5c.6 3.1 2.6 5.5 6 6.5-3.4 1-5.4 3.4-6 6.5"/></svg>';
     // Brand names as text. On desktop, the brand you point at shows its photo on the right.
     var names = TILES.map(function (t, i) {
@@ -132,7 +144,7 @@
           '</nav>' +
         '</div>' +
         '<div style="padding: ' + bodyPad + '; box-sizing: border-box">' +
-          '<div style="padding-top: ' + (m ? '8px' : '16px') + '">' +
+          '<div style="padding-top: ' + (m ? '8px' : '56px') + '">' +
             '<div class="wm-list">' + tiles + '</div>' +
           '</div>' +
         '</div>' +
@@ -143,7 +155,9 @@
       for (var k = 0; k < nameEls.length; k++) nameEls[k].classList.toggle('is-on', k === i);
       if (!pv) return;
       var t = TILES[i];
-      pv.querySelector('.wm-pv-img').src = t.img;
+      var im = pv.querySelector('.wm-pv-img');
+      im.src = t.img;
+      im.style.objectPosition = FOCUS[t.name] || '50% 50%';
       var lg = pv.querySelector('.wm-pv-logo'), sc = pv.querySelector('.wm-pv-scrim');
       if (t.logo) { lg.src = t.logo; lg.style.width = t.logoW; lg.hidden = false; sc.hidden = false; }
       else { lg.hidden = true; sc.hidden = true; }

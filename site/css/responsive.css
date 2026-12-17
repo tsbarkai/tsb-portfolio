@@ -52,7 +52,7 @@ html #statement{background:#FCEEF3 !important;padding-bottom:clamp(40px,6vh,64px
 .hs .bt{opacity:1 !important}
 /* Phones: one brand fills the width at a time, and the scroll settles on each one (home.js adds snap points). */
 @media (max-width: 700px){
-  .hs{--tw:calc(100vw - 2 * var(--hs-l));--th:min(calc((100vw - 2 * var(--hs-l)) * 4 / 3),78svh)}
+  .hs{--tw:calc(100vw - 2 * var(--hs-l));--th:min(calc((100vw - 2 * var(--hs-l)) * 4 / 3),62svh)}
   html:has(.hs-snap){scroll-snap-type:y proximity}
 }
 .hs-snap,.fs-snap{position:absolute;left:0;width:1px;height:1px;pointer-events:none;scroll-snap-align:start;scroll-snap-stop:always}
@@ -254,3 +254,10 @@ html body.brand-myka .sq-canvas,html body.brand-theograce .sq-canvas{background:
 .page-brand .work-sec > * + *{border-top:1px solid var(--c-line,#E5E5E5);padding-top:56px}
 @media (max-width:1091px){.page-brand .work-sec > div > figure + figure{border-top:1px solid var(--c-line,#E5E5E5);padding-top:56px}}
 @media (max-width:700px){.page-brand section.meta-row::after{left:20px;right:20px}}
+/* Work menu, desktop: the preview photo fills the panel's height, from the top of the brand list
+   to the panel's bottom padding (same 56px above and below). Width and edges are unchanged. */
+@media (min-width:701px){
+  .wm-list{min-height:461px;align-items:stretch;padding-bottom:0}
+  .wm-names{align-self:flex-start}
+  .wm-preview{aspect-ratio:auto;align-self:stretch}
+}

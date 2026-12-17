@@ -242,3 +242,6 @@ html .fs{background:#111111 !important}
 /* Footer social icons */
 .ft img[alt="Instagram"]{filter:none !important}
 .ft-li:hover,.ft-ig:hover,.ft-li:focus-visible,.ft-ig:focus-visible{opacity:.6}
+
+/* MYKA: the design system board sits on white instead of black. */
+html body.brand-myka .sq-canvas{background:#ffffff !important}

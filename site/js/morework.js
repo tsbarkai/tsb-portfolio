@@ -10,11 +10,11 @@
   // Same order as the homepage tiles.
   var ALL = [
     { key: 'Tenengroup', name: 'Tenengroup', href: '/work/tenengroup', img: '/assets/img/tenengroup-loupe-2.jpg', logo: '/assets/img/ca5920783b929d009dd9a2c059326af9.svg', logoW: '30%' },
-    { key: 'OakLuna', name: 'Oak and Luna', href: '/work/oak-and-luna', img: '/assets/img/910671decd08237dd14112b6b3cf3c6a.jpg' },
+    { key: 'OakLuna', name: 'Oak and Luna', href: '/work/oak-and-luna', img: '/assets/img/oak-and-luna-chain.jpg', logo: '/assets/img/9e2489d2ef85986259d875e1cfebe2f2.svg', logoW: '48%', logoWhite: true, pos: '50% 60%' },
     { key: 'TheoGrace', name: 'Theo Grace', href: '/work/theo-grace', img: '/assets/img/cde159a4a804bb04ddc7cd4492d834f6.jpg', logo: '/assets/img/d9dcfedfcef6ffc4825643b3b0de0a07.svg', logoW: '48%' },
     { key: 'MYKA', name: 'MYKA', href: '/work/myka', img: '/assets/img/ea31a39cacd0a44148ff9187cf6b54d8.jpg' },
     { key: 'IsraelBlessing', name: 'Israel Blessing', href: '/work/israel-blessing', img: '/assets/img/43f29d94e821758cad322e51d1a56d47.jpg', logo: '/assets/img/e3fecfe6519358b41250d2904c099e97.svg', logoW: '62%' },
-    { key: 'LimeLou', name: 'Lime and Lou', href: '/work/lime-and-lou', img: '/assets/img/lime-and-lou-living-room.jpg', logo: '/assets/img/24364ea55d78f4355204328f2a2178c5.svg', logoW: '58%' },
+    { key: 'LimeLou', name: 'Lime and Lou', href: '/work/lime-and-lou', img: '/assets/img/lime-and-lou-living-room.jpg', logo: '/assets/img/24364ea55d78f4355204328f2a2178c5.svg', logoW: '58%', pos: '24% 50%' },
     { key: 'AHAVA', name: 'AHAVA', href: '/work/ahava', img: '/assets/img/5dfc35ba172e1815487667a2b92cb068.jpg' },
     { key: 'SodaStream', name: 'SodaStream', href: '/work/sodastream', img: '/assets/img/2d227e98b9c8d226a0ef08d80b8dc732.jpg' }
   ];
@@ -49,9 +49,9 @@
         return '<a class="mw-item" href="' + t.href + '" aria-label="' + t.name + '" style="flex: 0 0 ' + itemW + '; scroll-snap-align: ' + snap + '">' +
           '<div style="position: relative; aspect-ratio: 4 / 5; background: #dddddd; overflow: hidden">' +
           '<div class="mw-zoom" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0">' +
-          '<img src="' + t.img + '" alt="" loading="lazy" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; display: block">' +
+          '<img src="' + t.img + '" alt="" loading="lazy" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; display: block' + (t.pos ? '; object-position: ' + t.pos : '') + '">' +
           (t.logo ? '<div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.45)"></div>' +
-            '<img src="' + t.logo + '" alt="" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: ' + (t.logoW || '42%') + '; height: auto; display: block">' : '') +
+            '<img src="' + t.logo + '" alt="" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: ' + (t.logoW || '42%') + '; height: auto; display: block' + (t.logoWhite ? '; filter: brightness(0) invert(1)' : '') + '">' : '') +
           '</div></div></a>';
       }).join('') + spacer +
       '</div>';

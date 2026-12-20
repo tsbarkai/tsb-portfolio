@@ -78,7 +78,7 @@
     { name: 'MYKA', sub: 'personalized gifting', href: '/work/myka', img: '/assets/img/d9180878e3c63e866cea19f6c88b505e.jpg' },
     { name: 'AHAVA', sub: 'skincare', href: '/work/ahava', img: '/assets/img/47d8da799ccfdf02c5223dede0d322f4.jpg' },
     { name: 'SodaStream', sub: 'sparkling water brand', href: '/work/sodastream', img: '/assets/img/b7e30cb25377d00abe61c2d0e432be94.jpg' },
-    { name: 'Israel Blessing', sub: 'judaica jewelry', href: '/work/israel-blessing', img: '/assets/img/43f29d94e821758cad322e51d1a56d47.jpg' },
+    { name: 'Israel Blessing', sub: 'judaica jewelry', href: '/work/israel-blessing', img: '/assets/img/israel-blessing-star.jpg' },
     { name: 'Lime and Lou', sub: 'home personalization', href: '/work/lime-and-lou', img: '/assets/img/lime-and-lou-living-room.jpg' }
   ];
   // Where each menu photo is centred when it's cropped to fill the preview.
@@ -92,7 +92,7 @@
     'MYKA':            '50% 79%',
     'AHAVA':           '50% 50%',
     'SodaStream':      '50% 50%',
-    'Israel Blessing': '50% 47%',
+    'Israel Blessing': '60% 40%',
     'Lime and Lou':    '38% 50%'
   };
   var LOGO = '/assets/img/af6c41b8f47a122b3432ab1fdeab2ca6.svg';

@@ -72,7 +72,7 @@
   // ---------- Work menu: every brand, dropping down from the top ----------
   // Menu photos: the plain brand photos (no logos on them).
   var TILES = [
-    { name: 'Tenengroup', sub: 'house of brands', href: '/work/tenengroup', img: '/assets/img/tenengroup-loupe.jpg' },
+    { name: 'Tenengroup', sub: 'house of brands', href: '/work/tenengroup', img: '/assets/img/tenengroup-loupe-2.jpg' },
     { name: 'Oak and Luna', sub: 'demi-fine jewelry', href: '/work/oak-and-luna', img: '/assets/img/d720d4a4eebf4fca036b3d2bea42a980.jpg' },
     { name: 'Theo Grace', sub: 'meaningful jewelry', href: '/work/theo-grace', img: '/assets/img/cde159a4a804bb04ddc7cd4492d834f6.jpg' },
     { name: 'MYKA', sub: 'personalized gifting', href: '/work/myka', img: '/assets/img/d9180878e3c63e866cea19f6c88b505e.jpg' },

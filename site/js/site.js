@@ -73,7 +73,7 @@
   // Menu photos: the plain brand photos (no logos on them).
   var TILES = [
     { name: 'Tenengroup', sub: 'house of brands', href: '/work/tenengroup', img: '/assets/img/tenengroup-loupe-2.jpg' },
-    { name: 'Oak and Luna', sub: 'demi-fine jewelry', href: '/work/oak-and-luna', img: '/assets/img/d720d4a4eebf4fca036b3d2bea42a980.jpg' },
+    { name: 'Oak and Luna', sub: 'demi-fine jewelry', href: '/work/oak-and-luna', img: '/assets/img/oak-and-luna-chain.jpg' },
     { name: 'Theo Grace', sub: 'meaningful jewelry', href: '/work/theo-grace', img: '/assets/img/cde159a4a804bb04ddc7cd4492d834f6.jpg' },
     { name: 'MYKA', sub: 'personalized gifting', href: '/work/myka', img: '/assets/img/d9180878e3c63e866cea19f6c88b505e.jpg' },
     { name: 'AHAVA', sub: 'skincare', href: '/work/ahava', img: '/assets/img/47d8da799ccfdf02c5223dede0d322f4.jpg' },
@@ -87,7 +87,7 @@
   // Optional third number: zoom in (1.25 = 25% closer), anchored on the point given by the first two.
   var FOCUS = {
     'Tenengroup':      '50% 50%',
-    'Oak and Luna':    '50% 50%',
+    'Oak and Luna':'50% 68%',
     'Theo Grace':      '50% 10%',
     'MYKA':            '50% 79%',
     'AHAVA':           '50% 50%',

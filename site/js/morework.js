@@ -9,7 +9,7 @@
 
   // Same order as the homepage tiles.
   var ALL = [
-    { key: 'Tenengroup', name: 'Tenengroup', href: '/work/tenengroup', img: '/assets/img/0b3c64d6acf3fa5d5bd326044d433065.jpg', logo: '/assets/img/ca5920783b929d009dd9a2c059326af9.svg', logoW: '30%' },
+    { key: 'Tenengroup', name: 'Tenengroup', href: '/work/tenengroup', img: '/assets/img/tenengroup-loupe.jpg', logo: '/assets/img/ca5920783b929d009dd9a2c059326af9.svg', logoW: '30%' },
     { key: 'OakLuna', name: 'Oak and Luna', href: '/work/oak-and-luna', img: '/assets/img/910671decd08237dd14112b6b3cf3c6a.jpg' },
     { key: 'TheoGrace', name: 'Theo Grace', href: '/work/theo-grace', img: '/assets/img/cde159a4a804bb04ddc7cd4492d834f6.jpg', logo: '/assets/img/d9dcfedfcef6ffc4825643b3b0de0a07.svg', logoW: '48%' },
     { key: 'MYKA', name: 'MYKA', href: '/work/myka', img: '/assets/img/ea31a39cacd0a44148ff9187cf6b54d8.jpg' },

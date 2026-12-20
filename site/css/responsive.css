@@ -191,7 +191,7 @@ html,body{overflow-x:clip}
    moves one slide, and every change is a fade. */
 html.fp-on,html.fp-on body{height:100%;overflow:hidden;overscroll-behavior:none}
 html.fp-on body{touch-action:none}
-html.fp-on .wm-panel,html.fp-on .vt{touch-action:auto}
+html.fp-on .wm-panel{touch-action:auto}
 .page-v1 .v1-stage{height:auto}
 .page-v1 #top.hero-bg{position:fixed !important;inset:0;height:100vh;height:100dvh;overflow:hidden;z-index:1}
 .page-v1 #top > div:first-of-type{min-height:0 !important;height:100%;transition:opacity .7s ease,transform .9s cubic-bezier(.22,1,.36,1)}
@@ -223,14 +223,6 @@ body.fp-past-st canvas[data-hero-trail]{opacity:0;transition:opacity .4s ease}
 @media (prefers-reduced-motion: reduce){
   .page-v1 #top > div:first-of-type,.v1-st,.v1-dim,.v1-l,.page-v1 .fs,.fp-end{transition:none !important}
 }
-
-/* ---- Hidden homepage version switch, opened from the logo ---- */
-.vt{position:fixed;z-index:60;min-width:200px;padding:8px;border-radius:12px;background:#ffffff;box-shadow:0 12px 40px rgba(0,0,0,.18);font-family:var(--font)}
-.vt[hidden]{display:none}
-.vt p{margin:4px 10px 6px;font-size:12px;letter-spacing:.04em;color:var(--c-subtle)}
-.vt a{display:flex;justify-content:space-between;gap:16px;padding:10px;border-radius:8px;font-size:15px;color:var(--c-ink) !important;text-decoration:none}
-.vt a:hover,.vt a:focus-visible{background:#F7F6F3;color:var(--c-pink) !important}
-.vt a[aria-current="page"]::after{content:"\2022";color:var(--c-pink)}
 
 /* Photos in pinned full-screen sections keep one size while the phone's browser bar hides or shows. */
 .fs-imgs{bottom:auto;height:100vh;height:100lvh}

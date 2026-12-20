@@ -8,6 +8,7 @@
   "trailingSlash": false,
   "redirects": [
     { "source": "/homepage", "destination": "/", "permanent": true },
+    { "source": "/v2", "destination": "/", "permanent": true },
     { "source": "/myka", "destination": "/work/myka", "permanent": true },
     { "source": "/ahava", "destination": "/work/ahava", "permanent": true },
     { "source": "/sodastream", "destination": "/work/sodastream", "permanent": true },

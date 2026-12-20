@@ -14,7 +14,7 @@
     { key: 'TheoGrace', name: 'Theo Grace', href: '/work/theo-grace', img: '/assets/img/cde159a4a804bb04ddc7cd4492d834f6.jpg', logo: '/assets/img/d9dcfedfcef6ffc4825643b3b0de0a07.svg', logoW: '48%' },
     { key: 'MYKA', name: 'MYKA', href: '/work/myka', img: '/assets/img/ea31a39cacd0a44148ff9187cf6b54d8.jpg' },
     { key: 'IsraelBlessing', name: 'Israel Blessing', href: '/work/israel-blessing', img: '/assets/img/43f29d94e821758cad322e51d1a56d47.jpg', logo: '/assets/img/e3fecfe6519358b41250d2904c099e97.svg', logoW: '62%' },
-    { key: 'LimeLou', name: 'Lime and Lou', href: '/work/lime-and-lou', img: '/assets/img/1498ce5d40c5af756836e213c9758db6.jpg', logo: '/assets/img/24364ea55d78f4355204328f2a2178c5.svg', logoW: '58%' },
+    { key: 'LimeLou', name: 'Lime and Lou', href: '/work/lime-and-lou', img: '/assets/img/lime-and-lou-living-room.jpg', logo: '/assets/img/24364ea55d78f4355204328f2a2178c5.svg', logoW: '58%' },
     { key: 'AHAVA', name: 'AHAVA', href: '/work/ahava', img: '/assets/img/5dfc35ba172e1815487667a2b92cb068.jpg' },
     { key: 'SodaStream', name: 'SodaStream', href: '/work/sodastream', img: '/assets/img/2d227e98b9c8d226a0ef08d80b8dc732.jpg' }
   ];
